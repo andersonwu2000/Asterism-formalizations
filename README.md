@@ -6,10 +6,11 @@ Lean developments accompanying mathematical papers by Chih-Yao Wu. Each project 
 | --- | --- | --- |
 | ACS12 | Equal-mass regular-polygon classification for centered cocircular configurations, all `α ≥ 0` and `n ≥ 2` | [Project and paper](projects/acs12) |
 | Five-body finiteness | Finiteness of planar Newtonian central configurations for each fixed set of five positive masses | [Project and paper](projects/five-body-finiteness) |
+| ACS4 | For a heavy middle body the syzygy word BBB is not realized, so ACS Problem 4 has a negative answer; every raw word of length two is realized at every positive mass triple | [Project and paper](projects/acs4) |
 
 Build from the individual project directory, not the repository root. The projects need not use the same Lean or Mathlib version. To cite a verified snapshot, link to a commit or project-specific tag rather than the moving `main` branch.
 
-AI agents produced these developments under the author's coordination. The project documentation states what was checked, how the formal theorem relates to the manuscript, and the current human-review status. A successful Lean check establishes the formal statement relative to its definitions and axioms.
+AI agents produced these developments under the author's coordination. The project documentation states what was checked and how the formal theorem relates to the manuscript. A successful Lean check establishes the formal statement relative to its definitions and axioms.
 
 The existing [five-body repository](https://github.com/andersonwu2000/five-body-finiteness) remains available. This repository contains publication material, not the private research workspace.
 
