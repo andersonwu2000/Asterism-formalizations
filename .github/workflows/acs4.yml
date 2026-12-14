@@ -1,0 +1,27 @@
+name: acs4
+
+on:
+  push:
+    paths: ["projects/acs4/**", ".github/workflows/acs4.yml"]
+  pull_request:
+    paths: ["projects/acs4/**", ".github/workflows/acs4.yml"]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/acs4/lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: No placeholders, custom axioms or native evaluation
+        run: |
+          if grep -rnE '\bsorry\b|\badmit\b|native_decide|^\s*axiom\b' --include='*.lean' . ../Paper.lean; then
+            exit 1
+          fi
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: projects/acs4/lean
+      - name: Correspondence table and axioms
+        run: lake env lean ../Paper.lean

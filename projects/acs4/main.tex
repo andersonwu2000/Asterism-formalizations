@@ -1,0 +1,1400 @@
+% A three-letter obstruction to syzygy realization in the three-body problem.
+% Build: lualatex main.tex (three passes).
+\documentclass[10pt,a4paper]{article}
+\def\DoNotLoadEpstopdf{}
+
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("leanfb", {"CambriaMath:mode=harf;", "SegoeUISymbol:mode=harf;"})}
+\setmonofont{Consolas}[RawFeature={fallback=leanfb}, Scale=0.86]
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\directlua{
+function leanpiece(piece)
+  local last = 1
+  if string.len(piece) > 16 then
+    for pos in string.gmatch(piece, "()[a-z][A-Z]") do
+      tex.sprint(-2, string.sub(piece, last, pos))
+      tex.sprint("\string\\allowbreak{}")
+      last = pos + 1
+    end
+  end
+  tex.sprint(-2, string.sub(piece, last))
+end
+function leanbreak(s)
+  for piece, sep in string.gmatch(s, "([^_./]*)([_./]?)") do
+    if piece \string~= "" then leanpiece(piece) end
+    if sep \string~= "" then tex.sprint(-2, sep); tex.sprint("\string\\allowbreak{}") end
+  end
+end
+}
+\newcommand{\lean}[1]{\texttt{\directlua{leanbreak("\luaescapestring{\detokenize{#1}}")}}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\area}{\operatorname{area}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{maincorollary}[maintheorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\crefname{maintheorem}{Theorem}{Theorems}
+\crefname{maincorollary}{Corollary}{Corollaries}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[1]
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}%
+  \setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}}
+
+\title{\textbf{A three-letter obstruction to syzygy realization\\ in the three-body problem}}
+\author{Chih-Yao Wu\thanks{Correspondence: andersonwu2000@gmail.com. See \cref{sec:contrib}.}}
+\date{December 2026}
+\hypersetup{pdftitle={A three-letter obstruction to syzygy realization in the three-body problem},
+  pdfauthor={Chih-Yao Wu}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The syzygy sequence of a solution of the planar three-body problem records which body lies
+between the other two at each collinear instant. Problem~4 in the list of Albouy, Cabral and
+Santos asks whether, at zero angular momentum and negative energy, every bi-infinite, periodic or
+finite sequence is realized. We show that for the masses $(\eps a,1,\eps c)$ with $a,c>0$ and $0<\eps\le 1/(100(a+c))$, no
+solution with zero angular momentum and nonpositive energy has three consecutive syzygies with
+the heavy body $B$ in the middle. Consequently, for sequences with repeated letters kept, each of
+the three statements ``every sequence is realized at every
+positive mass triple'' is false. The key
+step is a one-sided return theorem: between two consecutive syzygies with $B$ in the middle, the
+distance from $B$ to the nearer light body increases at the start and decreases at the end.
+In contrast, every word of length two is realized on a compact interval at every positive mass
+triple, so three is the shortest length at which such local realization can fail. The exclusion
+at negative energy, its consequences for Problem~4, and the realization of words of length two are
+formalized in Lean~4 with Mathlib.
+\end{abstract}
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+Three point masses $A$, $B$, $C$ move in the plane under Newton's law of gravitation, with centre
+of mass at rest at the origin, zero angular momentum and negative energy. A \emph{syzygy} is an
+instant at which the three bodies are collinear. At a collision-free syzygy exactly one body lies
+strictly between the other two, and we record its label. Montgomery proved, for arbitrary positive
+masses, that every solution with zero angular momentum and negative energy, defined on its maximal
+interval of existence and continued through binary collisions (which count as syzygies), has a
+syzygy unless it is Lagrange's equilateral homothetic solution \cite{Mon07}. The \emph{syzygy
+sequence} of a solution, the list of middle bodies in temporal order, is therefore a basic
+symbolic invariant.
+
+Problem~4 in the list of Albouy, Cabral and Santos \cite{ACS}, posed by Montgomery, reads:
+\begin{quote}
+In the 3-body problem with zero angular momentum and negative energy, are all bi-infinite syzygy
+sequences realized by collision-free solutions? Are all periodic sequences realized by periodic
+solutions? Are all finite syzygy sequences realized by solutions asymptotic to an equilateral
+triple collision when time increases and when time decreases?
+\end{quote}
+Its commentary notes that a collision-free solution ``yields a bi-infinite sequence, such as
+..123231122.. in the symbols 1, 2, 3'', the labels of the middle bodies of its syzygies in temporal
+order.
+
+Moeckel and Montgomery proved that, for fixed negative energy, equal or nearly equal masses and
+every sufficiently small nonzero angular momentum, every reduced free homotopy class is realized by
+a periodic solution modulo rotation; consequently every periodic \emph{reduced} syzygy sequence, in
+which repeated letters are cancelled in pairs, is the reduced syzygy sequence of such a solution
+\cite{MM15}. Repeated letters do occur at zero angular momentum: Moeckel, Montgomery and
+Venturelli showed that an open, unbounded set of initial conditions with negative energy and zero
+angular momentum gives rise to two consecutive syzygies of the same type \cite{MMV}.
+
+In each of the three questions a solution lists all its syzygies in order. We show that a block
+of three equal letters can be excluded.
+
+\subsection{Main results}
+
+Three syzygies $t_-<t_0<t_+$ of a solution are \emph{consecutive} if the solution is defined and
+collision-free on $[t_-,t_+]$ and $t_0$ is its only syzygy in the open interval $(t_-,t_+)$.
+
+\begin{maintheorem}\label[maintheorem]{thm:A}
+Let $a,c>0$ and $0<\eps\le 1/(100(a+c))$, and let the masses of $A$, $B$, $C$ be
+$(\eps a,1,\eps c)$. No solution with zero angular momentum and nonpositive energy has three
+consecutive syzygies with $B$ in the middle.
+\end{maintheorem}
+
+\begin{maincorollary}\label[maincorollary]{cor:B}
+Let $a$, $c$, $\eps$ be as in \cref{thm:A}. At the masses $(\eps a,1,\eps c)$, no syzygy sequence
+containing three consecutive letters $B$ is realized by a collision-free solution in any of the
+three senses of ACS Problem~4, made precise in \cref{def:acs}. Hence, in each of the three senses,
+the statement that every syzygy sequence is realized at every positive mass triple is false.
+\end{maincorollary}
+
+\Cref{cor:B} concerns raw syzygy sequences, in which repeated letters are kept as in the example
+of the commentary, and solutions without collisions on the interval where their syzygies are
+recorded. A recording that continues solutions through regularized binary collisions and skips
+the collisions is not considered here. Whether every sequence is realized at equal masses, or at some positive mass triple,
+remains open.
+
+A \emph{word} is a finite sequence $w_1\cdots w_n$ of letters in $\{A,B,C\}$, repeated letters
+being kept. A syzygy $t$ of a solution $q$ is \emph{transverse} if the function
+$t\mapsto\area(q(t))$ of \cref{subsec:syzygies} has nonzero derivative at $t$. A solution $q$
+\emph{realizes} the word $w_1\cdots w_n$ on a compact interval $[t',t'']$ if $q$ is defined on
+$[t',t'']$, the configurations $q(t')$ and $q(t'')$ are not collinear, and the syzygies of $q$ in
+$[t',t'']$ are exactly $n$ transverse instants $t_1<\dots<t_n$, with $w_\nu$ in the middle of
+$q(t_\nu)$ for each $\nu$.
+
+\begin{maintheorem}\label[maintheorem]{thm:C}
+Let $m_A,m_B,m_C>0$. Every word of length two is realized on a compact interval by a solution
+with zero angular momentum and negative energy.
+\end{maintheorem}
+
+Restricting the interval to a neighbourhood of one of its two syzygies realizes every word of
+length one, while a realization of $BBB$ would give three consecutive $B$-syzygies, which
+\cref{thm:A} excludes at the masses $(\eps a,1,\eps c)$; three is therefore the shortest length of
+a word that is not realized on a compact interval at every positive mass triple.
+
+\subsection{The one-sided return theorem}
+
+A \emph{$BB$ interval} of a solution is a compact interval of positive length on which the
+solution is defined, whose endpoints are syzygies with $B$ in the middle and whose interior
+contains no syzygy; after a translation of time it has the form $[0,b]$ with $b>0$. Let $d(t)$ be the distance from $B$ to the nearer of $A$ and $C$, and write
+$\dot d(t^+)$ and $\dot d(t^-)$ for its right and left derivatives, which exist at every
+collision-free instant (\cref{lem:min}).
+
+\begin{theorem}[One-sided return theorem]\label{thm:onesided}
+Let the masses of $A$, $B$, $C$ be $(m_A,1,m_C)$ with $m_A,m_C>0$ and $m_A+m_C\le 1/100$. For every
+solution with zero angular momentum and nonpositive energy and every $BB$ interval $[0,b]$
+of it,
+\[
+  \dot d(0^+)>0\qquad\text{and}\qquad \dot d(b^-)<0 .
+\]
+\end{theorem}
+
+\Cref{thm:A} follows at once, since $m_A+m_C=\eps(a+c)\le1/100$ at the masses $(\eps a,1,\eps c)$.
+At the middle syzygy $t_0$ of three consecutive $B$-syzygies $t_-<t_0<t_+$, the intervals
+$[t_-,t_0]$ and $[t_0,t_+]$ are $BB$ intervals, and \cref{thm:onesided}, applied after
+translations of time, would give $\dot d(t_0^-)<0<\dot d(t_0^+)$. Since $d$ is the minimum of two
+smooth functions, its right derivative never exceeds its left derivative (\cref{lem:min}), a
+contradiction. A single return to $B$ is not excluded; what fails is
+a $B$-syzygy followed by returns to $B$ in both time directions.
+
+The mechanism behind \cref{thm:onesided} is as follows. Let $u_i=q_i-q_B$ for $i\in\{A,C\}$, and
+let $\varphi$ be the angle at $B$ from $-u_A$ to $u_C$, which is zero at a $B$-syzygy. For each
+light body $i$ with partner $j$, let $Y_i$ be the position of $j$ relative to the centre of mass of
+$i$ and $B$, let $\theta_i$ be the angle between $-u_i$ and $Y_i$, and let $h_i$ be the angular
+momentum of $u_i$, oriented so that $h_i>0$ opens the angle $\varphi$. Zero total angular momentum
+gives the exact identity
+\[
+  \dot\theta_i=\Big(\frac1{|u_i|^2}+\frac{\kappa_i}{|Y_i|^2}\Big)h_i,\qquad\kappa_i>0,
+\]
+so that $\theta_i$ moves in the direction of $h_i$, while the torque on $h_i$ comes from the
+other light body only and is small. On a $BB$ interval the angles start and end at zero, so $h_i$
+must change sign. Suppose the nearer distance $d$ does not increase at the start. A weighted
+angular momentum $P$ of the nearer body, which can only jump upwards when the nearer body
+changes, must then decay to zero against a torque of order $m_A+m_C$; a time change adapted to
+$d$ shows that this forces $d$ to grow by a factor of at least $63$ after a minimum. From that
+minimum the nearer body moves on a nearly Keplerian arc. A slow body would turn through more than
+the angle $2\pi/3$, which bounds the Jacobi angles, before getting far; so it is faster than the
+escape speed, recedes linearly in time, and receives too little torque to bring $P$ below $1/2$.
+In short, a return to $B$ requires the nearer distance first to go up and finally to come down.
+
+\Cref{sec:setting} fixes the model, \cref{sec:proof} proves \cref{thm:onesided},
+\cref{sec:acs} proves \cref{cor:B}, \cref{sec:two} proves \cref{thm:C}, and \cref{sec:formal}
+describes the formalization.
+
+%======================================================================
+\section{Setting}\label{sec:setting}
+%======================================================================
+
+\subsection{The model}\label{subsec:model}
+
+We identify the plane with $\C$. For $z_1,z_2\in\C$ write $z_1\cdot z_2=\Re(\conj{z_1}z_2)$ and
+$z_1\times z_2=\Im(\conj{z_1}z_2)$, and for $z\neq0$ put $K(z)=z/|z|^3$. The bodies are $A$, $B$, $C$,
+with positive masses $m_A$, $m_B$, $m_C$ and total mass $M=m_A+m_B+m_C$. A configuration
+$q=(q_A,q_B,q_C)\in\C^3$ is collision-free if its three points are distinct. Newton's equations
+are
+\begin{equation}\label{eq:newton}
+  \ddot q_k=\sum_{k'\neq k}m_{k'}K(q_{k'}-q_k)\qquad(k\in\{A,B,C\}).
+\end{equation}
+
+\begin{definition}[Solutions]\label[definition]{def:solution}
+A \emph{solution} is a $C^2$ map $q\colon\Omega\to\C^3$ on an open interval $\Omega\subset\R$ such that
+$q(t)$ is collision-free and satisfies \eqref{eq:newton} for every $t\in\Omega$, and
+$\sum_km_kq_k(t)=0$ for every $t\in\Omega$.
+\end{definition}
+
+The energy and the angular momentum of a solution,
+\[
+  H=\frac12\sum_km_k|\dot q_k|^2-\sum_{k<k'}\frac{m_km_{k'}}{|q_k-q_{k'}|},\qquad
+  J=\sum_km_k\,q_k\times\dot q_k,
+\]
+are constant. The right-hand side of \eqref{eq:newton} is real-analytic on the open set of
+collision-free configurations, so a solution is determined by its position and velocity at one
+instant \cite{Hartman}.
+
+\begin{lemma}[Symmetries]\label[lemma]{lem:sym}
+Let $q$ be a solution on $\Omega$ with energy $H$ and angular momentum $J$, and let $\ell>0$.
+\begin{enumerate}[label=(\roman*)]
+\item $t\mapsto q(-t)$ is a solution on $-\Omega$ with energy $H$ and angular momentum $-J$.
+\item $t\mapsto\conj{q(t)}$ is a solution on $\Omega$ with energy $H$ and angular momentum $-J$.
+\item $t\mapsto\ell\,q(\ell^{-3/2}t)$ is a solution on $\ell^{3/2}\Omega$ with energy $H/\ell$
+  and angular momentum $\ell^{1/2}J$.
+\item For $\tau\in\R$, $t\mapsto q(t+\tau)$ is a solution on $\Omega-\tau$ with energy $H$ and
+  angular momentum $J$.
+\end{enumerate}
+Each of these maps preserves collinearity and the middle body of a collinear configuration.
+\end{lemma}
+
+\begin{proof}
+Equation \eqref{eq:newton} is autonomous and invariant under time reversal; use
+$K(\conj z)=\conj{K(z)}$ and $K(\ell z)=\ell^{-2}K(z)$, and substitute in $H$ and $J$.
+\end{proof}
+
+\subsection{Syzygies}\label{subsec:syzygies}
+
+For $q\in\C^3$ let $\area(q)=(q_B-q_A)\times(q_C-q_A)$, twice the signed area of the triangle
+$q_Aq_Bq_C$. A configuration is \emph{collinear} if $\area(q)=0$, and body $k$ is \emph{in the
+middle} of $q$ if $q_k$ lies on the open segment between the other two points. A \emph{syzygy} of a
+solution $q$ is an instant $t$ with $\area(q(t))=0$; it is a \emph{$B$-syzygy} if $B$ is in the
+middle of $q(t)$. Consecutive syzygies and $BB$ intervals are defined in \cref{sec:intro}; three
+$B$-syzygies $t_-<t_0<t_+$ are consecutive exactly when $[t_-,t_0]$ and $[t_0,t_+]$ are $BB$
+intervals.
+
+\subsection{Relative coordinates}\label{subsec:relative}
+
+From now on until the end of \cref{sec:proof}, $m_B=1$, and we write $m=m_A+m_C$, so that $M=1+m$.
+The letters $i$, $j$ always denote the two distinct elements of $\{A,C\}$, and every statement
+written with $i$ and $j$ holds for both assignments. Put
+\[
+  u_i=q_i-q_B,\qquad r_i=|u_i|,\qquad \rho=|u_A-u_C|,\qquad d=\min(r_A,r_C),\qquad D=\max(r_A,r_C).
+\]
+Subtracting the acceleration of $B$ from that of $i$ in \eqref{eq:newton} gives
+\begin{equation}\label{eq:force}
+  \ddot u_i=-\mu_iK(u_i)+f_i,\qquad \mu_i=1+m_i,\qquad f_i=m_j\big(K(u_j-u_i)-K(u_j)\big).
+\end{equation}
+For velocities of zero total momentum, Lagrange's identity
+$M\sum_km_k\conj{q_k}\dot q_k=\sum_{k<k'}m_km_{k'}\conj{(q_k-q_{k'})}(\dot q_k-\dot q_{k'})$ holds
+for every configuration, because the difference of the two sides is
+$\conj{(\sum_km_kq_k)}(\sum_km_k\dot q_k)=0$. Its real part
+with $\dot q$ in place of $q$, and its imaginary part, give
+\begin{align}
+  2M\sum_k\frac{m_k}2|\dot q_k|^2&=m_A|\dot u_A|^2+m_C|\dot u_C|^2+m_Am_C|\dot u_A-\dot u_C|^2,
+  \label{eq:kinetic}\\
+  MJ&=m_A\,u_A\times\dot u_A+m_C\,u_C\times\dot u_C+m_Am_C\,(u_C-u_A)\times(\dot u_C-\dot u_A).
+  \label{eq:angmom}
+\end{align}
+Consequently, if $H\le0$, then dropping the last term of \eqref{eq:kinetic},
+\begin{equation}\label{eq:energy}
+  m_A|\dot u_A|^2+m_C|\dot u_C|^2\le 2M\Big(\frac{m_A}{r_A}+\frac{m_C}{r_C}+\frac{m_Am_C}{\rho}\Big).
+\end{equation}
+In relative coordinates $B$ is in the middle exactly when $\conj{u_A}u_C$ is a negative real number,
+and $\area(q)=-u_A\times u_C$.
+
+\subsection{The nearer distance}\label{subsec:min}
+
+\begin{lemma}\label[lemma]{lem:min}
+Let $q$ be a solution on $\Omega$. At every $t\in\Omega$ the function $d$ has a right derivative
+$\dot d(t^+)$ and a left derivative $\dot d(t^-)$, and $\dot d(t^+)\le\dot d(t^-)$.
+\end{lemma}
+
+\begin{proof}
+The functions $r_A$, $r_C$ are smooth on $\Omega$. If $r_A(t)\neq r_C(t)$, then $d$ coincides with one
+of them near $t$. If $r_A(t)=r_C(t)$, then $d(t+\tau)=d(t)+\min(\tau\dot r_A(t),\tau\dot r_C(t))+o(\tau)$,
+so $\dot d(t^+)=\min(\dot r_A(t),\dot r_C(t))$ and $\dot d(t^-)=\max(\dot r_A(t),\dot r_C(t))$.
+\end{proof}
+
+\subsection{Continuous dependence}\label{subsec:ode}
+
+We use continuous dependence on initial data and parameters, and the analyticity of solutions of
+analytic equations, in the following form; parameters are included as components of the state
+with zero derivative.
+
+\begin{lemma}\label[lemma]{lem:ode}
+Let $\mathcal V$ be a $C^1$ vector field on an open subset $\mathcal O$ of a finite-dimensional
+normed space, and let $y^\circ\colon[\tau_-,\tau_+]\to\mathcal O$ be a solution of $\dot y=\mathcal V(y)$.
+\begin{enumerate}[label=(\alph*)]
+\item There are $\Delta>0$ and an integer $\mathfrak n\ge1$ such that for every $y_0$ with
+  $|y_0-y^\circ(\tau_-)|\le2^{-\mathfrak n-1}\Delta$ the solution $y$ with $y(\tau_-)=y_0$ exists on
+  $[\tau_-,\tau_+]$, stays in $\mathcal O$, and satisfies
+  $|y(t)-y^\circ(t)|\le2^{\mathfrak n}|y_0-y^\circ(\tau_-)|$ for $\tau_-\le t\le\tau_+$.
+\item If the space is complex and $\mathcal V$ is holomorphic, then every $t'\in[\tau_-,\tau_+]$ is the
+  centre of a closed disc in $\C$ carrying a holomorphic map that agrees with $y^\circ$ at the
+  real points of the disc in $[\tau_-,\tau_+]$; in particular $y^\circ$ is real-analytic.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By compactness there is $\Delta>0$ such that the set $\mathcal K$ of points at distance at most
+$\Delta$ from $y^\circ([\tau_-,\tau_+])$ is a compact subset of $\mathcal O$. Let $c_0$ and $c_1$ bound
+$|\mathcal V|$ and the operator norm of its derivative on $\mathcal K$, and choose $\mathfrak s>0$ with
+$\mathfrak sc_0\le\Delta/4$ and $\mathfrak sc_1\le1/2$.
+
+\emph{Step.} Let $t'\in[\tau_-,\tau_+]$, let $\mathcal B$ be the closed ball of radius $\Delta$ about
+$y^\circ(t')$, which lies in $\mathcal K$, and let $|z-y^\circ(t')|\le\Delta/2$. Let $\mathcal S$ be either a
+real interval $[t',t'+\mathfrak s']$ with $\mathfrak s'\le\mathfrak s$, or, in case (b), the closed disc of
+radius $\mathfrak s$ about $t'$ in $\C$. On the space of continuous maps $\mathcal S\to\mathcal B$, holomorphic
+in the interior in case (b), with the supremum distance, put
+$(\mathcal P_zy)(t)=z+\int_{t'}^t\mathcal V(y(\tau))\dd\tau$, the integral being taken along the segment from
+$t'$ to $t$. This space is complete, uniform limits of holomorphic maps being holomorphic. Since
+the segments have length at most $\mathfrak s$, $\mathcal P_zy$ takes values within
+$\Delta/2+\mathfrak sc_0<\Delta$ of $y^\circ(t')$, and since $\mathcal B$ is convex and $\mathcal V$ is
+$c_1$-Lipschitz on it, $\mathcal P_z$ contracts distances by a factor at most $1/2$. Its fixed point
+solves $\dot y=\mathcal V(y)$ with value $z$ at $t'$ on the real points of $\mathcal S$. With
+$z=y^\circ(t')$ the fixed point agrees with $y^\circ$ there, by uniqueness; this proves (b). For two
+values $z$, $z'$ the fixed points $y$, $y'$ satisfy
+$\sup|y-y'|\le|z-z'|+\tfrac12\sup|y-y'|$, so $\sup|y-y'|\le2|z-z'|$: the error at most doubles over
+one step.
+
+(a) Choose $\tau_-=\mathfrak t_0<\mathfrak t_1<\dots<\mathfrak t_{\mathfrak n}=\tau_+$ with steps at most
+$\mathfrak s$, and let $\mathfrak e=|y_0-y^\circ(\tau_-)|\le2^{-\mathfrak n-1}\Delta$. By induction on
+$\nu$, the error at $\mathfrak t_{\nu-1}$ is at most $2^{\nu-1}\mathfrak e\le\Delta/4$, so the step applies
+on $[\mathfrak t_{\nu-1},\mathfrak t_\nu]$ with $t'=\mathfrak t_{\nu-1}$, where the reference $y^\circ$ is the
+fixed point for $z'=y^\circ(\mathfrak t_{\nu-1})$, and the error on $[\mathfrak t_{\nu-1},\mathfrak t_\nu]$ is at most
+$2^\nu\mathfrak e\le2^{\mathfrak n}\mathfrak e$.
+\end{proof}
+
+%======================================================================
+\section{Proof of the one-sided return theorem}\label{sec:proof}
+%======================================================================
+
+\subsection{Reduction and standing assumptions}\label{subsec:reduction}
+
+By \cref{lem:sym}(i), time reversal maps a solution with $J=0$ and $H\le0$ to another one, maps
+$BB$ intervals to $BB$ intervals, and exchanges $\dot d(t^+)$ with $-\dot d((-t)^-)$. It therefore
+suffices to prove $\dot d(0^+)>0$. We argue by contradiction, and assume throughout this section:
+\begin{itemize}
+\item $m_A,m_C>0$, $m=m_A+m_C\le1/100$, and $q$ is a solution with $J=0$ and $H\le0$;
+\item after a translation of time, $[0,b]$ is a $BB$ interval of $q$, and $\dot d(0^+)\le0$;
+\item after the reflection of \cref{lem:sym}(ii), $u_A\times u_C<0$ on $(0,b)$.
+\end{itemize}
+The sign of $u_A\times u_C=-\area(q)$ is constant on $(0,b)$, since $q$ has no syzygy there, so
+the reflection can be arranged; it does not change $d$. \Cref{tab:notation} collects the
+quantities used in the proof.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{$}l<{$}p{0.58\textwidth}l@{}}
+\toprule
+\text{Symbol} & Meaning & Defined in\\
+\midrule
+m,\ M & $m_A+m_C$, total mass $1+m$ & \S\ref{subsec:relative}\\
+u_i,\ r_i,\ \rho,\ d,\ D & relative positions, distances to $B$, distance $A$--$C$, nearer and farther distance & \S\ref{subsec:relative}\\
+\mu_i,\ f_i & Kepler mass $1+m_i$ and perturbing force & \eqref{eq:force}\\
+\varphi,\ h_i & angle at $B$ from $-u_A$ to $u_C$; oriented angular momenta & \S\ref{subsec:jacobi}\\
+\alpha_i,\ \kappa_i,\ \chi_i,\ Y_i,\ p_i,\ \theta_i & Jacobi data and Jacobi angles & \S\ref{subsec:jacobi}\\
+F_i,\ \Theta & angle correction and the matched angle & \S\ref{subsec:angle}\\
+b_l,\ i_l & partition points and the nearer label on $[b_{l-1},b_l]$ & \cref{lem:pieces}\\
+\gamma_i,\ P_i,\ P & weight, weighted angular momentum, its value for the nearer body & \S\ref{subsec:momentum}\\
+T & first zero of $P(t^-)$ & \cref{lem:firstzero}\\
+S,\ G,\ \mathcal E & time change $\int d^{-2}$, auxiliary function, set of large momentum & \cref{prop:window}\\
+s,\ t_*,\ t_m,\ t_e,\ L & last large momentum, peak, minimum, end of the window, its length & \S\ref{subsec:window}\\
+d_*,\ d_0 & maximum of $d$ on $[s,T]$, minimum of $d$ on $[0,t_*]$ & \cref{prop:window}\\
+u,\ r,\ R,\ h,\ f,\ \mu & $u_i$, $r_i$, $r_j$, $h_i$, $f_i$, $\mu_i$ for the label $i$ fixed there & \S\ref{subsec:impulse}\\
+V,\ W,\ \beta,\ E,\ Z,\ \Lambda & initial speed, $\max(V,3/2)$, $m_j/m$, impulse, speed at unit distance with the same Kepler energy, $\int d^{-2}$ & \S\ref{subsec:impulse}\\
+t_f,\ \sigma,\ \hat e,\ \hat e^\perp,\ Q & speed bound: exit time, swept angle, frame, angular-momentum bound & \S\ref{subsec:speed}\\
+\bottomrule
+\end{tabular}
+\caption{Notation of \cref{sec:proof}.}\label{tab:notation}
+\end{table}
+
+Two numerical consequences of $m\le1/100$ are used repeatedly: $1\le\mu_i\le M\le1.01$, and
+$m_i/\mu_i\le 1/100$.
+
+\subsection{Jacobi angles}\label{subsec:jacobi}
+
+Since $-\conj{u_A}u_C$ has positive imaginary part $-u_A\times u_C$ on $(0,b)$ and is a positive real
+number at $0$ and $b$, its argument
+\[
+  \varphi=\arg(-\conj{u_A}u_C)
+\]
+is continuous on $[0,b]$, vanishes at $0$ and $b$, and lies in $(0,\pi)$ on $(0,b)$. Thus
+$\varphi$ is the oriented angle at $B$ from $-u_A$ to $u_C$, and
+\begin{equation}\label{eq:rho}
+  \rho^2=r_A^2+r_C^2+2r_Ar_C\cos\varphi,\qquad u_C\times u_A=r_Ar_C\sin\varphi .
+\end{equation}
+Define
+\[
+  h_A=-u_A\times\dot u_A,\qquad h_C=u_C\times\dot u_C,\qquad
+  \alpha_i=\frac{m_i}{\mu_i},\qquad \kappa_i=\frac{m_iM}{m_j\mu_i^2},\qquad Y_i=u_j-\alpha_iu_i,
+\]
+\[
+  p_i=\frac{r_i}{r_j},\qquad \theta_i=\arg\big(\ee^{\ii\varphi}+\alpha_ip_i\big),\qquad
+  \chi_i=\frac1{r_i^2}+\frac{\kappa_i}{|Y_i|^2}.
+\]
+Here $Y_i$ is the position of $j$ relative to the centre of mass of $i$ and $B$.
+
+\begin{lemma}\label[lemma]{lem:jacobi}
+On $[0,b]$ the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item Each $\theta_i$ is continuous, $\theta_i(0)=\theta_i(b)=0$, and $0<\theta_i\le\varphi$ on $(0,b)$.
+  Moreover $Y_i\neq0$; $\theta_A$ is the oriented angle from $-u_A$ to $Y_A$, and $\theta_C$ the
+  oriented angle from $Y_C$ to $-u_C$.
+\item The Jacobi angles and the angular momenta satisfy
+  \begin{equation}\label{eq:jac}
+    \dot\theta_i=\chi_ih_i,\qquad \dot h_i=m_j\,r_Ar_C\sin\varphi\,\big(\rho^{-3}-r_j^{-3}\big).
+  \end{equation}
+\item $h_i(0)>0$ and $h_i(b)<0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Choose continuous functions $\psi_A,\psi_C$ on $[0,b]$ with $-u_A=r_A\ee^{\ii\psi_A}$,
+$u_C=r_C\ee^{\ii\psi_C}$ and $\psi_C-\psi_A=\varphi$. For $y\ge0$ the number $\ee^{\ii\varphi}+y$ lies in
+the closed cone spanned by $\ee^{\ii\varphi}$ and $1$, and is nonzero because $\varphi<\pi$; hence its
+argument is continuous in $(\varphi,y)$, lies in $[0,\varphi]$, and is positive when $\varphi\in(0,\pi)$.
+This gives the statements on $\theta_i$. Next,
+\[
+  Y_A=r_C\ee^{\ii\psi_A}\big(\ee^{\ii\varphi}+\alpha_Ap_A\big),\qquad
+  Y_C=-r_A\ee^{\ii\psi_C}\big(\ee^{-\ii\varphi}+\alpha_Cp_C\big),
+\]
+so $Y_i\neq0$, $\arg Y_A=\psi_A+\theta_A$ and $\arg Y_C=\psi_C+\pi-\theta_C$, while
+$\arg(-u_C)=\psi_C+\pi$.
+
+(b) For a nonvanishing $C^1$ curve $z$ in $\C$, a continuous argument of $z$ has derivative
+$z\times\dot z/|z|^2$. Hence $\dot\psi_A=u_A\times\dot u_A/r_A^2=-h_A/r_A^2$ and
+$\dot\psi_C=h_C/r_C^2$. Substituting $u_j=Y_i+\alpha_iu_i$ in \eqref{eq:angmom}, the mixed terms
+cancel because $m_j\alpha_i=m_im_j(1-\alpha_i)$, and one obtains the Jacobi form of the angular
+momentum
+\[
+  J=\frac{m_i}{\mu_i}\,u_i\times\dot u_i+\frac{m_j\mu_i}{M}\,Y_i\times\dot Y_i .
+\]
+Since $J=0$, $Y_i\times\dot Y_i=-\kappa_i\,u_i\times\dot u_i$; that is, $Y_A\times\dot Y_A=\kappa_Ah_A$
+and $Y_C\times\dot Y_C=-\kappa_Ch_C$. Therefore
+$\dot\theta_A=Y_A\times\dot Y_A/|Y_A|^2-\dot\psi_A=\chi_Ah_A$ and
+$\dot\theta_C=\dot\psi_C-Y_C\times\dot Y_C/|Y_C|^2=\chi_Ch_C$. For the second identity,
+$u_i\times K(u_i)=0$ and $u_i\times(u_j-u_i)=u_i\times u_j$ give
+$u_i\times\ddot u_i=m_j\,(u_i\times u_j)(\rho^{-3}-r_j^{-3})$ by \eqref{eq:force}. With $h_A=-u_A\times\dot u_A$,
+$h_C=u_C\times\dot u_C$ and \eqref{eq:rho}, both cases give \eqref{eq:jac}.
+
+(c) Since $\theta_i(0)=0<\theta_i(t)$ for $t\in(0,b)$, we have $\dot\theta_i(0)\ge0$, and $\chi_i>0$
+gives $h_i(0)\ge0$. Suppose $h_i(0)=0$. At $t=0$ the vectors $u_A$, $u_C$, $Y_i$ lie on a line
+$\mathcal L$ through the origin; $u_i\times\dot u_i=0$ puts $\dot u_i$ on $\mathcal L$;
+$Y_i\times\dot Y_i=-\kappa_iu_i\times\dot u_i=0$ puts $\dot Y_i$ on $\mathcal L$; and therefore
+$\dot u_j=\dot Y_i+\alpha_i\dot u_i$ lies on $\mathcal L$. The reflection of the plane in $\mathcal L$
+maps solutions of the system \eqref{eq:force} to solutions and fixes this initial state, so by
+uniqueness $u_A$ and $u_C$ stay on $\mathcal L$, and $q$ is collinear on $[0,b]$. This contradicts the
+absence of syzygies in $(0,b)$. Hence $h_i(0)>0$, and the same argument at $b$ gives $h_i(b)<0$.
+\end{proof}
+
+\subsection{The matched angle and its bound}\label{subsec:angle}
+
+Let $F_i(x)=x+\arcsin(\alpha_i\sin x)$ for $x\in\R$, and
+\[
+  \Theta=\max\big(F_A(\theta_A),F_C(\theta_C)\big).
+\]
+
+\begin{lemma}\label[lemma]{lem:match}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item $F_i$ is strictly increasing, and $|F_i'-1|\le\alpha_i$.
+\item If $0\le\varphi<\pi$, $0\le y<1$ and $x=\arg(\ee^{\ii\varphi}+y)$, then $\varphi=x+\arcsin(y\sin x)$.
+\item At every $t\in[0,b]$, if $r_i\le r_j$, then $F_i(\theta_i)\ge\varphi\ge F_j(\theta_j)$; thus
+  $\Theta=F_i(\theta_i)\ge\varphi$, and at a tie $r_A=r_C$ both $F_A(\theta_A)$ and $F_C(\theta_C)$
+  equal $\varphi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $F_i'(x)-1=\alpha_i\cos x\,(1-\alpha_i^2\sin^2x)^{-1/2}$, and $\cos^2x\le1-\alpha_i^2\sin^2x$, so
+$|F_i'-1|\le\alpha_i<1$.
+
+(b) The number $\ee^{-\ii x}(\ee^{\ii\varphi}+y)$ is positive, so its imaginary part
+$\sin(\varphi-x)-y\sin x$ vanishes. The number $\ee^{-\ii\varphi}(\ee^{\ii\varphi}+y)=1+y\ee^{-\ii\varphi}$ has
+argument $x-\varphi$ and positive real part $1+y\cos\varphi$, so $|\varphi-x|<\pi/2$. Hence
+$\varphi-x=\arcsin(y\sin x)$.
+
+(c) Let $x_i=\arg(\ee^{\ii\varphi}+\alpha_i)$; by (b) with $y=\alpha_i$, $F_i(x_i)=\varphi$. For fixed
+$\varphi\in(0,\pi)$ the argument of $\ee^{\ii\varphi}+y$ is decreasing in $y\ge0$, since its cotangent
+$(\cos\varphi+y)/\sin\varphi$ is increasing; for $\varphi=0$ it vanishes for all $y$. If $r_i\le r_j$,
+then $p_i\le1$, so $\theta_i\ge x_i$ and $F_i(\theta_i)\ge F_i(x_i)=\varphi$ by (a). If $r_j\ge r_i$, then
+$p_j\ge1$, so $\theta_j\le x_j$ and $F_j(\theta_j)\le\varphi$. At a tie both inequalities hold for both
+labels.
+\end{proof}
+
+\begin{lemma}[Angle bound]\label[lemma]{lem:anglebound}
+On $[0,b]$ we have $0\le\varphi\le\Theta\le2\pi/3$. Consequently $\cos\varphi\ge-1/2$,
+\[
+  \rho^2\ge r_A^2+r_C^2-r_Ar_C\ge\tfrac34D^2,\qquad\text{and}\qquad \rho\ge\tfrac{\sqrt3}2D\ge\tfrac{\sqrt3}2d .
+\]
+\end{lemma}
+
+\begin{proof}
+$\Theta$ is continuous on $[0,b]$ and vanishes at the endpoints, where $\varphi=\theta_i=0$. Let
+$t_\Theta$ be a point where $\Theta$ attains its maximum, and suppose $\Theta(t_\Theta)>0$, so that
+$t_\Theta\in(0,b)$. Let $i$ be a label with $r_i(t_\Theta)\le r_j(t_\Theta)$. By \cref{lem:match}(c),
+$F_i(\theta_i(t))\le\Theta(t)\le\Theta(t_\Theta)=F_i(\theta_i(t_\Theta))$ for all $t$, so the smooth
+function $F_i(\theta_i)$ has an interior maximum at $t_\Theta$. Its derivative is
+$F_i'(\theta_i)\chi_ih_i$ with a positive continuous factor $F_i'(\theta_i)\chi_i$; hence
+$h_i(t_\Theta)=0$, and $\dot h_i(t_\Theta)\le0$, for otherwise $h_i$, and with it $F_i(\theta_i)$, would
+increase just after $t_\Theta$. Since $\sin\varphi>0$ at $t_\Theta$, \eqref{eq:jac} gives $\rho\ge r_j$,
+and \eqref{eq:rho} gives $\cos\varphi\ge-p/2$ with $p=p_i(t_\Theta)\le1$; thus
+$\varphi\le\arccos(-p/2)$.
+
+At $t_\Theta$, \cref{lem:match}(b) with $y=\alpha_ip$ gives $\varphi=\theta_i+\arcsin(\alpha_ip\sin\theta_i)$,
+and the mean value theorem in $p$ gives
+\[
+  \Theta-\varphi=\arcsin(\alpha_i\sin\theta_i)-\arcsin(\alpha_ip\sin\theta_i)
+  \le(1-p)\frac{\alpha_i}{\sqrt{1-\alpha_i^2}}\le\frac{1-p}2 .
+\]
+Hence $\Theta(t_\Theta)\le\arccos(-p/2)+(1-p)/2$. The right-hand side is nondecreasing in
+$p\in[0,1]$, since its derivative is $\tfrac12(1-p^2/4)^{-1/2}-\tfrac12\ge0$, and equals $2\pi/3$ at
+$p=1$. Thus $\Theta(t_\Theta)\le2\pi/3$. Together with \cref{lem:match}(c) this proves $0\le\varphi\le\Theta\le2\pi/3$.
+Then \eqref{eq:rho} and $\cos\varphi\ge-1/2$ give $\rho^2\ge r_A^2+r_C^2-r_Ar_C=(d-D/2)^2+\tfrac34D^2$.
+\end{proof}
+
+\subsection{Force and speed}\label{subsec:force}
+
+\begin{lemma}\label[lemma]{lem:force}
+On $[0,b]$,
+\[
+  |f_i|\le\frac{1.2\,m_j}{r_j^2}\le\frac{1.2\,m_j}{d^2},\qquad
+  m_A|\dot u_A|^2+m_C|\dot u_C|^2\le\frac{2.1\,m}d .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\lambda=\rho/r_j$ and $p=p_i$. Writing $u_j=r_jz_1$ and $u_i=r_jz_2$ with $|z_1|=1$ and
+$|z_2|=p$, we have $|z_1-z_2|=\lambda$ and $(z_1-z_2)\cdot z_1=(1-p^2+\lambda^2)/2$, so
+\[
+  \frac{r_j^4|f_i|^2}{m_j^2}=|K(z_1-z_2)-K(z_1)|^2
+  =1+\frac1{\lambda^4}-\frac{1-p^2+\lambda^2}{\lambda^3}
+  =1+\frac{1-\lambda(1+\lambda^2-p^2)}{\lambda^4}.
+\]
+By \cref{lem:anglebound}, $\lambda^2\ge p^2-p+1=(p-\tfrac12)^2+\tfrac34$. Hence $\lambda\ge\sqrt3/2>5/6$,
+$\lambda^2-p^2\ge1-p$, and $\lambda(p-\tfrac12)\le\tfrac12(\lambda^2+(p-\tfrac12)^2)\le\lambda^2-\tfrac38$.
+Therefore
+\[
+  1-\lambda(1+\lambda^2-p^2)\le1-\lambda(2-p)=1-\tfrac32\lambda+\lambda(p-\tfrac12)
+  \le\lambda^2-\tfrac32\lambda+\tfrac58\le\lambda^2-\tfrac58\le\tfrac25\lambda^4,
+\]
+where the last two steps use $\lambda\ge5/6$ and $(\lambda^2-\tfrac54)^2\ge0$. Thus
+$r_j^4|f_i|^2\le1.4\,m_j^2<(1.2\,m_j)^2$. For the second bound, \eqref{eq:energy},
+$\rho\ge\tfrac{\sqrt3}2d$ and $m_Am_C\le m^2/4$ give
+$m_A|\dot u_A|^2+m_C|\dot u_C|^2\le2M\big(m+m^2/(2\sqrt3)\big)/d\le2.03\,m/d$, which is at most
+$2.1\,m/d$.
+\end{proof}
+
+\subsection{The nearer body and a weighted angular momentum}\label{subsec:momentum}
+
+\begin{lemma}\label[lemma]{lem:pieces}
+There are $0=b_0<b_1<\dots<b_N=b$ and labels $i_1,\dots,i_N\in\{A,C\}$ such that
+$r_{i_l}=d$ on $[b_{l-1},b_l]$ for each $l$.
+\end{lemma}
+
+\begin{proof}
+Let $X=(u_A,\dot u_A,u_C,\dot u_C)\in\R^8$. By \eqref{eq:force}, $\dot X=\Phi(X)$, where the components of
+$\Phi$ are polynomials in the components of $X$ and in $r_A^{-1}$, $r_C^{-1}$, $\rho^{-1}$. Each of
+these is $(x^2+y^2)^{-1/2}$ for two real linear functions $x$, $y$ of $X$ with $x^2+y^2>0$ along the
+solution. Replacing the real coordinates by complex ones and using the principal branch of the
+square root, $\Phi$ extends to a holomorphic field on an open subset of $\C^8$ containing
+$X(\mathcal J)$, where $\mathcal J$ is a compact interval in the domain of $q$ whose interior contains
+$[0,b]$. By \cref{lem:ode}(b), $X$ is real-analytic on $\mathcal J$, and so is the polynomial
+$r_A^2-r_C^2$ in $X$. If it vanishes
+identically, take $N=1$ and $i_1=A$. Otherwise it has finitely many zeros in $[0,b]$, and its
+sign is constant between consecutive zeros.
+\end{proof}
+
+We fix such a partition. The intervals $[b_{l-1},b_l]$ are the \emph{pieces}, and $i_l$ is the
+\emph{nearer label} on the $l$-th piece. On each piece $d=r_{i_l}$ is smooth, and by
+\cref{lem:match}(c), $\Theta=F_{i_l}(\theta_{i_l})$ there. Define
+\[
+  \gamma_i=1+m_i\big(1+\cos F_i(\theta_i)\big),\qquad P_i=\frac{m\,h_i}{m_j\gamma_i},
+\]
+and let $P(t)=P_{i_l}(t)$ for $t\in[b_{l-1},b_l)$, $P(b)=P_{i_N}(b)$, and
+$P(t^-)=P_{i_l}(t)$ for $t\in(b_{l-1},b_l]$. Thus $P$ is right-continuous with left limits
+$P(t^-)$, and $P(t^-)=P(t)$ except possibly at the points $b_l$. Since $\gamma_i\ge1$, $P_i$ has the
+sign of $h_i$.
+
+\begin{lemma}[Jumps]\label[lemma]{lem:jumps}
+For $0<l<N$, $P(b_l)\ge P(b_l^-)$.
+\end{lemma}
+
+\begin{proof}
+If $i_l=i_{l+1}$ there is nothing to prove. Otherwise $r_A=r_C=d$ at $b_l$, and by
+\cref{lem:match}(c) $F_A(\theta_A)=F_C(\theta_C)=\varphi$ there, so $\gamma_i=1+m_i(1+\cos\varphi)$. Write
+$u_A=-r_A\ee^{\ii\psi_A}$, $u_C=r_C\ee^{\ii\psi_C}$ as in the proof of \cref{lem:jacobi}, so that
+$\dot u_A=-(\dot r_A+\ii r_A\dot\psi_A)\ee^{\ii\psi_A}$, $\dot u_C=(\dot r_C+\ii r_C\dot\psi_C)\ee^{\ii\psi_C}$,
+$h_A=-r_A^2\dot\psi_A$ and $h_C=r_C^2\dot\psi_C$. Then
+\[
+  u_C\times\dot u_A=-r_Ar_C\dot\psi_A\cos\varphi+r_C\dot r_A\sin\varphi,\qquad
+  u_A\times\dot u_C=-r_Ar_C\dot\psi_C\cos\varphi-r_A\dot r_C\sin\varphi,
+\]
+and with $u_C\times\dot u_C=h_C$, $u_A\times\dot u_A=-h_A$ and $r_A=r_C=d$ we get
+\[
+  (u_C-u_A)\times(\dot u_C-\dot u_A)=(h_C-h_A)(1+\cos\varphi)+d\,(\dot r_C-\dot r_A)\sin\varphi .
+\]
+Inserting this into \eqref{eq:angmom} with $J=0$ yields
+\[
+  -m_A\gamma_C h_A+m_C\gamma_A h_C+m_Am_C\,d\,(\dot r_C-\dot r_A)\sin\varphi=0,
+\]
+and hence
+\[
+  P_C-P_A=\frac{m\,d\,(\dot r_A-\dot r_C)\sin\varphi}{\gamma_A\gamma_C}.
+\]
+If $i_l=A$ and $i_{l+1}=C$, then $r_C-r_A$ is nonnegative before $b_l$ and nonpositive after it,
+so $\dot r_A\ge\dot r_C$ at $b_l$, and $P(b_l)-P(b_l^-)=P_C-P_A\ge0$ since $\sin\varphi\ge0$. The case
+$i_l=C$, $i_{l+1}=A$ is symmetric.
+\end{proof}
+
+\begin{lemma}[First zero]\label[lemma]{lem:firstzero}
+There is $T\in(0,b)$ such that $P(t)>0$ for $t\in[0,T)$, $P(t^-)>0$ for $t\in(0,T)$, and
+$P(T^-)=0$. On $[0,T]$, $\Theta$ is continuous and nondecreasing, $\Theta(0)=0$, and $\Theta(t)>0$
+for $t>0$. On each piece, $h_{i_l}\ge0$ on $[b_{l-1},b_l]\cap[0,T]$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:jacobi}(c), $P(0)=P_{i_1}(0)>0$ and $P_{i_N}(b)<0$. If $P_{i_l}$ has no zero on its
+piece and $P_{i_l}(b_{l-1})>0$, then $P_{i_l}(b_l)>0$, and $P_{i_{l+1}}(b_l)>0$ by \cref{lem:jumps}.
+Hence there is a first piece on which $P_{i_l}$ has a zero; let $T$ be its first zero there. Then
+$T>b_{l-1}$ because $P_{i_l}(b_{l-1})>0$, and $T<b$ because $P_{i_N}(b)\neq0$. The sign statements
+follow, and $h_{i_l}\ge0$ on the parts of the pieces in $[0,T]$, with $h_{i_l}>0$ on $[0,T)$. On each
+piece $\dot\Theta=F_{i_l}'(\theta_{i_l})\chi_{i_l}h_{i_l}$ by \eqref{eq:jac}, which is positive on $[0,T)$;
+since $\Theta$ is continuous and $\Theta(0)=0$, the remaining statements follow.
+\end{proof}
+
+\begin{lemma}[Estimates on a piece]\label[lemma]{lem:piece}
+Let $i=i_l$ be the nearer label on a piece, with partner $j$. On $[b_{l-1},b_l]\cap[0,T]$:
+\begin{enumerate}[label=(\alph*)]
+\item $0\le h_i\le P_i$;
+\item $(1-m)\,h_i/d^2\le\dot\Theta\le2P_i/d^2$;
+\item $\dot P_i\ge-m\,d\sin\varphi/D^2\ge-(m/d)\min(1,\Theta)$;
+\item $\ddot d=-\mu_i/d^2+h_i^2/d^3+(u_i/d)\cdot f_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Here $r_i=d$, $r_j=D$ and $h_i\ge0$.
+(a) $m_j\gamma_i\le m_j(1+2m_i)\le m_j+m_i=m$, since $2m_j\le1$; hence $P_i\ge h_i$.
+(b) By \cref{lem:match}(a), $\dot\Theta=F_i'(\theta_i)\chi_ih_i$ with $1-m\le F_i'\le1+m$, and
+$\chi_i\ge1/d^2$. Moreover $|Y_i|\ge r_j-\alpha_ir_i\ge(1-\alpha_i)D=D/\mu_i$, so
+$\chi_i\le(1+\kappa_i\mu_i^2)/d^2=(1+m_iM/m_j)/d^2$. Using $h_i=m_j\gamma_iP_i/m$,
+$m_j+m_iM=m(1+m_i)$ and $\gamma_i\le1+2m$, we get $\dot\Theta\le(1+m)^2(1+2m)P_i/d^2\le2P_i/d^2$.
+(c) $\dot P_i=(m/m_j)\big(\dot h_i/\gamma_i-h_i\dot\gamma_i/\gamma_i^2\big)$ and
+$\dot\gamma_i=-m_i\sin\Theta\,F_i'(\theta_i)\chi_ih_i\le0$, because $0\le\Theta\le2\pi/3$. By
+\eqref{eq:jac}, $\dot h_i\ge-m_j\,d\,D\sin\varphi\,D^{-3}$, and $\gamma_i\ge1$. Hence
+$\dot P_i\ge-m\,d\sin\varphi/D^2$, and $d/D^2\le1/d$, $\sin\varphi\le\min(1,\varphi)\le\min(1,\Theta)$.
+(d) For $r=|u|$ one has $\ddot r=(|\dot u|^2-\dot r^2)/r+u\cdot\ddot u/r$ and $|\dot u|^2-\dot r^2=(u\times\dot u)^2/r^2$;
+insert \eqref{eq:force}.
+\end{proof}
+
+\subsection{A radial clock}\label{subsec:clock}
+
+\begin{lemma}\label[lemma]{lem:clock}
+Let $g$ be a positive continuous function on $[t',t'']$. Suppose that $[t',t'']$ is the union of
+finitely many consecutive closed intervals, on each of which $g$ is $C^2$ with
+$\ddot g\le-1/(2g^2)$, and that $\dot g(\varsigma^+)\le\dot g(\varsigma^-)$ at each common endpoint
+$\varsigma$ of two consecutive intervals. Put $S(t)=\int_{t'}^tg^{-2}\dd\tau$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\dot g(t'^+)\le0$, then $g(t)S(t)^2\le4$ for $t\in[t',t'']$, and
+  $\int_{t'}^{t''}g^{-1}\dd t\le\pi\sqrt{g(t')}$.
+\item If $\dot g(t''^-)\ge0$, then $\int_{t'}^{t''}g^{-1}\dd t\le\pi\sqrt{g(t'')}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Regard $\Psi=1/g$ as a function of $S$, which increases strictly and continuously with $t$. On
+each of the intervals, $\Psi_S=-\dot g$ and $\Psi_{SS}=-g^2\ddot g\ge1/2$, and at each common endpoint
+$\varsigma$ the derivative $\Psi_S$ jumps by $-(\dot g(\varsigma^+)-\dot g(\varsigma^-))\ge0$. Since $\Psi_S\ge0$
+at $S=0$, we get $\Psi_S\ge S/2$ and $\Psi\ge1/g(t')+S^2/4$. In particular $gS^2\le4$, and
+\[
+  \int_{t'}^{t''}\frac{\dd t}{g}=\int g\dd S=\int\frac{\dd S}{\Psi}
+  \le\int_0^\infty\frac{\dd S}{1/g(t')+S^2/4}=\pi\sqrt{g(t')} .
+\]
+(b) The function $\tilde g(t)=g(t'+t''-t)$ satisfies the hypotheses of (a). Indeed, on the
+reflected intervals $\ddot{\tilde g}\le-1/(2\tilde g^2)$; at a reflected common endpoint
+$\tilde\varsigma=t'+t''-\varsigma$ the inequality $\dot g(\varsigma^+)\le\dot g(\varsigma^-)$ becomes
+$\dot{\tilde g}(\tilde\varsigma^+)=-\dot g(\varsigma^-)\le-\dot g(\varsigma^+)=\dot{\tilde g}(\tilde\varsigma^-)$, so the
+derivative jumps remain downward under the reversal of time; and $\dot{\tilde g}(t'^+)=-\dot g(t''^-)\le0$.
+\end{proof}
+
+We say that the momentum is \emph{small} on an interval $[t',t'']\subset[0,T]$ if
+$P(t)\le\sqrt{d(t)}/2$ for $t\in[t',t'')$ and $P(t^-)\le\sqrt{d(t)}/2$ for $t\in(t',t'']$. Intersections
+of $[t',t'']$ with the pieces that reduce to a point are discarded. On each remaining intersection
+$h_{i_l}\le P_{i_l}\le\sqrt d/2$, at its right end by the left limit, and \cref{lem:piece}(d) and
+\cref{lem:force} give
+\begin{equation}\label{eq:concave}
+  \ddot d\le\frac{-1+1/4+1.2m}{d^2}\le-\frac1{2d^2}.
+\end{equation}
+Together with \cref{lem:min}, \cref{lem:clock} applies to $g=d$ on $[t',t'']$, the intervals being
+the remaining intersections of $[t',t'']$ with the pieces.
+
+\subsection{A large excursion}\label{subsec:window}
+
+\begin{proposition}\label[proposition]{prop:window}
+There are $0\le t_m<t_e\le T$ such that, with $d_0=d(t_m)$,
+\begin{enumerate}[label=(\roman*)]
+\item $\dot d(t_m^+)=0$, and $d\ge d_0$ on $[t_m,t_e]$;
+\item $\max_{[t_m,t_e]}d\ge63\,d_0$;
+\item $P(t_e^-)\le\sqrt{d_0}/2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the momentum is not small on $[0,T]$.} Suppose it is. Since $\dot d(0^+)\le0$,
+\cref{lem:clock}(a) on $[0,T]$ gives $dS^2\le4$ with $S(t)=\int_0^td^{-2}\dd\tau$. Put
+$G=SP-\Theta/4$, regarded as a function of $S$. On each piece, \cref{lem:piece}(b),(c) give
+$\Theta_S=d^2\dot\Theta\le2P$ and $P_S=d^2\dot P\ge-m\,\Theta d$, hence
+\[
+  G_S-\frac{G}{2S}=P+SP_S-\frac{\Theta_S}4-\frac P2+\frac{\Theta}{8S}
+  \ge\Big(\frac18-mS^2d\Big)\frac{\Theta}{S}\ge\Big(\frac18-4m\Big)\frac\Theta S>0
+\]
+for $S>0$. Thus $G/\sqrt S$ is strictly increasing on each piece, and it does not decrease at the
+points $b_l$, where $P$ jumps upwards and $S$, $\Theta$ are continuous. Each $P_{i_l}$ is continuous on
+the closed piece $[b_{l-1},b_l]$, so $\bar P=\max_l\max_{[b_{l-1},b_l]}|P_{i_l}|$ bounds $P$ and $P(t^-)$ on $[0,T]$; since $\Theta(0)=0$ and $\Theta_S\le2P$, $\Theta\le2\bar PS$, so
+$|G|/\sqrt S\le\tfrac32\bar P\sqrt S\to0$ as $t\to0^+$. Hence $S(T)P(T^-)-\Theta(T)/4>0$. But
+$P(T^-)=0$ and $\Theta(T)>0$, a contradiction.
+
+\emph{Step 2: the last large momentum.} By Step~1, and since $P(t^-)\le P(t)$ and $P(T^-)=0$, the set
+$\mathcal E=\{t\in[0,T):P(t)\ge\sqrt{d(t)}/2\}$ is nonempty. The function $P$ is upper
+semicontinuous on $[0,T)$, being right-continuous with upward jumps, and $\sqrt d$ is continuous,
+so $\mathcal E$ is closed in $[0,T)$. As $t\to T^-$, $P(t)\to P(T^-)=0$, so $\mathcal E$ is contained
+in $[0,T']$ for some $T'<T$ and has a largest element $s$. By right continuity, $P(s)\le\sqrt{d(s)}/2$,
+so $P(s)=\sqrt{d(s)}/2$, and the momentum is small on $[s,T]$.
+
+\emph{Step 3: the peak.} By \cref{lem:piece}(c) and \cref{lem:jumps},
+\[
+  \tfrac12\sqrt{d(s)}=P(s)-P(T^-)\le m\int_s^T\frac{\dd t}{d}.
+\]
+Let $t_*\in[s,T]$ be a point where $d$ attains its maximum $d_*$ on $[s,T]$. If $t_*<T$, then
+$\dot d(t_*^+)\le0$, and \cref{lem:clock}(a) on $[t_*,T]$ gives $\int_{t_*}^Td^{-1}\le\pi\sqrt{d_*}$.
+If $t_*>s$, then $\dot d(t_*^-)\ge0$, and \cref{lem:clock}(b) on $[s,t_*]$ gives
+$\int_s^{t_*}d^{-1}\le\pi\sqrt{d_*}$; here the momentum is small on $[s,t_*]$, including the point
+$s$, where $P=\sqrt d/2$. Hence $\tfrac12\sqrt{d(s)}\le2\pi m\sqrt{d_*}$, and
+\[
+  \frac{d_*}{d(s)}\ge\frac1{(4\pi m)^2}\ge\Big(\frac{25}{\pi}\Big)^2>63 .
+\]
+
+\emph{Step 4: the window.} Let $t_m\in[0,t_*]$ be a point where $d$ attains its minimum
+$d_0$ on $[0,t_*]$. Since $d_0\le d(s)<d_*$, we have $t_m<t_*$, so $d\ge d_0$ just to the right of
+$t_m$ and $\dot d(t_m^+)\ge0$. If $t_m=0$, then $\dot d(t_m^+)\le0$ by assumption. If $t_m>0$, then
+$d\ge d_0$ on $[0,t_m]$ gives $\dot d(t_m^-)\le0$, and $\dot d(t_m^+)\le\dot d(t_m^-)$ by \cref{lem:min}.
+Hence $\dot d(t_m^+)=0$. If $d>d_0$ on $(t_*,T]$, let $t_e=T$; otherwise let $t_e$ be the first
+point of $(t_*,T]$ with $d(t_e)=d_0$, which exists because $d(t_*)>d_0$. Then $d\ge d_0$ on
+$[t_m,t_*]$ by the choice of $t_m$, and on $[t_*,t_e]$ by the choice of $t_e$, which proves (i);
+(ii) holds because $t_*\in[t_m,t_e]$ and $d_*\ge63\,d(s)\ge63\,d_0$. For (iii), if $t_e=T$ then
+$P(t_e^-)=0$; otherwise $t_e\in(s,T)$, and the smallness of the momentum on $[s,T]$ gives
+$P(t_e^-)\le\sqrt{d(t_e)}/2=\sqrt{d_0}/2$.
+\end{proof}
+
+\paragraph{Change of units.} Let $\ell=1/d_0$ and replace $q$ by
+$t\mapsto\ell\,q(t_m+\ell^{-3/2}t)$, which by \cref{lem:sym}(iii),(iv) is a solution with $J=0$
+and $H\le0$. Under this change the $BB$ interval $[0,b]$, the pieces, the times $T$, $t_m$, $t_e$
+correspond under $t\mapsto t_m+\ell^{-3/2}t$; the angles $\varphi$, $\theta_i$, $\Theta$ are unchanged;
+the distances $r_i$, $\rho$, $d$, $D$ are multiplied by $\ell$, the velocities by $\ell^{-1/2}$, and
+$h_i$, $P_i$, $P$ by $\ell^{1/2}$. The constructions and lemmas above are invariant under
+translations of time. We keep the notation for the new solution. Then $t_m=0$, and with $L=\ell^{3/2}(t_e-t_m)$ the window $[0,L]$
+is contained in $[0,T]$ and, since $P(t_e^-)\le\sqrt{d_0}/2$ becomes
+$P(L^-)\le\ell^{1/2}\sqrt{d_0}/2=1/2$, satisfies
+\begin{equation}\label{eq:window}
+  d(0)=1,\quad \dot d(0^+)=0,\quad d\ge1\text{ on }[0,L],\quad \max_{[0,L]}d\ge63,\quad
+  P(L^-)\le\tfrac12 .
+\end{equation}
+Since $[0,L]$ corresponds to $[t_m,t_e]\subset[0,T]$, the bounds of
+\cref{lem:anglebound,lem:force,lem:piece} hold on $[0,L]$, with the pieces restricted to it; in
+particular $\sin\varphi\ge0$ and $0\le\Theta\le2\pi/3$ there, and $P>0$ on $[0,L)$ by \cref{lem:firstzero}.
+
+\subsection{The initial speed and the impulse}\label{subsec:impulse}
+
+Let $i$ be the nearer label of the piece $[b_{l-1},b_l]$ with $b_{l-1}\le0<b_l$, and $j$ its
+partner. For the rest of the proof we follow this label on all of $[0,L]$, also at times when
+$j$ is nearer, and write
+\[
+  u=u_i,\quad r=r_i,\quad R=r_j,\quad h=h_i,\quad f=f_i,\quad \mu=\mu_i .
+\]
+The quantities $d$, $\Theta$ and $P$ still refer to the nearer body.
+
+\begin{lemma}\label[lemma]{lem:start}
+$r(0)=1$, $\dot r(0)=0$, and $V=h(0)=|\dot u(0)|$ satisfies $P(0)\ge V$ and $V^2\ge1-1.2m$.
+\end{lemma}
+
+\begin{proof}
+On $[0,\min(b_l,L)]$ we have $r=d\ge1$, so $r(0)=1$ and $\dot r(0)=\dot d(0^+)=0$; hence
+$\ddot r(0)\ge0$.
+Since $h\ge0$ there and $|\dot u|^2=\dot r^2+h^2/r^2$, $h(0)=|\dot u(0)|$, and $P(0)=P_i(0)\ge V$ by
+\cref{lem:piece}(a). By \cref{lem:piece}(d) and \cref{lem:force},
+$0\le\ddot r(0)\le-\mu+V^2+1.2m$, and $\mu\ge1$.
+\end{proof}
+
+Put
+\[
+  W=\max(V,\tfrac32),\quad \beta=\frac{m_j}m,\quad E=\int_0^L|f|\dd t,\quad
+  \Lambda=\int_0^L\frac{\dd t}{d^2},\quad Z=\Big(|\dot u|^2+2\mu\big(1-\tfrac1r\big)\Big)^{1/2}.
+\]
+Here $Z$ is well defined and $Z\ge|\dot u|$, because $r\ge d\ge1$ on $[0,L]$.
+
+\begin{lemma}[Impulse]\label[lemma]{lem:impulse}
+On $[0,L]$, $|Z-V|\le E$, and $E\le0.04\,W$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:force}, $(Z^2)\dot{}=2\dot u\cdot\ddot u+2\mu\dot r/r^2=2\dot u\cdot f$, and $Z(0)=V$. For
+$\iota>0$ the derivative of $(Z^2+\iota^2)^{1/2}$ is bounded in absolute value by $|f|$, because
+$|\dot u|\le Z$; integrating and letting $\iota\to0$ gives $|Z-V|\le E$, so $|\dot u|\le Z\le W+E$.
+For the partner, \cref{lem:force} gives $m_j|\dot u_j|^2\le2.1m/d$, hence
+$\beta^2|\dot u_j|^2\le2.1\beta/d\le2.1$ and $\beta|\dot u_j|\le3/2$, since $d\ge1$ and $\beta\le1$. Thus $\beta|\dot u_k|\le W+E$ for both labels $k$.
+
+On a piece with nearer label $k$, $h_k\le d|\dot u_k|$, so \cref{lem:piece}(b) gives
+$\beta h_k^2/d^3\le\beta|\dot u_k|h_k/d^2\le(W+E)\dot\Theta/(1-m)$. With \cref{lem:piece}(d),
+$\mu_k\ge1$ and $|f_k|\le1.2m/d^2$,
+\[
+  \beta\ddot d\le-\frac{(1-1.2m)\beta}{d^2}+\frac{W+E}{1-m}\dot\Theta .
+\]
+Integrate over the pieces of $[0,L]$. The derivative of $d$ starts at $\dot d(0^+)=0$, its
+jumps are nonpositive by \cref{lem:min}, and $\beta\dot d(L^-)\ge-\beta|\dot u_k(L)|\ge-(W+E)$ for the
+nearer label $k$ at $L^-$. Since $\Theta$ is continuous with $0\le\Theta\le2\pi/3$,
+\[
+  (1-1.2m)\beta\Lambda\le(W+E)\Big(1+\frac{2\pi/3}{1-m}\Big),\qquad\text{so}\qquad
+  \beta\Lambda\le\frac{1+2.116}{0.988}(W+E)\le3.2(W+E).
+\]
+Finally $|f|\le1.2m_j/R^2\le1.2m_j/d^2$, so $E\le1.2\,m_j\Lambda=1.2\,m\beta\Lambda\le0.0384(W+E)$, and
+$E\le(0.0384/0.9616)W<0.04W$.
+\end{proof}
+
+\subsection{The speed bound}\label{subsec:speed}
+
+\begin{lemma}\label[lemma]{lem:speed}
+$V^2>2.27$. In particular $W=V$ and $E\le0.04V$.
+\end{lemma}
+
+\begin{proof}
+Since $r\ge d$, $r(0)=1$ and $\max_{[0,L]}d\ge63$, there is a first time $t_f\in(0,L]$ with $r(t_f)=16$,
+and $r\le16$ on $[0,t_f]$.
+
+\emph{The angular momentum stays positive.} On $[0,t_f]$, $|\dot h|=|u\times f|\le16|f|$, so
+$|h-V|\le16E\le0.64W$. If $W=V$, this gives $h\ge0.36V>0$; if $W=3/2$, it gives
+$h\ge V-0.96>0$, since $V\ge\sqrt{0.988}$ by \cref{lem:start}. Hence $h>0$ on $[0,t_f]$.
+
+\emph{Swept angle.} Let $\hat e=u/r$, and let $\hat e^\perp$ be $\hat e$ turned by $-\pi/2$ if $i=A$ and by
+$+\pi/2$ if $i=C$. Then $\dot{\hat e}=\dot\sigma\,\hat e^\perp$ and $\dot u=\dot r\,\hat e+(h/r)\hat e^\perp$, with
+$\sigma(t)=\int_0^th\,r^{-2}\dd\tau$. Since $h>0$ and $\chi_i\ge1/r^2$, \eqref{eq:jac} gives
+$0\le\sigma(t)\le\theta_i(t)-\theta_i(0)\le2\pi/3$ for $t\in[0,t_f]$, because $0\le\theta_i\le\varphi\le2\pi/3$.
+
+\emph{Bounded gain of angular momentum.} If $\dot h>0$ at some time, then $\sin\varphi>0$ and
+$\rho<R$ by \eqref{eq:jac}; this uses $\sin\varphi\ge0$ on $[0,L]$. By \cref{lem:anglebound},
+$R^2>\rho^2\ge r^2+R^2-rR$, hence $r<R$, so $R=D$ and $\rho\ge\tfrac{\sqrt3}2R$. Then
+\[
+  \dot h\le m_jrR\big((4/3)^{3/2}-1\big)R^{-3}\le0.55\,m_j\,r/R^2\le0.55\,m_j/r
+  \qquad\text{wherever }\dot h>0 .
+\]
+Where $\dot h\le0$ we have $(h^2)\dot{}\le0$, since $h>0$. Consequently
+$(h^2)\dot{}\le1.1\,m_jh/r=1.1\,m_jr\dot\sigma\le17.6\,m_j\dot\sigma$ on $[0,t_f]$, and with
+$Q=\max\big(W,\max_{[0,t_f]}h\big)$,
+\[
+  Q^2\le W^2+17.6\,m_j\cdot\frac{2\pi}3\le W^2+0.369\le\Big(\frac{13}{12}W\Big)^2,
+\]
+because $\big((13/12)^2-1\big)W^2\ge0.1736\cdot2.25>0.39$.
+
+\emph{Projection on the final tangent.} Let $\sigma_f=\sigma(t_f)$. For $t\in[0,t_f]$,
+$-\hat e(t)\cdot\hat e^\perp(t_f)=\sin(\sigma_f-\sigma(t))\ge0$, since $0\le\sigma_f-\sigma(t)\le2\pi/3$.
+Projecting \eqref{eq:force} on $\hat e^\perp(t_f)$ and integrating, with $\dot u(0)=V\hat e^\perp(0)$,
+$\mu\ge1$ and $r^{-2}=\dot\sigma/h\ge\dot\sigma/Q$, we obtain
+\[
+  \frac Q{16}\ge\frac{h(t_f)}{r(t_f)}=\dot u(t_f)\cdot\hat e^\perp(t_f)
+  \ge V\cos\sigma_f+\int_0^{t_f}\frac{\sin(\sigma_f-\sigma)}{r^2}\dd t-E
+  \ge V\cos\sigma_f+\frac{1-\cos\sigma_f}{Q}-E .
+\]
+The right-hand side equals $1/Q+(V-1/Q)\cos\sigma_f-E$. Since $V\ge\sqrt{0.988}>2/3\ge1/Q$ and
+$\cos\sigma_f\ge-1/2$, it is at least $3/(2Q)-V/2-E\ge3/(2Q)-W/2-E$. Using $Q\le13W/12$ and
+$E\le0.04W$,
+\[
+  \frac{3}{2\cdot\frac{13}{12}W}\le\frac3{2Q}\le\frac W2+\frac{Q}{16}+E
+  \le\Big(\frac12+\frac{13}{192}+0.04\Big)W,
+\]
+so that
+\[
+  W^2\ge\frac{3}{\frac{13}6\big(\frac12+\frac{13}{192}+0.04\big)}>2.278 .
+\]
+As $W^2>9/4$, $W=V$, and $V^2>2.27$.
+\end{proof}
+
+\subsection{Escape and the total torque}\label{subsec:escape}
+
+\begin{lemma}\label[lemma]{lem:escape}
+On $[0,L]$, $r\ge t/5$ and $|\dot R|\le2/\sqrt R$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:force}, $\tfrac12(r^2)\ddot{}=|\dot u|^2+u\cdot\ddot u=Z^2-2\mu+\mu/r+u\cdot f$. Integrating
+twice from $r(0)=1$, $\dot r(0)=0$, and writing $Z^2(\tau)=V^2+\int_0^\tau2\dot u\cdot f$, we obtain
+\[
+  r^2(t)=1+(V^2-2\mu)t^2+2\int_0^t(t-\tau)\frac{\mu}{r}\dd\tau
+  +2\int_0^t(t-\tau)\big[u(\tau)+(t-\tau)\dot u(\tau)\big]\cdot f(\tau)\dd\tau .
+\]
+Since $|\dot u|\le Z\le V+E$, we have $|u(\tau)|=r(\tau)\le1+(V+E)\tau$, and hence
+$(t-\tau)|u(\tau)|+(t-\tau)^2|\dot u(\tau)|\le(t-\tau)\big(1+(V+E)t\big)\le t\big(1+(V+E)t\big)$. Dropping
+the nonnegative third term,
+\[
+  r^2(t)\ge1+(V^2-2\mu)t^2-2tE\big(1+(V+E)t\big).
+\]
+With $\zeta=Vt$, $E\le0.04V$, $\mu\le1.01$ and $V^2>2.27$ (\cref{lem:speed}),
+\[
+  r^2\ge1-0.08\zeta+\Big(1-\frac{2.02}{2.27}-0.0832\Big)\zeta^2\ge1-0.08\zeta+0.026\zeta^2
+  \ge\frac{\zeta^2}{50}\ge\frac{t^2}{25},
+\]
+where the third inequality holds because $0.08^2<4\cdot0.006$. Hence $r\ge t/5$.
+
+For the partner, $Z\ge V-E\ge0.96V$ gives $Z^2-2\mu\ge0.9216\cdot2.27-2.02>0.02\ge2m_j/r$. Write
+$m_i|\dot u|^2=m_i\big(2\mu/r+Z^2-2\mu\big)$ in \eqref{eq:energy}; since $2Mm_i/r-2\mu m_i/r=2m_im_j/r$,
+\[
+  m_j|\dot u_j|^2\le2Mm_j\Big(\frac1R+\frac{m_i}\rho\Big)+m_i\Big(\frac{2m_j}r-(Z^2-2\mu)\Big)
+  \le2Mm_j\Big(\frac1R+\frac{m_i}\rho\Big).
+\]
+Dividing by $m_j$ and using $\rho\ge\tfrac{\sqrt3}2D\ge\tfrac{\sqrt3}2R$ gives
+$\dot R^2\le|\dot u_j|^2\le2.02\,(1+0.012)/R<4/R$.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of \cref{thm:onesided}]
+Let $R_0=R(0)\ge d(0)=1$. Since $R\ge d\ge1$, \cref{lem:escape} gives $|\dot R|\le2$ and
+$(R^{3/2})\dot{}\le3$, so $R\ge R_0-2t$ and $R^{3/2}\le R_0^{3/2}+3t$. Put $\xi=1+10t/R_0$. Then
+\[
+  R^{3/2}\le R_0^{3/2}+3t\le R_0^{3/2}\xi,\qquad R_0\xi=R_0+10t\le R+12t\le61D,
+\]
+because $R\le D$ and $t\le5r\le5D$. Since $d\le\min(D,R)$,
+\[
+  \frac d{D^2}\le\min\Big(\frac1D,\frac R{D^2}\Big)\le\frac{61}{R_0\xi}\min\big(1,61\,\xi^{-1/3}\big),
+\]
+and with $\dd t=(R_0/10)\dd\xi$,
+\[
+  \int_0^L\frac d{D^2}\dd t\le\frac{61}{10}\int_1^\infty\min\big(1,61\,\xi^{-1/3}\big)\frac{\dd\xi}\xi
+  =\frac{61}{10}\big(3\log61+3\big)=\frac{183}{10}(1+\log61)<100 .
+\]
+By \cref{lem:piece}(c) on the pieces of $[0,L]$, \cref{lem:jumps} at the points $b_l$, and
+\cref{lem:start,lem:speed},
+\[
+  P(L^-)\ge P(0)-m\int_0^L\frac d{D^2}\dd t\ge V-100m\ge\sqrt{2.27}-1>\frac12 ,
+\]
+which contradicts \eqref{eq:window}. Hence $\dot d(0^+)>0$ on every $BB$ interval $[0,b]$, and by time
+reversal $\dot d(b^-)<0$.
+\end{proof}
+
+%======================================================================
+\section{ACS Problem 4}\label{sec:acs}
+%======================================================================
+
+In this section the masses $m_A$, $m_B$, $m_C$ are arbitrary positive numbers.
+
+\begin{lemma}[Transversality]\label[lemma]{lem:transverse}
+Let $q$ be a solution on $\Omega$ with $J=0$, and let $t_\circ\in\Omega$ be a syzygy at which
+$t\mapsto\area(q(t))$ has derivative zero. Then $q(t)$ is collinear for every $t\in\Omega$.
+\end{lemma}
+
+\begin{proof}
+At $t_\circ$ the three positions lie on a line, and the centre of mass $0$, an affine combination
+of them, lies on it too. Rotations of the plane preserve \eqref{eq:newton}, $J$ and $\area$, so we
+may assume that the positions $q_k(t_\circ)$ are real. For real positions the derivative of the
+area at $t_\circ$ is
+$(q_B-q_A)\Im(\dot q_C-\dot q_A)-(q_C-q_A)\Im(\dot q_B-\dot q_A)$, evaluated at $t_\circ$; it vanishes, and
+$q_B\neq q_A$, so $\Im\dot q_k(t_\circ)=\eta_1q_k(t_\circ)+\eta_0$ for some real $\eta_1,\eta_0$. Zero
+total momentum gives $M\eta_0=-\eta_1\sum_km_kq_k(t_\circ)=0$, and $J=0$ gives
+$0=\sum_km_kq_k\Im\dot q_k=\eta_1\sum_km_kq_k^2$ at $t_\circ$, so $\eta_1=0$ because the positions are
+not all zero. Thus all positions and velocities at $t_\circ$ are real. The conjugate solution $\conj q$ has the same data
+at $t_\circ$, so $q=\conj q$ on $\Omega$ by uniqueness, and $q$ is collinear throughout.
+\end{proof}
+
+Consequently, if a solution with $J=0$ is not collinear at all times, each of its syzygies is
+transverse, hence isolated, and every compact subinterval of its domain contains finitely many
+syzygies. Its syzygy instants, in temporal order, together with the middle body at each of them,
+form its syzygy sequence.
+
+\begin{definition}\label[definition]{def:acs}
+Let $q$ be a solution on $\Omega$, in particular collision-free on $\Omega$, with $J=0$ and negative
+energy, and let $w$ be a sequence of
+letters in $\{A,B,C\}$, indexed by $\Z$ or by $\{1,\dots,n\}$.
+\begin{enumerate}[label=(\roman*)]
+\item $q$ \emph{realizes the bi-infinite sequence} $w\colon\Z\to\{A,B,C\}$ if $\Omega=\R$ and there is
+  a strictly increasing sequence $(t_\nu)_{\nu\in\Z}$ whose values are exactly the syzygies of $q$,
+  with $w_\nu$ in the middle of $q(t_\nu)$ for every $\nu$.
+\item $q$ \emph{realizes the periodic sequence} $w$ if, in addition, $w$ is periodic and
+  $q(t+\varpi)=\mathfrak r\,q(t)$ for all $t$, for some $\varpi>0$ and some $\mathfrak r\in\C$ with
+  $|\mathfrak r|=1$.
+\item $q$ \emph{realizes the finite sequence} $(w_1,\dots,w_n)$ on a bounded open interval
+  $I\subset\Omega$ if its syzygies in $I$ are exactly $t_1<\dots<t_n$, with $w_\nu$ in the middle
+  of $q(t_\nu)$. It does so \emph{between equilateral triple collisions} if, moreover, as $t$ tends
+  to either endpoint of $I$ all bodies tend to the origin and all ratios of mutual distances tend
+  to $1$.
+\end{enumerate}
+\end{definition}
+
+Periodicity is required only up to a rotation, and in (iii) the first notion imposes no condition
+at the ends of $I$; weaker notions make the following negative statement stronger.
+
+\begin{theorem}[\Cref{cor:B}, precise form]\label{thm:acs}
+Let $a,c>0$ and $0<\eps\le1/(100(a+c))$. At the masses $(\eps a,1,\eps c)$, no sequence containing
+three consecutive letters $B$ is realized in any of the senses of \cref{def:acs}. Consequently,
+for each of the three senses, the statement that every syzygy sequence is realized at every
+positive mass triple is false.
+\end{theorem}
+
+\begin{proof}
+Suppose a solution $q$ on $\Omega$ realizes such a sequence in one of the senses of
+\cref{def:acs}, and let $t_-=t_{\nu-1}$, $t_0=t_\nu$, $t_+=t_{\nu+1}$ be the instants carrying three
+consecutive letters $B$. They lie in $\Omega$ (in $I$ in case (iii)), so $q$ is defined and
+collision-free on the compact interval $[t_-,t_+]$. Every syzygy of $q$ in $(t_-,t_+)$ (which lies
+in $I$ in case (iii)) is $t_\mu$ for some index $\mu$, because the realization lists all of them, and
+$t_{\nu-1}<t_\mu<t_{\nu+1}$ forces $\mu=\nu$ since the indexing is strictly increasing. Hence
+$t_-<t_0<t_+$ are three consecutive syzygies with $B$ in the middle, which \cref{thm:A} excludes.
+
+For the last sentence take $a=c=1$, $\eps=1/200$, and the constant sequence $B$, bi-infinite in
+cases (i) and (ii) and of length three in case (iii).
+\end{proof}
+
+%======================================================================
+\section{Words of length two}\label{sec:two}
+%======================================================================
+
+In this section the masses $m_A$, $m_B$, $m_C$ are arbitrary positive numbers, and we prove
+\cref{thm:C}. We use $u_A=q_A-q_B$, $r_A=|u_A|$, $r_C=|q_C-q_B|$ and $\rho=|q_A-q_C|$ as in
+\cref{subsec:relative}; these definitions do not involve the masses.
+
+\subsection{Relabelling}\label{subsec:relabel}
+
+\begin{lemma}\label[lemma]{lem:relabel}
+Let $\mathfrak p$ be a permutation of $\{A,B,C\}$, and let $q$ be a solution for the masses
+$(m'_A,m'_B,m'_C)$ with $m'_k=m_{\mathfrak p(k)}$. Define $q^{\mathfrak p}$ by $q^{\mathfrak p}_{\mathfrak p(k)}=q_k$. Then $q^{\mathfrak p}$ is a
+solution for the masses $(m_A,m_B,m_C)$ with the same energy and angular momentum,
+$\area(q^{\mathfrak p})=\pm\area(q)$ with the sign of $\mathfrak p$, and $\mathfrak p(k)$ is in the middle of $q^{\mathfrak p}(t)$
+exactly when $k$ is in the middle of $q(t)$. Consequently, if $q$ realizes the word $w_1w_2$ on a
+compact interval, then $q^{\mathfrak p}$ realizes $\mathfrak p(w_1)\mathfrak p(w_2)$ on the same interval.
+\end{lemma}
+
+\begin{proof}
+For every $k$,
+$\ddot q^{\mathfrak p}_{\mathfrak p(k)}=\ddot q_k=\sum_{k'\neq k}m_{\mathfrak p(k')}K(q_{k'}-q_k)
+=\sum_{k'\neq k}m_{\mathfrak p(k')}K\big(q^{\mathfrak p}_{\mathfrak p(k')}-q^{\mathfrak p}_{\mathfrak p(k)}\big)$, which is \eqref{eq:newton} for
+$q^{\mathfrak p}$; the centre of mass, $H$ and $J$ are sums over bodies or pairs of bodies in which each mass
+stays attached to its body, so they are unchanged. The function $\area$ is twice the signed area of the
+triangle with vertices listed in the order $A,B,C$, so a permutation of the vertices multiplies it
+by the sign of the permutation; the set of syzygies, their transversality and the middle bodies
+are therefore transported as stated.
+\end{proof}
+
+Since \cref{thm:C} concerns every positive mass triple, we may apply \cref{lem:relabel} with the
+masses $m'_k=m_{\mathfrak p(k)}$; this reduces \cref{thm:C} to the words $BB$ and $BA$. Indeed, $AB$ follows
+from $BA$ with the transposition of $A$ and $B$; a word $kk$ follows from $BB$ with any
+permutation sending $B$ to $k$; and a word $kk'$ with $k\neq k'$ follows from $AB$ with a
+permutation sending $A$ to $k$ and $B$ to $k'$. These cases cover all nine words.
+
+\subsection{Jacobi coordinates}\label{subsec:jacobi2}
+
+Put
+\[
+  m_{AB}=m_A+m_B,\qquad \lambda_A=\frac{m_A}{m_{AB}},\qquad \lambda_B=\frac{m_B}{m_{AB}},\qquad
+  \hat m_1=\frac{m_Am_B}{m_{AB}},\qquad \hat m_2=\frac{m_C\,m_{AB}}{M},
+\]
+let $q_{AB}=(m_Aq_A+m_Bq_B)/m_{AB}$ be the centre of mass of $A$ and $B$, and $Y=q_C-q_{AB}$. For a
+centred configuration, $m_{AB}q_{AB}+m_Cq_C=0$ gives
+\begin{equation}\label{eq:jacpos}
+  q_{AB}=-\frac{m_C}MY,\qquad q_A=q_{AB}+\lambda_B u_A,\qquad q_B=q_{AB}-\lambda_A u_A,\qquad
+  q_C=q_{AB}+Y,
+\end{equation}
+so that $Y-\lambda_B u_A=q_C-q_A$ and $Y+\lambda_A u_A=q_C-q_B$ have lengths $\rho$ and $r_C$. Subtracting
+and averaging the equations \eqref{eq:newton} gives
+\begin{equation}\label{eq:jac2}
+\begin{aligned}
+  \ddot u_A&=-m_{AB}K(u_A)+m_C\big(K(Y-\lambda_B u_A)-K(Y+\lambda_A u_A)\big),\\
+  \ddot Y&=-M\big(\lambda_A K(Y-\lambda_B u_A)+\lambda_B K(Y+\lambda_A u_A)\big).
+\end{aligned}
+\end{equation}
+Conversely, if $(u_A,Y)$ solves \eqref{eq:jac2} and $Y-\lambda_B u_A$, $Y+\lambda_A u_A$, $u_A$ do not
+vanish, then \eqref{eq:jacpos} defines a solution of \eqref{eq:newton}, since the remaining
+equation expresses that the centre of mass, fixed at the origin, has zero acceleration.
+
+Let $v=(v_A,v_B,v_C)$ and $v'$ be triples in $\C^3$ with $\sum_km_kv_k=\sum_km_kv'_k=0$, and put
+$v_u=v_A-v_B$ and $v_Y=v_C-(m_Av_A+m_Bv_B)/m_{AB}$. Writing $v$ and $v'$ as in \eqref{eq:jacpos}
+gives
+$\sum_km_k\,\conj{v_k}\,v'_k=\hat m_1\conj{v_u}\,v'_u+\hat m_2\conj{v_Y}\,v'_Y$; the mixed terms
+cancel because $m_A\lambda_B =m_B\lambda_A$, and $m_A\lambda_B^2+m_B\lambda_A^2=\hat m_1$,
+$m_{AB}m_C^2/M^2+m_Cm_{AB}^2/M^2=\hat m_2$. With $(v,v')=(q,\dot q)$ and $(\dot q,\dot q)$ this
+yields
+\begin{equation}\label{eq:jacHJ}
+  J=\hat m_1\,u_A\times\dot u_A+\hat m_2\,Y\times\dot Y,\qquad
+  H=\tfrac12\hat m_1|\dot u_A|^2+\tfrac12\hat m_2|\dot Y|^2-U,\qquad
+  U=\frac{m_Am_B}{r_A}+\frac{m_Am_C}{\rho}+\frac{m_Bm_C}{r_C}.
+\end{equation}
+
+\subsection{The angle from \texorpdfstring{$Y$}{Y} to \texorpdfstring{$u_A$}{u\_A}}\label{subsec:theta2}
+
+On an interval where $Y\neq0$, let $\vartheta$ be a continuous determination of the angle from $Y$
+to $u_A$, so that $Y\times u_A=|Y|r_A\sin\vartheta$ and $Y\cdot u_A=|Y|r_A\cos\vartheta$. Put
+\[
+  \mathcal A=u_A\times\dot u_A,\qquad
+  \Gamma=-\cos\vartheta\Big(\frac1{r_A^2}+\frac{\hat m_1}{\hat m_2}\,\frac1{|Y|^2}\Big),\qquad
+  \Xi=m_C\,r_A|Y|\big(r_C^{-3}-\rho^{-3}\big).
+\]
+
+\begin{lemma}\label[lemma]{lem:theta2}
+Let $q$ be a solution with $J=0$ on an interval where $Y\neq0$.
+\begin{enumerate}[label=(\alph*)]
+\item $\area(q)=|Y|r_A\sin\vartheta$, and
+  \begin{equation}\label{eq:test}
+    (\sin\vartheta)\dot{}=-\Gamma\mathcal A,\qquad \dot{\mathcal A}=\Xi\sin\vartheta .
+  \end{equation}
+\item At a zero $t$ of $\sin\vartheta$, the syzygy $t$ is transverse exactly when
+  $(\sin\vartheta)\dot{}(t)\neq0$. If $\cos\vartheta(t)=-1$ and $|Y|>\lambda_A r_A$ at $t$, then $B$ is in
+  the middle of $q(t)$; if $\cos\vartheta(t)=1$ and $|Y|>\lambda_B r_A$ at $t$, then $A$ is in the
+  middle of $q(t)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By \eqref{eq:jacpos}, $\area(q)=(q_B-q_A)\times(q_C-q_A)=(-u_A)\times(Y-\lambda_B u_A)=Y\times u_A$.
+The angle satisfies $\dot\vartheta=\mathcal A/r_A^2-Y\times\dot Y/|Y|^2$, as in the proof of
+\cref{lem:jacobi}(b), and $J=0$ in \eqref{eq:jacHJ} gives $Y\times\dot Y=-(\hat m_1/\hat m_2)\mathcal A$.
+Hence $(\sin\vartheta)\dot{}=\cos\vartheta\,\dot\vartheta=-\Gamma\mathcal A$. Next, $u_A\times K(u_A)=0$ and
+$u_A\times(Y-\lambda_B u_A)=u_A\times(Y+\lambda_A u_A)=u_A\times Y$, so the first equation in \eqref{eq:jac2} gives
+$\dot{\mathcal A}=u_A\times\ddot u_A=m_C\,(u_A\times Y)(\rho^{-3}-r_C^{-3})=\Xi\sin\vartheta$.
+
+(b) The first statement follows from (a), since $|Y|r_A>0$. At a zero of $\sin\vartheta$ the
+vector $u_A$ is $r_A\cos\vartheta\,Y/|Y|$. By \eqref{eq:jacpos}, the coordinates of $q_A$, $q_B$, $q_C$
+along the unit vector $Y/|Y|$, measured from $q_{AB}$, are $\lambda_B r_A\cos\vartheta$,
+$-\lambda_A r_A\cos\vartheta$ and $|Y|$. For $\cos\vartheta=-1$ the coordinates of $A$, $B$, $C$ satisfy
+$-\lambda_B r_A<\lambda_A r_A<|Y|$, and for $\cos\vartheta=1$ those of $B$, $A$, $C$ satisfy
+$-\lambda_A r_A<\lambda_B r_A<|Y|$.
+\end{proof}
+
+\begin{lemma}[Crossing test]\label[lemma]{lem:crossing}
+Let $q$ be a solution with $J=0$, defined and collision-free on $[0,\tau_2]$, with $\dot q(0)=0$ and
+$\sin\vartheta(0)>0$, and with $|Y|>\lambda_A r_A$ on $[0,\tau_2]$. Suppose that there are continuous
+functions $\Xi_{\rm low},\Gamma_{\rm low}>0$ on $[0,\tau_2]$ with $\Xi\ge\Xi_{\rm low}$
+and $\Gamma\ge\Gamma_{\rm low}$ on $[0,\tau_2]$, and a point $\tau_1\in(0,\tau_2)$ with
+\begin{equation}\label{eq:product}
+  \Big(\int_0^{\tau_1}\Xi_{\rm low}\dd t\Big)\Big(\int_{\tau_1}^{\tau_2}\Gamma_{\rm low}\dd t\Big)>1 .
+\end{equation}
+Then $\sin\vartheta$ has a first zero $\tau_0\in(0,\tau_2)$, $(\sin\vartheta)\dot{}(\tau_0)<0$, and $B$ is in the
+middle of $q(\tau_0)$.
+\end{lemma}
+
+\begin{proof}
+Here $|Y|>\lambda_A r_A>0$, so $\vartheta$ is defined on $[0,\tau_2]$. Suppose that $\sin\vartheta>0$ on
+$[0,\tau_2)$. Since $\mathcal A(0)=0$ and $\dot{\mathcal A}=\Xi\sin\vartheta>0$ on $[0,\tau_2)$ by
+\eqref{eq:test}, $\mathcal A$ is positive and increasing on $(0,\tau_2]$, and then
+$(\sin\vartheta)\dot{}=-\Gamma\mathcal A<0$ there, so $\sin\vartheta$ is decreasing. Hence
+$\mathcal A(\tau_1)\ge\sin\vartheta(\tau_1)\int_0^{\tau_1}\Xi_{\rm low}\dd t$ and $\mathcal A\ge\mathcal A(\tau_1)$
+on $[\tau_1,\tau_2]$, and
+\[
+  0\le\sin\vartheta(\tau_2)\le\sin\vartheta(\tau_1)-\mathcal A(\tau_1)\int_{\tau_1}^{\tau_2}\Gamma_{\rm low}\dd t
+  \le\sin\vartheta(\tau_1)\Big(1-\int_0^{\tau_1}\Xi_{\rm low}\dd t\int_{\tau_1}^{\tau_2}\Gamma_{\rm low}\dd t\Big)<0,
+\]
+by $\sin\vartheta(\tau_1)>0$ and \eqref{eq:product}, a contradiction. Thus $\sin\vartheta$ has a first
+zero $\tau_0\in(0,\tau_2)$. On $(0,\tau_0]$ the same argument gives $\mathcal A>0$, so
+$(\sin\vartheta)\dot{}(\tau_0)=-\Gamma\mathcal A<0$. Since $\Gamma>0$ forces $\cos\vartheta<0$, we have
+$\cos\vartheta(\tau_0)=-1$, and \cref{lem:theta2}(b) puts $B$ in the middle of $q(\tau_0)$.
+\end{proof}
+
+\subsection{The word \texorpdfstring{$BB$}{BB}}\label{subsec:BB}
+
+Two consecutive syzygies of the same type also occur for the open set of initial conditions of
+\cite{MMV}. The following construction gives the word $BB$ at every positive mass triple.
+
+\emph{A collinear central configuration.} The function
+$x\mapsto U(x)+\tfrac12\sum_km_kx_k^2$ on the set of real triples $x=(x_A,x_B,x_C)$ with
+$x_A<x_B<x_C$, where $U$ is the potential of \eqref{eq:jacHJ} written for the configuration $x$,
+tends to infinity at collisions and at infinity, so it attains its minimum at some $x^\circ$. Since
+$\partial U/\partial x_k=m_k\sum_{k'\neq k}m_{k'}K(x_{k'}-x_k)$, the derivative in $x_k$ gives
+$\sum_{k'\neq k}m_{k'}K(x^\circ_{k'}-x^\circ_k)=-x^\circ_k$, and summing with weights $m_k$ gives
+$\sum_km_kx^\circ_k=0$.
+
+\emph{The homothetic collapse.} Let $\varkappa$ be the solution of
+$\ddot\varkappa=-\varkappa^{-2}$, $\varkappa(0)=1$, $\dot\varkappa(0)=0$, on its maximal interval
+$[0,t_c)$ of positivity. Then $q^\circ(t)=\varkappa(t)x^\circ$ solves \eqref{eq:newton}, because
+$K$ is homogeneous of degree $-2$. Since $\tfrac12\dot\varkappa^2=1/\varkappa-1$ and
+$\ddot\varkappa\le-1$, the function $\varkappa$ decreases, $t_c\le\sqrt2$, and $\varkappa\to0$ as
+$t\to t_c$, for a positive lower bound on $\varkappa$ would bound $\dot\varkappa$ and allow
+continuation; consequently $\dot\varkappa(t)\to-\infty$ as $t\to t_c$.
+
+Along $q^\circ$ the vector $u_A=\varkappa(x^\circ_A-x^\circ_B)$ is a negative real number, and
+$Y=\varkappa\big(x^\circ_C-(m_Ax^\circ_A+m_Bx^\circ_B)/m_{AB}\big)$ is a positive one, because the centre of
+mass of $A$ and $B$ lies between $x^\circ_A$ and $x^\circ_B$; hence $\cos\vartheta=-1$. In the coordinates
+of the proof of \cref{lem:theta2}(b), $B$ is at $\lambda_A r_A$ and $C$ at $|Y|$, so $x^\circ_B<x^\circ_C$
+gives $|Y|>\lambda_A r_A$; and $C$ is closer to $B$ than to $A$, so $\rho>r_C$. Therefore the values
+$\Gamma^\circ$ and $\Xi^\circ$ of $\Gamma$ and $\Xi$ along $q^\circ$ are positive. By
+homogeneity, $\Gamma^\circ(t)=\Gamma^\circ(0)\varkappa(t)^{-2}$ and
+$\Xi^\circ(t)=\Xi^\circ(0)\varkappa(t)^{-1}\ge\Xi^\circ(0)$.
+
+\emph{Choice of times.} Let $\tau_1=t_c/2$. Since $\varkappa^{-2}=-\ddot\varkappa$,
+\[
+  \int_{\tau_1}^{\tau_2}\frac{\Gamma^\circ(0)}{2\varkappa^2}\dd t
+  =\frac{\Gamma^\circ(0)}2\big(\dot\varkappa(\tau_1)-\dot\varkappa(\tau_2)\big)\longrightarrow+\infty
+  \qquad(\tau_2\to t_c),
+\]
+so we may fix $\tau_2\in(\tau_1,t_c)$ with
+$\tfrac12\Xi^\circ(0)\tau_1\cdot\tfrac12\Gamma^\circ(0)\big(\dot\varkappa(\tau_1)-\dot\varkappa(\tau_2)\big)>1$.
+
+\emph{Perturbation.} For $\upsilon>0$ consider the initial data at $t=0$ with all velocities zero,
+$Y=Y^\circ(0)$, and $u_A=u_A^\circ(0)+\ii\upsilon$, the positions being given by \eqref{eq:jacpos}. They
+are centred with zero momentum, $J=0$ and $H=-U<0$, and $\sin\vartheta(0)>0$ because $Y^\circ(0)$ is a
+positive real number. The quantities $\Gamma$, $\Xi$ and $|Y|-\lambda_A r_A$ are continuous
+functions of positions and velocities on the open set of collision-free configurations with
+$Y\neq0$, which contains $q^\circ([0,\tau_2])$. By \cref{lem:ode}, applied to \eqref{eq:newton} with
+positions and velocities as state, for $\upsilon$ small the solution exists and is collision-free on
+$[0,\tau_2]$, and these quantities converge uniformly on $[0,\tau_2]$ to their values along
+$q^\circ$ as $\upsilon\to0$. For $\upsilon$ small we therefore have
+$|\Gamma-\Gamma^\circ|\le\Gamma^\circ(0)/2$, $|\Xi-\Xi^\circ|\le\Xi^\circ(0)/2$ and
+$|Y|>\lambda_A r_A$ on $[0,\tau_2]$, the last because $|Y|-\lambda_A r_A$ has a positive minimum along
+$q^\circ$. Since $\varkappa\le1$, this gives
+\[
+  \Gamma\ge\Gamma_{\rm low}=\frac{\Gamma^\circ(0)}{2\varkappa^2},\qquad
+  \Xi\ge\Xi_{\rm low}=\frac{\Xi^\circ(0)}2
+  \qquad\text{on }[0,\tau_2],
+\]
+and \eqref{eq:product} holds by the choice of $\tau_2$.
+
+\emph{Conclusion.} \Cref{lem:crossing} gives a first zero $\tau_0\in(0,\tau_2)$ of $\sin\vartheta$, a
+transverse syzygy with $B$ in the middle. Since $\dot q(0)=0$, the time reversal of \cref{lem:sym}(i)
+has the same data at $t=0$, so by uniqueness $q$ extends to a solution on $(-\tau_2,\tau_2)$ with
+$q(-t)=q(t)$; in particular $\area(q)$ is even in $t$. Choose
+$\tau_3\in(\tau_0,\tau_2)$ with $\sin\vartheta<0$ on $(\tau_0,\tau_3]$, which is possible because
+$(\sin\vartheta)\dot{}(\tau_0)<0$. On $[-\tau_3,\tau_3]$ the syzygies are exactly $-\tau_0$ and $\tau_0$, both
+transverse with $B$ in the middle, and the endpoints are not collinear. Hence $BB$ is realized.
+
+\subsection{The word \texorpdfstring{$BA$}{BA}}\label{subsec:BA}
+
+Let $\omega=\sqrt{m_{AB}}$. For $\delta>0$ consider the initial data
+\[
+  u_A=1,\qquad \dot u_A=\ii\omega,\qquad Y=\delta^{-1},\qquad
+  \dot Y=-\frac{\hat m_1}{\hat m_2}\,\omega\delta\,\ii .
+\]
+By \eqref{eq:jacHJ}, $J=\hat m_1\omega-\hat m_2\delta^{-1}(\hat m_1/\hat m_2)\omega\delta=0$, and since
+$\hat m_1\omega^2=m_Am_B$ and $U\ge m_Am_B/r_A=m_Am_B$,
+\[
+  H\le-\tfrac12m_Am_B+\frac{\hat m_1^2\omega^2\delta^2}{2\hat m_2}<0\qquad\text{for small }\delta.
+\]
+
+\emph{The rescaled system.} Put $\tilde Y=\delta Y$. Since $K(z/\delta)=\delta^2K(z)$,
+\eqref{eq:jac2} becomes
+\[
+\begin{aligned}
+  \ddot u_A&=-m_{AB}K(u_A)+m_C\delta^2\big(K(\tilde Y-\delta\lambda_B u_A)-K(\tilde Y+\delta\lambda_A u_A)\big),\\
+  \ddot{\tilde Y}&=-M\delta^3\big(\lambda_A K(\tilde Y-\delta\lambda_B u_A)+\lambda_B K(\tilde Y+\delta\lambda_A u_A)\big).
+\end{aligned}
+\]
+Together with $\dot\delta=0$, this is a smooth vector field in $(\delta,u_A,\dot u_A,\tilde Y,\dot{\tilde Y})$
+on the open set where $u_A$, $\tilde Y-\delta\lambda_B u_A$ and $\tilde Y+\delta\lambda_A u_A$ do not vanish,
+including $\delta\le0$. The initial data become $u_A=1$, $\dot u_A=\ii\omega$, $\tilde Y=1$,
+$\dot{\tilde Y}=-(\hat m_1/\hat m_2)\omega\delta^2\ii$. At $\delta=0$ the system is
+$\ddot u_A=-m_{AB}K(u_A)$, $\ddot{\tilde Y}=0$, and the data $(1,\ii\omega,1,0)$ give the reference
+solution
+\[
+  u_A^\circ(t)=\ee^{\ii\omega t},\qquad \tilde Y^\circ(t)=1,
+\]
+a circular Kepler motion with a fixed far body. By \cref{lem:ode} on $[0,5\pi/(2\omega)]$, the
+rescaled solutions for small $\delta>0$ exist on this interval and converge uniformly to the
+reference as $\delta\to0$. Hence $r_A\to1$ and $|\tilde Y|\to1$ uniformly; in particular
+$|Y|=|\tilde Y|/\delta>r_A$ for small $\delta$. Then $\rho\ge|Y|-\lambda_B r_A>0$ and
+$r_C\ge|Y|-\lambda_A r_A>0$, so the corresponding solution of \eqref{eq:newton} is collision-free, and
+both inequalities $|Y|>\lambda_A r_A$ and $|Y|>\lambda_B r_A$ of \cref{lem:theta2}(b) hold.
+
+\emph{Counting zeros.} The angle $\vartheta$ from $Y$ to $u_A$ is also the angle from $\tilde Y$ to $u_A$,
+and $\sin\vartheta=\tilde Y\times u_A/(|\tilde Y|r_A)$, $\cos\vartheta=\tilde Y\cdot u_A/(|\tilde Y|r_A)$ and
+$(\sin\vartheta)\dot{}=\cos\vartheta\,(\mathcal A/r_A^2-\tilde Y\times\dot{\tilde Y}/|\tilde Y|^2)$ are
+continuous functions of the rescaled state where $u_A,\tilde Y\neq0$, and along the reference $\vartheta=\omega t$. Hence,
+uniformly on $[0,5\pi/(2\omega)]$,
+\[
+  \big(\sin\vartheta,\ \cos\vartheta,\ (\sin\vartheta)\dot{}\,\big)\longrightarrow
+  \big(\sin\omega t,\ \cos\omega t,\ \omega\cos\omega t\big)\qquad(\delta\to0).
+\]
+Consider the window $3\pi/4\le\omega t\le9\pi/4$. For small $\delta$: on $|\omega t-\pi|\le\pi/4$ both
+$\cos\vartheta$ and $(\sin\vartheta)\dot{}$ are negative; on $|\omega t-2\pi|\le\pi/4$ both are positive;
+and on $5\pi/4\le\omega t\le7\pi/4$ we have $\sin\vartheta<0$. At $\omega t=3\pi/4$ and $\omega t=9\pi/4$,
+$\sin\vartheta>0$, and at $\omega t=5\pi/4$ and $7\pi/4$, $\sin\vartheta<0$. On each of the two
+subintervals around $\pi$ and $2\pi$ the function $\sin\vartheta$ is strictly monotone and changes sign,
+so it has exactly one zero there, with nonzero derivative. Thus, on the window, the syzygies are
+exactly two transverse instants, at the first $\cos\vartheta=-1$ and at the second $\cos\vartheta=1$,
+and the endpoints are not collinear. By \cref{lem:theta2}(b), $B$ and then $A$ are in the middle,
+so $BA$ is realized.
+
+\begin{proof}[Proof of \cref{thm:C}]
+\Cref{subsec:BB,subsec:BA} realize $BB$ and $BA$ at every positive mass triple, by solutions with
+$J=0$ and $H<0$, and \cref{subsec:relabel} transfers these to all nine words.
+\end{proof}
+
+%======================================================================
+\section{Formalization}\label{sec:formal}
+%======================================================================
+
+The Lean~4 \cite{Lean} sources, built on Mathlib \cite{Mathlib}, are in the directory
+\lean{lean} of the project
+\begin{center}
+\url{https://github.com/andersonwu2000/Asterism-formalizations/tree/acs4-v1/projects/acs4},
+\end{center}
+and file paths below are relative to the project. Its file \lean{Paper.lean} lists the Lean
+counterpart of each numbered result, and \lean{REVIEW.md} states the main theorems with the
+definitions they use.
+The definitions that fix the meaning of the statements are in \lean{lean/ACS4/Model.lean} and \lean{lean/ACS4/ShortACSProblem4.lean}. The first contains Newton's equations, collision-free
+solutions of energy $-1$ with zero angular momentum on open time domains, the middle body, and
+the realization of a word on a compact interval as defined before \cref{thm:C} (non-collinear
+endpoints, exactly the listed syzygies, all transverse). By \cref{lem:sym}(iii), energy $-1$ is no
+restriction among negative energies. The formal statements are the following.
+
+\emph{\Cref{thm:A}, for negative energy.} The theorem \lean{short_exclusion_consecutive} in
+\lean{lean/ACS4/ShortMain.lean} states that for $a,c>0$ and $0<\eps\le1/(100(a+c))$ no solution
+of negative energy with $J=0$ at the masses $(\eps a,1,\eps c)$ has three consecutive syzygies, in
+the sense defined before \cref{thm:A}, with $B$ in the middle.
+
+\emph{\Cref{cor:B}.} The file \lean{lean/ACS4/ShortACSProblem4.lean} defines collision-free solutions of
+arbitrary negative energy with $J=0$ on open time domains and, for them, the notions
+\lean{RealizesBiInfinite}, \lean{RealizesPeriodic}, \lean{RealizesFiniteOn} and \lean{RealizesFiniteACS} of
+\cref{def:acs}. The theorem \lean{short_corollary_B} in \lean{lean/ACS4/ShortMain.lean} states that for
+$a,c>0$ and $0<\eps\le1/(100(a+c))$ no such solution at the masses $(\eps a,1,\eps c)$ realizes a
+sequence containing three consecutive letters $B$ in any of these senses, and that, for each of
+the three notions of ACS Problem~4, not every sequence is realized at every positive mass triple.
+
+\emph{\Cref{thm:C}.} The proposition \lean{UniversalWords n} of \lean{lean/ACS4/Model.lean} states that
+for every positive mass triple every word of length $n$ is realized on a compact interval by a
+solution of energy $-1$ with zero angular momentum. The theorem \lean{ACS4.Two.universal_two} in
+\lean{lean/ACS4/TwoMain.lean} proves \lean{UniversalWords 2}, and
+\lean{ACS4.Short.universal_two_and_not_three} in \lean{lean/ACS4/ShortFinal.lean} proves
+\lean{UniversalWords 2 ∧ ¬ UniversalWords 3}.
+
+The case of zero energy in \cref{thm:A} is proved in the text only. The formal proof of
+\cref{thm:A} follows \cref{sec:proof}, except that changes of the nearer body are handled by real
+induction on the time interval instead of the analyticity argument of \cref{lem:pieces}; the
+formal proof of \cref{thm:C} follows \cref{sec:two}.
+
+%======================================================================
+\section{Author contributions}\label{sec:contrib}
+%======================================================================
+
+Chih-Yao Wu coordinated the research and the preparation of the manuscript. AI agents produced the mathematical arguments, the Lean formalization and
+the manuscript drafts.
+
+{\small
+\begin{thebibliography}{9}
+\bibitem{ACS} A.~Albouy, H.~E.~Cabral, A.~A.~Santos, \emph{Some problems on the classical
+  $n$-body problem}, Celestial Mech.\ Dynam.\ Astronom.\ 113 (2012); arXiv:1305.3191.
+\bibitem{Hartman} P.~Hartman, \emph{Ordinary Differential Equations}, 2nd ed., Classics in Applied
+  Mathematics 38, SIAM, Philadelphia, 2002.
+\bibitem{Lean} L.~de~Moura, S.~Ullrich, \emph{The Lean~4 theorem prover and programming language},
+  CADE-28 (2021).
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, CPP 2020.
+\bibitem{MM15} R.~Moeckel, R.~Montgomery, \emph{Realizing all reduced syzygy sequences in the
+  planar three-body problem}, Nonlinearity 28 (2015); arXiv:1412.2263.
+\bibitem{MMV} R.~Moeckel, R.~Montgomery, A.~Venturelli, \emph{From brake to syzygy}, Arch.\
+  Ration.\ Mech.\ Anal.\ 204 (2012); arXiv:1109.1089.
+\bibitem{Mon07} R.~Montgomery, \emph{The zero angular momentum, three-body problem: all but one
+  solution has syzygies}, Ergodic Theory Dynam.\ Systems 27 (2007); arXiv:math/0601269.
+\end{thebibliography}
+}
+
+\end{document}

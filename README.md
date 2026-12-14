@@ -8,7 +8,7 @@ Lean developments accompanying mathematical papers by Chih-Yao Wu. Each project 
 | Five-body finiteness | Finiteness of planar Newtonian central configurations for each fixed set of five positive masses | [Project and paper](projects/five-body-finiteness) |
 | ACS4 | For a heavy middle body the syzygy word BBB is not realized, so ACS Problem 4 has a negative answer; every raw word of length two is realized at every positive mass triple | [Project and paper](projects/acs4) |
 
-Build from the individual project directory, not the repository root. The projects need not use the same Lean or Mathlib version. To cite a verified snapshot, link to a commit or project-specific tag rather than the moving `main` branch.
+Build from the individual project directory, not the repository root. The projects need not use the same Lean or Mathlib version. Each published version of a project is a tag; cite the tag rather than the moving `main` branch. The layout of a project and the release procedure are described in [PUBLISHING.md](PUBLISHING.md).
 
 AI agents produced these developments under the author's coordination. The project documentation states what was checked and how the formal theorem relates to the manuscript. A successful Lean check establishes the formal statement relative to its definitions and axioms.
 
@@ -16,6 +16,6 @@ The existing [five-body repository](https://github.com/andersonwu2000/five-body-
 
 ## Versions and licensing
 
-Initial collection: November 20, 2026. See each project's verification record and `MANIFEST.sha256`. Licenses are project-specific: the five-body software retains Apache-2.0; the papers are CC BY 4.0. There is no blanket software license for the whole collection.
+Initial collection: November 20, 2026 (tags `acs12-2026-11-20` and `five-body-2026-11-20`). ACS4: tag `acs4-v1`. Licenses are project-specific: the five-body software retains Apache-2.0; the papers are CC BY 4.0. There is no blanket software license for the whole collection.
 
 Contact: Chih-Yao Wu — andersonwu2000@gmail.com.
