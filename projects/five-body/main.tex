@@ -1905,13 +1905,28 @@ The remaining case is D5. By Lemma~\ref{lem:D5mass} its internal masses satisfy 
 Proposition~\ref{hyp:decay} holds on every physically admissible potential level. Proposition~\ref{thm:conditional} therefore gives the asserted finiteness.
 \end{proof}
 
+\clearpage
 \section{Formalization}\label{sec:verification}
-Theorem~\ref{thm:main} is formalized in Lean in the project
-\url{https://github.com/andersonwu2000/Asterism-formalizations/tree/five-body-v2/projects/five-body}.
-The declaration \code{CentralConfigurations.FiveBody.finite_physical_classes_of_five_positive_masses}, in the file \code{lean/CentralConfigurations/FiveBody/D2Regular/PositiveFiniteness.lean}, states that \texttt{PhysicalSimilarityClass 5 m} is finite for every positive mass vector $m$; this type consists of labelled planar central configurations, collinear ones included, modulo translations, rotations and positive scalings. The file \code{Paper.lean} lists the numbered results of this paper with their Lean declarations, and \code{REVIEW.md} the definitions used by the main theorem.
+The Lean formalization of Theorem~\ref{thm:main} is available at
+\begin{center}
+\fontsize{8.5}{10}\selectfont\mbox{\url{https://github.com/andersonwu2000/Asterism-formalizations/tree/five-body-v2/projects/five-body}}
+\end{center}
+The main declaration and its source file are
+\begin{center}
+\small
+\code{CentralConfigurations.FiveBody.finite_physical_classes_of_five_positive_masses}\\[3pt]
+\code{lean/CentralConfigurations/FiveBody/D2Regular/PositiveFiniteness.lean}
+\end{center}
+The theorem states that \texttt{PhysicalSimilarityClass 5 m} is finite for every positive mass vector $m$.
+This type consists of labelled planar central configurations, including collinear ones, modulo translations, rotations and positive scalings.
+
+The file \code{Paper.lean} relates the numbered results to their Lean counterparts and identifies differences in formulation. The definitions used in the main theorem are given in \code{REVIEW.md}.
 
 \section*{Author contributions}
-AI agents were used to develop the mathematical arguments and to prepare the Lean formalization and the manuscript.
+Chih-Yao Wu coordinated the research and the preparation of the manuscript. AI agents developed the mathematical arguments, the Lean formalization and the manuscript drafts.
+
+\medskip
+\noindent\emph{Earlier circulation.} On October~6, 2026, the author emailed an earlier version of this manuscript and the completed Lean formalization of Theorem~\ref{thm:main} to Kuo-Chang Chen.
 
 \clearpage
 

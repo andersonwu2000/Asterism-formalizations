@@ -25,7 +25,7 @@ The development uses Lean v4.37.0-rc1 and Mathlib `31ce06eaadf4a200c0e1407c5f109
 
 ## Versions
 
-- `five-body-v2` (2026-12-15): revised paper, project layout, Lean v4.37.0-rc1 and Mathlib 31ce06ea.
+- `five-body-v2` (2026-12-16): revised paper, project layout, Lean v4.37.0-rc1 and Mathlib 31ce06ea.
 - `five-body-2026-11-20` (2026-11-20): first public version.
 
 ## License
