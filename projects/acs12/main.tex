@@ -1,0 +1,3545 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=27mm,vmargin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,enumitem}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}\newcommand{\dd}{\,\mathrm d}\newcommand{\ii}{\mathrm i}\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}\DeclareMathOperator{\sech}{sech}\DeclareMathOperator{\csch}{csch}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\pdfstringdefDisableCommands{\def\alpha{alpha}\def\leq{<=}\def\le{<=}\def\geq{>=}\def\ge{>=}\def\beta{beta}}
+\hypersetup{pdftitle={Centered Cocircular Central Configurations for Homogeneous and Logarithmic Potentials},pdfauthor={Chih-Yao Wu}}
+\title{Centered Cocircular Central Configurations\\for Homogeneous and Logarithmic Potentials}
+\author{Chih-Yao Wu\\\small\texttt{andersonwu2000@gmail.com}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $n\ge2$ positive masses lie on a circle centered at their center
+of mass. We prove that for every potential $r^{-\alpha}$ with
+$\alpha>0$, a central configuration of this kind is an equal-mass
+regular polygon. The conclusion includes the logarithmic potential
+at $\alpha=0$. Once the masses are equal, angular convexity determines
+the polygon. To prove mass equality, we use the radial equations and
+the cancellation of tangential forces. For small exponents a comparison
+at two or three consecutive bodies suffices. For larger exponents the
+total force transmitted across a cut bounds the mass ratios, allowing
+a comparison with a trial arrangement whose cells have widths
+proportional to the masses.
+\end{abstract}
+
+\section{Introduction}
+Albouy, Cabral and Santos asked whether a central configuration on a
+circle centered at its center of mass must be an equal-mass regular
+polygon, throughout the attractive power-law range \cite[Problem~12]{ACS}.
+Their question asks for a symmetry conclusion from the force equations
+and the geometric constraint, without prescribing the masses.
+We prove this classification for the full range, including its
+logarithmic endpoint.
+
+Let $m_1,\ldots,m_n$ be positive masses at distinct positions $z_1,\ldots,z_n\in\R^2$. We consider the attractive force equations
+\begin{equation}\label{eq:force}
+ \sum_{j\ne i}m_j\frac{z_j-z_i}{|z_j-z_i|^{\alpha+2}}=-\lambda z_i,
+ \qquad 1\le i\le n.
+\end{equation}
+For $\alpha>0$, these are the central-configuration equations for the potential $\sum_{i<j}m_im_j|z_i-z_j|^{-\alpha}/\alpha$. At $\alpha=0$ the potential is $-\sum_{i<j}m_im_j\log|z_i-z_j|$. The factor $1/\alpha$ fixes the force convention and has no effect on the configurations for positive $\alpha$.
+
+Our assumption is that the positions lie on a circle centered at their center of mass. After translation, it reads
+\begin{equation}\label{eq:circle}
+ |z_i|=R>0\quad(1\le i\le n),\qquad \sum_i m_i z_i=0.
+\end{equation}
+\begin{theorem}\label{thm:main}
+Let $n\ge2$ and $\alpha\ge0$. If positive masses at distinct positions satisfy \eqref{eq:force} and \eqref{eq:circle}, then all masses are equal and the positions are the vertices of a regular $n$-gon. Conversely, an equal-mass regular $n$-gon centered at the origin satisfies both equations for some $\lambda>0$. For $n=2$ the vertices are antipodal.
+\end{theorem}
+The exponent $\alpha$ specifies the physical force law. In the notation of \cite[Problem~12]{ACS}, a distance factor $r^{2a_{\rm ACS}}$ corresponds to $2a_{\rm ACS}=-2-\alpha$. In the kernel estimates we write $p$ for the exponent. We set $p=\alpha$ when evaluating the force equations, but may vary $p$ while holding the configuration fixed.
+
+Cors, Hall and Roberts proved uniqueness for a prescribed cyclic order
+of masses and settled the equal-mass and logarithmic cases \cite{CHR}.
+Uniqueness alone leaves open which mass sequences can occur.
+Hampton proved local isolation of the Newtonian regular polygon
+\cite{Hampton}. Wang's criterion gives the Newtonian classification
+for $n\le6$ \cite{Wang}. Tang and Zhu excluded several arrangements
+of unequal masses \cite{TangZhu}. The argument below extends the
+extremal mass and gap comparison of the Newtonian case \cite{Wu}
+to small positive exponents and uses a different comparison for larger ones.
+
+\paragraph{How the proof works.}
+Fix the cyclic order of the masses. After removing rotations the
+angular energy is strictly convex, so equal masses already force
+regular spacing. The main question is how the force equations rule
+out unequal masses. Taking the radial component of the force
+equations shows that $\sum_{j\ne i} m_j |z_j-z_i|^{-\alpha}$ is
+independent of $i$. At $\alpha=0$ this already gives mass equality.
+For positive exponents we also use the tangential equations, which
+balance the contributions from the two sides of each body.
+
+For $0<\alpha\le7/4$ choose an adjacent pair for which the ratio
+of one endpoint mass to the intervening arc length is largest.
+Scale that mass and that length to one. Every gap is then at least
+as large as either of its endpoint masses. This lets us compare the
+bodies on each side with equally spaced points on a line.
+For $\alpha\le1$ the equations at the selected pair suffice.
+For $1\le\alpha\le7/4$ we use two constraints on the mass of a third
+consecutive body. A single trial spacing tests both constraints.
+
+For $\alpha\ge7/4$ we use a common conservation principle.
+Moving a cut past one body changes the sum of interactions across
+the cut by a multiple of the tangential force on that body, hence by zero.
+For $n\ge5$ and $7/4\le\alpha\le4$ we count pairs in the periodic lift and
+compare the cut at the selected edge with cuts at a heaviest and a
+lightest body. For the same $n$ and $\alpha\ge4$ we count shorter arcs.
+Here the two extreme masses give a ratio bound and we also show
+that the largest mass is less than a quarter of the total.
+We then compare the common radial value with the one permitted by
+angular minimality. To obtain the upper bound we divide the circle
+into cells proportional to the masses and use their midpoints as
+trial positions. At exponent four the relevant row sum is an explicit
+quartic polynomial. A tangent estimate starting at that exponent
+handles the whole remaining half-line.
+
+At exponent two the circle and line densities coincide.
+Section~\ref{sec:subquadratic} compares them on both sides of two.
+From two to four the row sum is a moment of order between zero
+and one, so concavity applies.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Range & Argument proving mass equality\\
+\midrule
+$\alpha=0$, or $2\leq n\leq4$ & Section~\ref{sec:geometry}\\
+$0<\alpha\leq1$ & Section~\ref{sec:low}\\
+$1\le\alpha\leq7/4$ & Section~\ref{sec:middle}\\
+$7/4\le\alpha\le2$ & Sections~\ref{sec:pressure-floor}--\ref{sec:pressure}\\
+$2\le\alpha\leq4$ & Sections~\ref{sec:pressure-floor}--\ref{sec:native-low}\\
+$\alpha\geq4$ & Sections~\ref{sec:source-high}--\ref{sq:section}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Section~\ref{sec:pressure-floor} also uses the sampling function of
+Section~\ref{mid:sampling} and the bounds in \eqref{eq:dyadic-chord}.
+Section~\ref{sq:section} uses Lemma~\ref{comp:trial} with variable trial masses.
+Section~\ref{sec:completion} combines the results.
+
+\medskip\noindent\textbf{Notation used across sections.}\par\smallskip\noindent
+{\small
+\begin{tabular}{@{}l@{\quad}l@{}}
+$m_i, M, d_{ij}, C$ & Body mass, total mass, chord length and common radial sum.\\
+$w_i=m_i/M,\ u_i=nw_i$ & Mass fraction and mass relative to the mean.\\
+$\E_U,\ \E_w$ & Averages with weights $1/n$ and $w_i$, respectively.\\
+$S_p(N)$ & Regular-polygon sum extended to real $N>1$ in Section~3.\\
+$L,\ w_{p,L}(s),\ k,\ U=-k'$ & Period, Laplace density and kernels in Section~4.\\
+$S,\ b$ & Self-image sum and second mass of the normalized pair.\\
+$\Pi,\ J$ & Sums across a cut in the lift (Section~8) and on the circle (Section~12).
+\end{tabular}\par}
+\clearpage
+{\fontsize{9.2}{9.8}\selectfont\tableofcontents}
+\clearpage
+\section{Angular convexity and elementary cases}\label{sec:geometry}
+Write $z_i=R(\cos\theta_i,\sin\theta_i)$ and $d_{ij}=|z_i-z_j|$. We label the points in their cyclic order. Taking the scalar product of \eqref{eq:force} with $z_i$ and using
+\[
+ z_i\mathbin{\cdot}(z_j-z_i)=-\tfrac12d_{ij}^{2}
+\]
+gives the common radial value
+\begin{equation}\label{eq:radial}
+ C_i:=\sum_{j\ne i}m_jd_{ij}^{-\alpha}=2\lambda R^2=:C>0.
+\end{equation}
+We call the sum $C_i$ the radial sum at body $i$.
+The tangential projection says that the angular potential is stationary. For $\alpha>0$ we also use the unscaled energy
+\[
+ U_\alpha(m,\theta)=\sum_{i<j}m_im_jd_{ij}^{-\alpha},
+ \qquad M=\sum_i m_i,
+\]
+so that $2U_\alpha=MC$ and $\partial U_\alpha/\partial m_i=C$ at a configuration satisfying \eqref{eq:radial}.
+
+\begin{lemma}[Uniqueness for a given cyclic order of masses]\label{lem:angular}
+Fix positive masses in a cyclic order, a radius $R>0$, and $\alpha\ge0$. Up to a common rotation, there is at most one angular critical configuration with that order. If one exists, it is the unique minimum of the angular energy on the ordered chamber.
+\end{lemma}
+\begin{proof}
+Fix $\theta_1=0$ and work on the convex chamber $0<\theta_2<\cdots<\theta_n<2\pi$. For $0<t<2\pi$, put
+\[
+ v_\alpha(t)=\begin{cases}
+ [2R\sin(t/2)]^{-\alpha}/\alpha,&\alpha>0,\\
+ -\log[2R\sin(t/2)],&\alpha=0.
+ \end{cases}
+\]
+Differentiation gives, in both cases,
+\[
+ v_\alpha''(t)=\tfrac14[2R\sin(t/2)]^{-\alpha}
+       \{1+(\alpha+1)\cot^2(t/2)\}>0.
+\]
+The second variation of $\sum_{i<j}m_im_jv_\alpha(\theta_j-\theta_i)$ is
+\[
+ \sum_{i<j}m_im_jv_\alpha''(\theta_j-\theta_i)(\eta_j-\eta_i)^2.
+\]
+It vanishes exactly for a common rotation. It is therefore positive definite on the pinned chamber. Strict convexity gives the claim by restricting to the segment from a critical point to any other point.
+\end{proof}
+\begin{corollary}\label{cor:equal}
+Under the hypotheses of Theorem~\ref{thm:main}, equality of the masses implies regularity. Equal-mass regular polygons satisfy the equations with $\lambda>0$ for every $\alpha\ge0$.
+\end{corollary}
+\begin{proof}
+In a regular polygon, the terms at forward and backward cyclic rank have opposite tangential components. An antipodal term, when present, has zero tangential component. Thus the regular polygon is angular critical. Lemma~\ref{lem:angular} proves uniqueness for equal masses. Its center of mass is the circle center, since the sum of the $n$th roots of unity is zero. The radial sums are identical and positive by cyclic symmetry, so their common value gives $\lambda=C/(2R^2)>0$.
+\end{proof}
+\begin{proposition}\label{prop:log}
+Theorem~\ref{thm:main} holds at $\alpha=0$.
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:radial} becomes $M-m_i=C$. Hence the masses are equal, and Corollary~\ref{cor:equal} applies.
+\end{proof}
+\begin{proposition}\label{prop:small}
+Theorem~\ref{thm:main} holds for $2\le n\le4$ and every $\alpha\ge0$.
+\end{proposition}
+\begin{proof}
+For two bodies, $m_1z_1=-m_2z_2$ and equal positive radii imply equal masses at antipodal points. For three bodies, the center-of-mass condition gives
+\[
+ \sum_{j\ne i}m_j(z_j-z_i)=-Mz_i.
+\]
+Subtracting $\lambda/M$ times this identity from the force equation gives
+\[
+ \sum_{j\ne i}m_j\bigl(d_{ij}^{-\alpha-2}-\lambda/M\bigr)(z_j-z_i)=0.
+\]
+Three distinct points on a circle are not collinear, so the two chord vectors in this sum are independent. Every coefficient is zero. Since $\alpha+2>0$, the three distances are equal. The only linear dependence between the three radius vectors of an equilateral triangle is their sum, so the center-of-mass equation forces equal masses.
+
+For four bodies with $\alpha>0$ we use the exchange argument of Wang \cite[Corollary~3.6]{Wang}, applied here to $U_\alpha$ directly. In their cyclic order, each opposite transposition $P=(1\;3)$ or $(2\;4)$ reverses that order. Reflection of the original critical configuration, followed by this relabeling and a rotation, gives an angular critical configuration for the permuted masses $Pm$, with the same energy as the original one. By Lemma~\ref{lem:angular}, this is the minimum for $Pm$. In particular, at the original angles,
+\[
+ U_\alpha(Pm,\theta)\ge U_\alpha(m,\theta).
+\]
+For a transposition of $i$ and $j$, put $\delta=(m_j-m_i)(e_i-e_j)$. The energy is quadratic in the masses. Its linear change is $C\sum_k\delta_k=0$, and its quadratic change is $\delta_i\delta_jd_{ij}^{-\alpha}$. Consequently
+\[
+ U_\alpha(Pm,\theta)-U_\alpha(m,\theta)
+ =-(m_i-m_j)^2d_{ij}^{-\alpha}.
+\]
+Thus each pair of opposite masses is equal. Write them in order as $(A,B,A,B)$. The square is an angular critical point, by cancellation of the two adjacent terms at each vertex. Angular uniqueness identifies the positions with that square. Comparing an $A$ row and a $B$ row now gives
+\[
+ (A-B)\{(2R)^{-\alpha}-2(\sqrt2R)^{-\alpha}\}=0.
+\]
+The bracket is strictly negative. Thus $A=B$, completing the proof.
+\end{proof}
+
+\paragraph{Elementary estimates.}
+We collect the logarithm and circle bounds used below.
+
+For $0<z<1$, integrate
+$2/(1-t^2)=2+2t^2+2t^4/(1-t^2)$ from $0$ to $z$. This gives
+\begin{equation}\label{low:log-estimate}
+ 0<\log\frac{1+z}{1-z}-2z-\frac{2z^3}3
+   <\frac{2z^5}{5(1-z^2)}.
+\end{equation}
+At $z=1/3,1/9$ we obtain
+\begin{equation}\label{low:small-logs}
+ .69<\log2<.69325,\qquad .223<\log(5/4)<.2232 .
+\end{equation}
+In particular $\log2<25/36$, $\log5=2\log2+\log(5/4)<1.61$
+and $\log10<2.31$. We also use $3.14<\pi<22/7$. The
+tangent addition law gives
+$\pi/4=4\arctan(1/5)-\arctan(1/239)$, and integrating the bounds
+$1-t^2<1/(1+t^2)<1-t^2+t^4$ suffices at both arguments.
+\section{Two comparisons for the common radial value}\label{sec:comparison}
+Assume $\alpha>0$. The radial sums give a lower bound for the common
+value $C$. A trial configuration in consecutive cells of widths proportional
+to the masses gives an upper bound. In Section~\ref{sec:pressure} we
+weight the radial equations to strengthen the lower bound. For
+$\alpha\ge4$, Section~\ref{sq:section} pairs the original lower bound
+with a different estimate for the trial energy.
+
+Put $P=\alpha+1$, $w_i=m_i/M$, and $u_i=nw_i$. We distinguish the uniform and mass-weighted expectations
+\[
+ \E_Uf=\frac1n\sum_i f_i,\qquad \E_wf=\sum_iw_if_i=\E_U(uf).
+\]
+In particular $\E_Uu=1$ and $\E_w(1/u)=1$. The common scale factor is $Q_R=(2R)^{-\alpha}$.
+
+\subsection{A continuous extension of the regular-polygon row}
+\begin{lemma}\label{lem:gamma}
+The even density
+\[
+ \mu_\alpha(\xi)=\frac{2^{\alpha-1}}{\pi\Gamma(\alpha)}
+             |\Gamma(\alpha/2+\ii\xi)|^2
+\]
+is a probability density, and
+\begin{equation}\label{eq:gamma-mgf}
+ \int_{\R}e^{z\xi}\mu_\alpha(\xi)\dd\xi
+       =\cos(z/2)^{-\alpha}\qquad(|\Re z|<\pi),
+\end{equation}
+with the analytic branch taking the value one at zero.
+\end{lemma}
+\begin{proof}
+Let $s=\alpha/2$. The substitution $x=e^t$ in Euler's beta integral gives
+\[
+ \int_{\R}\frac{e^{st}}{(1+e^t)^{2s}}e^{\ii\xi t}\dd t
+   =\frac{\Gamma(s+\ii\xi)\Gamma(s-\ii\xi)}{\Gamma(2s)}.
+\]
+To justify Fourier inversion and subsequent analytic continuation, we first bound the transform. Choose an integer $k>s$. Taking absolute values in $B(s+\ii\xi,k-s)$ yields
+\[
+ \frac{|\Gamma(s+\ii\xi)|}{|\Gamma(k+\ii\xi)|}
+ \le\frac{\Gamma(s)}{\Gamma(k)}.
+\]
+The recurrence and reflection formulas give
+\[
+ |\Gamma(k+\ii\xi)|^2
+  =\frac{\pi\xi}{\sinh(\pi\xi)}
+        \prod_{j=1}^{k-1}(j^2+\xi^2).
+\]
+The quotient at zero is interpreted continuously. Thus $\mu_\alpha$ is bounded by a polynomial times $e^{-\pi|\xi|}$. 
+Fourier inversion for $t\mapsto[2\cosh(t/2)]^{-2s}$ now gives
+\[
+ \int_{\R}e^{\ii v\xi}|\Gamma(s+\ii\xi)|^2\dd\xi
+    =\frac{2\pi\Gamma(2s)}{[2\cosh(v/2)]^{2s}}
+       \qquad(v\in\R).
+\]
+The transform of $\mu_\alpha$ is holomorphic on $|\Re z|<\pi$, with all derivatives obtained under the integral. The displayed Fourier identity and analytic continuation prove \eqref{eq:gamma-mgf}. Setting $z=0$ proves normalization.
+\end{proof}
+For real $N>1$ define
+\begin{equation}\label{eq:analytic-row}
+ S_\alpha(N)=\int_{\R}
+ \frac{\sinh((N-1)\pi\xi/N)}{\sinh(\pi\xi/N)}
+       \mu_\alpha(\xi)\dd\xi.
+\end{equation}
+This is positive. The hyperbolic quotient at $\xi=0$ has the value $N-1$. At infinity its growth is strictly smaller than $e^{\pi|\xi|}$, so Lemma~\ref{lem:gamma} proves convergence. For integer $n\ge2$ the quotient expands as
+$\sum_{k=1}^{n-1}e^{(1-2k/n)\pi\xi}$. Using
+$\cos((1-2k/n)\pi/2)=\sin(\pi k/n)$ in \eqref{eq:gamma-mgf} gives
+\begin{equation}\label{eq:integer-row}
+ S_\alpha(n)=\sum_{k=1}^{n-1}\sin(\pi k/n)^{-\alpha}.
+\end{equation}
+The antipodal rank, when present, appears once.
+
+We will also need a representation that keeps the subtracted constant visible. Put
+\[
+ \nu_\alpha(\xi)=\frac{\sinh(\pi\xi)|\Gamma(\alpha/2+\ii\xi)|^2}
+                         {\pi\Gamma(\alpha)},\qquad
+ B_\alpha(N)=2^{\alpha+1}\int_0^\infty
+       \frac{\nu_\alpha(\xi)}{e^{2\pi\xi/N}-1}\dd\xi
+       \quad(N>0).
+\]
+Then
+\begin{equation}\label{eq:bose-row}
+ S_\alpha(N)=B_\alpha(N)-B_\alpha(1).
+\end{equation}
+Indeed, with $t=\pi\xi$,
+\[
+ 2\sinh t\left(\frac1{e^{2t/N}-1}-\frac1{e^{2t}-1}\right)
+   =\frac{\sinh(t-t/N)}{\sinh(t/N)},
+\]
+and evenness gives the formula. The function $\nu_\alpha$ is $O(\xi)$ at zero and has at most polynomial growth at infinity. These bounds, together with the exponential denominator, justify convergence and differentiation with respect to $N$ on compact subintervals of $(0,\infty)$.
+
+Two special values will be useful. Reflection and recurrence for $\Gamma$
+give $\nu_2(\xi)=\xi$ and $\nu_4(\xi)=\xi(1+\xi^2)/6$.
+Expanding the denominator as a geometric series, for $j=1,3$ we obtain
+\[
+ \int_0^\infty\frac{\xi^j}{e^{2\pi\xi/N}-1}\dd\xi
+   =j!\left(\frac{N}{2\pi}\right)^{j+1}\zeta(j+1).
+\]
+Since $\zeta(2)=\pi^2/6$ and $\zeta(4)=\pi^4/90$, subtraction at $N=1$ gives
+\begin{equation}\label{eq:even-rows}
+ S_2(N)=\frac{N^2-1}{3},\qquad
+ S_4(N)=\frac{(N^2-1)(N^2+11)}{45}.
+\end{equation}
+
+Define the two mass-dependent quantities
+\begin{align}
+ B_{\mathrm{root}}&=Q_RS_\alpha(n)\frac Mn(\E_Uu^{1/P})^P,\label{eq:root-value}\\
+ V_{\mathrm{log}}&=Q_R\exp\{\E_w\log[m_iS_\alpha(1/w_i)]\}.\label{eq:log-value}
+\end{align}
+Our goal in this section is $B_{\mathrm{root}}\le C\le V_{\mathrm{log}}$.
+
+\subsection{The lower comparison}
+\begin{lemma}\label{lem:holder}
+For a finite probability law let $0<t,s<2\pi$, $A>0$,
+$r=\sin(s/2)/\sin(t/2)$ and $b=(s-t)\cot(t/2)/2$.
+If $\E b=0$, then $\E r\le1$ and
+$\E(A^P r^{-\alpha})\ge(\E A)^P$.
+\end{lemma}
+\begin{proof}
+The tangent to sine gives $r\le1+b$. Apply H\"older to
+$A=(A^P r^{-\alpha})^{1/P}r^{\alpha/P}$ and use $\E r\le1$.
+\end{proof}
+\begin{proposition}\label{prop:lower}
+Under the hypotheses of Theorem~\ref{thm:main} with $\alpha>0$, we have $B_{\mathrm{root}}\le C$.
+\end{proposition}
+\begin{proof}
+At forward rank $k$, take $t=2\pi k/n$, $s=\theta_{i+k}-\theta_i$
+in the cyclic lift, $A=m_i^{1/P}$ under the uniform index $i$.
+Each gap occurs $k$ times, so $\E_U s=t$ and $\E_U b=0$.
+Multiply the lemma by $Q_R\sin(t/2)^{-\alpha}$ and sum all nonzero
+ranks. Each term with mass $m_i$ belongs to the radial sum at $i+k$, so
+the sum of the left sides is the average of those rows.
+The lower bound is $Q_RS_\alpha(n)(\E_U m^{1/P})^P
+=B_{\mathrm{root}}$ by \eqref{eq:integer-row}.
+\end{proof}
+
+\subsection{An exact cell identity}
+Partition the angular circle into consecutive cells of widths $2\pi x_i$, where $x_i>0$ and $\sum_i x_i=1$, and let $\phi_i$ be their midpoints. For $\xi\ge0$ put
+\[
+ K_\xi(t)=\cosh(\xi(\pi-t)),\quad 0\le t\le2\pi,\qquad
+ a_i=\frac{\sinh(\pi\xi x_i)}{\pi\xi},\quad
+ b_i=\frac{\sinh(\pi\xi(1-x_i))}{\sinh(\pi\xi x_i)}.
+\]
+At zero set $a_i=x_i$, $b_i=(1-x_i)/x_i$. Write $K_{ij}=K_\xi(\phi_j-\phi_i)$ with angular differences reduced modulo $2\pi$. Then $K_{ij}=K_{ji}$.
+\begin{lemma}\label{lem:cell}
+For arbitrary positive trial masses $v_i$,
+\begin{align}
+ \Delta_{\mathrm{cell}}
+ &:=\sum_iv_i^2S_\alpha(1/x_i)
+    -\sum_{i\ne j}v_iv_j|\sin((\phi_j-\phi_i)/2)|^{-\alpha}\nonumber\\
+ &=2\int_0^\infty\sum_{i<j}K_{ij}a_ia_j
+             \left(\frac{v_i}{a_i}-\frac{v_j}{a_j}\right)^2
+                  \mu_\alpha(\xi)\dd\xi\ge0.\label{eq:cell-square}
+\end{align}
+\end{lemma}
+\begin{proof}
+Fix $\xi>0$. The integral of $K_\xi(t-\phi_i)$ over cell $j\ne i$ is $2\pi a_jK_{ij}$. The integral over the whole circle is $2\sinh(\pi\xi)/\xi$. Subtracting the own-cell integral leaves $2\sinh(\pi\xi(1-x_i))/\xi$. Thus
+\[
+ \sum_{j\ne i}K_{ij}a_j=a_ib_i.
+\]
+Expansion of squares now gives
+\[
+ \sum_i b_iv_i^2-\sum_{i\ne j}K_{ij}v_iv_j
+    =\sum_{i<j}K_{ij}a_ia_j(v_i/a_i-v_j/a_j)^2.
+\]
+The same identity holds at zero by continuity. Integrating against the even density $\mu_\alpha$, \eqref{eq:analytic-row} identifies the diagonal terms, while evenness and \eqref{eq:gamma-mgf} at $z=\pi-t$ give
+$2\int_0^\infty K_\xi(t)\mu_\alpha(\xi)\dd\xi=\sin(t/2)^{-\alpha}$. All separations are strictly between zero and $2\pi$, and all widths lie in $(0,1)$, so each term has a subcritical exponential rate. This justifies the finite integrations and proves \eqref{eq:cell-square}.
+
+\end{proof}
+The squares also characterize equality. If the integral vanishes,
+positivity of the density and continuity force
+$v_i/a_i(\xi)$ to be independent of $i$ for every $\xi\ge0$.
+At zero this says that $v_i/x_i$ is constant. For any fixed $\xi>0$
+it follows that $a_i(\xi)/x_i=\sinh(\pi\xi x_i)/(\pi\xi x_i)$ is
+constant. Since $\sinh t/t$ increases strictly for $t>0$, all widths
+are equal, and hence so are all trial masses. The converse follows
+directly from the squares.
+
+\subsection{The upper comparison}
+\begin{lemma}[Trial configurations]\label{comp:trial}
+Let $\phi_i$ be any trial angles in the given cyclic order and let
+$v_i>0$. With $Z=\sum_{i\ne j}Q_R v_i v_j
+|\sin((\phi_j-\phi_i)/2)|^{-\alpha}$, we have
+\begin{equation}\label{comp:trial-bound}
+ C\le \frac ZM\exp\bigl(2\E_w\log(m_i/v_i)\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On ordered distinct pairs the probability
+$\pi_{ij}=m_im_jd_{ij}^{-\alpha}/(MC)$ has both marginals $w$
+by the radial equations. Take $t,s$ to be the forward lifted
+angle differences for the original and trial configurations.
+Choose lifts with the same initial label. Along the segment between
+them the order is fixed, so each wrap by $2\pi$ is constant.
+In the notation of Lemma~\ref{lem:holder}, differentiating the
+unordered energy in the direction $\phi-\theta$ gives
+$-(\alpha MC/2)\E_\pi b=0$ by angular equilibrium. Both the
+angular displacement difference and cotangent reverse signs when
+the pair is reversed. Thus $\E_\pi r\le1$ and $\E_\pi\log r\le0$.
+Taking the logarithm of the energy ratio and applying Jensen gives
+\[
+ \log\frac Z{MC}=\log\E_\pi\left[
+ \frac{v_i v_j}{m_i m_j}r^{-\alpha}\right]
+ \ge 2\E_w\log(v_i/m_i)-\alpha\E_\pi\log r
+ \ge 2\E_w\log(v_i/m_i).
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:upper}
+Under the hypotheses of Theorem~\ref{thm:main} with $\alpha>0$, we have $C\le V_{\mathrm{log}}$.
+\end{proposition}
+\begin{proof}
+Take cells of widths $w_i$ in Lemma~\ref{lem:cell}, with midpoints
+as trial angles. Write $f_i=Q_RS_\alpha(1/w_i)$ and choose
+$v_i=\sqrt{m_i/f_i}$. Then \eqref{eq:cell-square} gives
+$Z\le\sum_i v_i^2f_i=M$, and
+$2\E_w\log(m_i/v_i)=\E_w\log(m_i f_i)=\log V_{\mathrm{log}}$.
+The conclusion follows from \eqref{comp:trial-bound}.
+\end{proof}
+\section{The interval \texorpdfstring{$0<\alpha\leq1$}{0<alpha <= 1}}\label{sec:low}
+We first construct a positive kernel on the line whose periodic sum
+recovers the inverse power of a chord. Here $L$ denotes the circumference
+in the chosen units. We fix these units in Section~\ref{low:normalization}
+and use the equations at two adjacent bodies to bound the ratio of their
+masses. The kernel identities will also be used at larger exponents.
+
+\subsection{The positive image kernel}
+For $p>0$, $L>0$ and $s>0$, define
+\begin{align}
+ w_{p,L}(s)&=\frac{2^{p-1}\pi^{p-2}L^{1-p}}{\Gamma(p)}
+  \sinh(Ls/2)\left|\Gamma\left(\frac p2+\frac{Ls}{2\pi}\ii\right)\right|^2,
+       \label{low:density}\\
+ k(t)&=\int_0^\infty w_{p,L}(s)e^{-st}\dd s,\qquad
+ U(t)=\int_0^\infty s w_{p,L}(s)e^{-st}\dd s\quad(t>0).
+       \label{low:kernel}
+\end{align}
+The parameters of $k$ and $U$ will be suppressed when fixed. The density is
+strictly positive and $O(s)$ at zero. At infinity the factor
+$e^{-Ls/2}$ in the Gamma bound of Lemma~\ref{lem:gamma} cancels
+the growth of $\sinh(Ls/2)$, leaving at most polynomial growth.
+Consequently the integrals and all their derivatives converge locally
+uniformly for $t>0$, and $U=-k'$. Splitting at $s=1$ gives
+$k^{(j)}(t)=O(t^{-j-2})$ as $t\to\infty$ for each $j\ge0$.
+Indeed, on $(0,1)$ integrate a multiple of $s^{j+1}e^{-st}$,
+while on $[1,\infty)$ the integral is exponentially small.
+
+\begin{lemma}[Exact periodization]\label{low:periodization}
+For $0<t<L$,
+\begin{equation}\label{low:periodicidentity}
+ \sum_{j\in\mathbb Z}k(|t+jL|)
+ =\left(\frac{\pi}{L\sin(\pi t/L)}\right)^p=:K_{p,L}(t).
+\end{equation}
+For all $p>0$ the self-image sum
+\begin{equation}\label{low:self}
+ S=2\sum_{j=1}^\infty k(jL),
+\end{equation}
+satisfies $0<S<\infty$. For $0<p<2$ one has
+\begin{equation}\label{low:abel}
+ \lim_{t\downarrow0}\{t^{-p}-k(t)\}=S.
+\end{equation}
+At $p=1$, $w_{1,L}(s)=\tanh(Ls/2)$ and $S=2\log2/L$.
+\end{lemma}
+\begin{proof}
+By evenness, \eqref{eq:gamma-mgf} at $\alpha=p$ gives, for $|y|<\pi$,
+\begin{equation}\label{low:coshmoment}
+ \int_0^\infty
+ \frac{2^p|\Gamma(p/2+\ii u)|^2}{\pi\Gamma(p)}
+       \cosh(uy)\dd u=\cos(y/2)^{-p}.
+\end{equation}
+For $s>0$, the geometric series is
+\[
+ \sum_{j\in\mathbb Z}e^{-s|t+jL|}
+ =\frac{e^{-st}+e^{-s(L-t)}}{1-e^{-Ls}},\qquad
+ \sinh(Ls/2)\frac{e^{-st}+e^{-s(L-t)}}{1-e^{-Ls}}
+ =\cosh\bigl(s(L/2-t)\bigr).
+\]
+Tonelli's theorem, followed by $u=Ls/(2\pi)$ and
+$y=\pi-2\pi t/L$ in \eqref{low:coshmoment}, proves
+\eqref{low:periodicidentity}. The decay of $k$ gives convergence in \eqref{low:self}. For $0<p<2$, splitting
+off the $j=0$ term in \eqref{low:periodicidentity} gives
+\[
+ t^{-p}-k(t)=t^{-p}-K_{p,L}(t)
+   +\sum_{j=1}^\infty\{k(jL+t)+k(jL-t)\}.
+\]
+The first difference tends to zero because it is $O(t^{2-p})$.
+The other terms converge to $S$ by dominated convergence, using
+$k(jL-t)\leq k((j-1/2)L)$ for $0<t<L/2$.
+The reflection formula at $1/2+\ii u$ gives the stated tanh density.
+Finally, in this case $1-w_{1,L}(s)=2/(e^{Ls}+1)$, so
+\eqref{low:abel} and dominated convergence give
+$S=\int_0^\infty2/(e^{Ls}+1)\dd s=2\log2/L$.
+\end{proof}
+
+The pure power $t^{-p}$ is the Laplace transform of
+$\rho_p(s)=s^{p-1}/\Gamma(p)$. A pointwise comparison with the
+image density would be too strong for small $p$. The comparison we
+need concerns the first moments up to every finite cutoff.
+
+\begin{lemma}[A Gaussian mixture]\label{low:gaussianorders}
+Let $0<p<1$, $a=(p-1)/2$, $b=(2-p)/2$, and
+$W_p(u)=\sinh(\pi u)|\Gamma(p/2+\ii u)|^2/\pi$.
+Let $Y=\sum_{j\ge1}Y_j$, where the $Y_j$ are independent Gamma
+variables of shape $p$ and rate $4\pi^2j^2$. Then, for $u>0$,
+\begin{equation}\label{low:positiveintegral}
+ W_p(u)=\frac{2^{p-2}u}{\Gamma(b)}\E\int_0^\infty
+       \frac{r^a}{(r+Y)^{3/2}}e^{-u^2/(4(r+Y))}\dd r.
+\end{equation}
+In particular,
+\begin{equation}\label{low:gaussiancumulative}
+ \int_0^T uW_p(u)\dd u<\frac{T^{p+1}}{p+1}\quad(T>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The sum $Y$ is positive and finite almost surely since $\E Y=p/24$.
+The Euler product gives
+$\E e^{-t^2Y}=[t/(2\sinh(t/2))]^p$.
+Put $h_p(t)=(2\sinh(t/2))^{-p}$ and
+$c_p=\Gamma(1-p)\cos(\pi p/2)$.
+The change of variable $x=e^{-t}$ gives
+\[
+ \int_0^\infty h_p(t)e^{\ii ut}\dd t
+ = B(p/2-\ii u,1-p)
+ = \frac{\Gamma(1-p)}{\pi}|\Gamma(p/2+\ii u)|^2
+       \sin(\pi(p/2+\ii u)),
+\]
+where the last equality uses reflection on the denominator. Taking
+imaginary parts yields
+\[
+ \int_0^\infty h_p(t)\sin(ut)\dd t=c_pW_p(u).
+\]
+The Gamma integral gives
+\[
+ h_p(t)=\frac{t}{\Gamma(a+1)}\E\int_0^\infty
+                         r^a e^{-(r+Y)t^2}\dd r.
+\]
+Since $\int_0^\infty h_p(t)|\sin(ut)|\dd t<\infty$,
+Tonelli with absolute values justifies Fubini. The Gaussian formula
+\[
+ \int_0^\infty te^{-At^2}\sin(ut)\dd t
+       =\frac{\sqrt\pi u}{4A^{3/2}}e^{-u^2/(4A)}
+\]
+together with
+$c_p=\sqrt\pi\Gamma(b)/(2^p\Gamma(a+1))$ proves
+\eqref{low:positiveintegral}. The expression for $c_p$ follows from
+duplication at $(1-p)/2$ and the reflection identity
+$\Gamma((1-p)/2)\Gamma((1+p)/2)=\pi/\cos(\pi p/2)$.
+
+The same formula with $Y=0$ is exactly $u^{p-1}$, because
+\[
+ \int_0^\infty r^{a-3/2}e^{-u^2/(4r)}\dd r
+       =4^b\Gamma(b)u^{-2b}.
+\]
+For the cumulative comparison put
+\[
+ J_T(A)=A^{-3/2}\int_0^T u^2e^{-u^2/(4A)}\dd u
+       =8\int_0^{T/(2\sqrt A)}z^2e^{-z^2}\dd z.
+\]
+It strictly decreases with $A>0$. Tonelli, $Y>0$, and the pure
+formula therefore give \eqref{low:gaussiancumulative} directly.
+\end{proof}
+
+\begin{lemma}[Comparison with two powers]\label{low:orders}
+The ratio $w_{p,L}(s)/s$ is strictly decreasing for $0<p<2$ and
+strictly increasing for $p>2$. At $p=2$ it equals one.
+For $0<p\le1$ we have
+\begin{equation}\label{low:cumulative}
+ H(T):=\int_0^T s\{\rho_p(s)-w_{p,L}(s)\}\dd s>0
+ \qquad(T>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $\eta=2\pi/L$, $X=s/\eta$ and $d=p/2$.
+Reflection gives $w_{2,L}(s)=s$. Dividing \eqref{low:density} by
+this identity leaves a constant times
+$|\Gamma(d+\ii X)/\Gamma(1+\ii X)|^2$. By Euler's product its
+logarithmic derivative with respect to $X$ is
+\[
+ 2X\sum_{j\ge0}\left\{\frac1{(j+1)^2+X^2}
+                   -\frac1{(j+d)^2+X^2}\right\}.
+\]
+The series converges locally uniformly and every summand has the
+sign of $d-1$. In particular $w(s)\le c_*s$ for a constant $c_*>0$ for $p\le2$ by its
+behavior at zero. For $p<1$, the scaling
+$w_{p,L}(s)=\eta^{p-1}W_p(X)/\Gamma(p)$ turns
+\eqref{low:gaussiancumulative} into \eqref{low:cumulative}.
+For $p=1$ use $\tanh(Ls/2)<1$.
+\end{proof}
+
+\begin{lemma}[Decreasing tests]\label{low:test}
+Let $0<p\leq1$. If $f\geq0$ is continuously differentiable and
+nonincreasing on $(0,\infty)$, bounded near zero, and
+$s(\rho_p-w_{p,L})f$ is integrable, then
+\[
+ \int_0^\infty s\{\rho_p(s)-w_{p,L}(s)\}f(s)\dd s\geq0.
+\]
+In particular,
+\begin{equation}\label{low:radialslope}
+ U(1)\leq p\{k(1)+S\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On a finite interval $[a,T]$, integration by parts gives
+$\int_a^T H'f=H(T)f(T)-H(a)f(a)-\int_a^THf'\geq-H(a)f(a)$.
+Since $H(0)=0$ and $f$ is bounded there, first let $a\downarrow0$ and
+then $T\to\infty$. This proves the testing assertion without a boundary
+assumption on $H(T)f(T)$ at infinity.
+For $0<\tau\leq1$ apply it to
+\[
+ f_\tau(s)=p\int_\tau^1e^{-sx}\dd x+e^{-s}.
+\]
+This is a nonnegative decreasing test, bounded by $p+1$. The elementary
+Laplace identity
+$\int_0^\infty\rho_p(s)e^{-st}\dd s=t^{-p}$ gives
+\[
+ 0\leq p\{\tau^{-p}-k(\tau)-(1-k(1))\}+p-U(1).
+\]
+Let $\tau\downarrow0$ and use \eqref{low:abel}.
+\end{proof}
+
+\subsection{A normalized adjacent pair}\label{low:normalization}
+For the applications to the force equations take $p=\alpha>0$.
+We use the following normalization in Sections~4, 6, 7 and 8.
+Choose a neighboring pair and one of its endpoints at which
+mass divided by its incident angular gap is maximal among all $2n$
+incidences. Divide masses by this endpoint mass, and angular lengths by
+this gap. Rotate and, if necessary, reverse the circle. The chosen
+bodies have (position, mass) pairs $(0,1)$ and $(1,b)$, with $0<b\leq1$.
+We call these two bodies the \emph{normalized pair}. The period is
+$L\geq2$. Every normalized gap is at least each of its endpoint masses.
+Indeed the quotient defining the chosen incidence is maximal. It follows
+also that the distance between any two bodies along either oriented arc
+is at least each of their endpoint masses.
+In these units an angular separation $\theta$ becomes
+$t=L\theta/(2\pi)$, and $K_{p,L}(t)=(2\pi R/L)^p d_{ij}^{-p}$.
+Thus the radial sums still agree. Their kernels have been multiplied
+by a common constant, and the tangential balances acquire only the
+additional common factor from changing the angular variable.
+
+Repeat the configuration periodically on the line. Let the bodies strictly
+to the left of $0$ have positions $-t_j$, masses $q_j$, and those strictly
+to the right of $1$ have positions $1+v_j$, masses $r_j$. Both lists are
+in increasing distance order. They include all translated copies of the
+two chosen atoms, but exclude the atoms at $0$ and $1$ themselves.
+They satisfy $t_j\geq1$, $v_j\geq b$, and every mass is bounded by the
+two neighboring distances in its list, the initial distance being measured
+from $0$ or $1$. All the sums below converge absolutely by periodicity
+and the $O(t^{-2})$ decay of $k$ and its derivatives.
+
+Define
+\begin{align*}
+ C_1(t)&=k(t)-k(t+1),&
+ A(t)&=C_1(t)-U(t+1),& B(t)&=U(t)-C_1(t),\\
+ P_A(s)&=1-(1+s)e^{-s},&P_B(s)&=s-1+e^{-s},&
+ r_0(t)&=\frac{t(3t+1)}{(t+1)(3t+2)}.
+\end{align*}
+Thus $A$ and $B$ are Laplace transforms with respective densities
+$wP_A$ and $wP_B$. Both densities are positive, and $P_A<P_B$.
+
+\begin{lemma}[Kernel comparisons]\label{low:kernelcomparison}
+For $0<p\leq2$ and $t>0$,
+\begin{equation}\label{low:ABratio}
+ 0<A(t)<B(t),\qquad r_0(t)B(t)\leq A(t).
+\end{equation}
+The functions $A-B/4$ on $[1,\infty)$ and $B-A/4$ on $(0,\infty)$
+are positive and strictly convex. They have $O(t^{-4})$ decay on each
+closed positive half-line.
+\end{lemma}
+\begin{proof}
+Differentiation gives $P_A'=se^{-s}$, $P_B'=1-e^{-s}$, and
+\[
+ \left(\frac{P_A}{P_B}\right)'
+ =\frac{e^{-s}\{s^2+2-e^s-e^{-s}\}}{P_B(s)^2}<0.
+\]
+The last sign follows from $2\sinh(s/2)>s$. By
+Lemma~\ref{low:orders}, $w(s)/s$ is also nonincreasing. Therefore, for
+$u,v>0$, the product
+\[
+ \{P_A(u)P_B(v)-P_A(v)P_B(u)\}
+ \{w(u)v-w(v)u\}
+\]
+is nonnegative. Multiply it by $u^jv^je^{-t(u+v)}$ and integrate in
+both variables. Symmetrizing gives, for every integer $j\geq0$,
+\begin{equation}\label{low:momentcomparison}
+ \frac{\int_0^\infty s^{j+1}P_A(s)e^{-st}\dd s}
+      {\int_0^\infty s^{j+1}P_B(s)e^{-st}\dd s}
+ \leq
+ \frac{\int_0^\infty s^jw(s)P_A(s)e^{-st}\dd s}
+      {\int_0^\infty s^jw(s)P_B(s)e^{-st}\dd s}.
+\end{equation}
+For $j=0$, the left ratio is $r_0(t)$, by
+$\int_0^\infty s^je^{-ts}\dd s=j!t^{-j-1}$.
+This proves \eqref{low:ABratio}.
+For $j=0,1,2$ and $t\ge1$ the reference ratio is smallest at
+$j=2,t=1$. Indeed it is the mean of the decreasing function
+$P_A/P_B$ under the density proportional to $s^{j+1}P_B(s)e^{-st}$.
+Increasing $j$ shifts this mean down, and increasing $t$ shifts it
+up, by the same two-variable argument. At $j=2,t=1$ the numerator
+and denominator are $39/8$ and $147/8$, giving $13/49>1/4$.
+Thus $A-B/4$ and its second derivative are positive.
+For $B-A/4$,
+the positivity of every moment follows directly from $P_B>P_A>0$.
+Finally $w(s)\leq c_*s$ for some $c_*>0$ and $0<P_A(s),P_B(s)\leq s^2/2$ give an
+$O(t^{-4})$ bound by integration against $e^{-st}$.
+\end{proof}
+
+\begin{lemma}[A packing inequality and its equality]\label{low:packing}
+Let $K$ be a nonnegative continuous convex function on $[d,\infty)$,
+where $d>0$, with $K(x)=O(x^{-3})$. Let $t_0<t_1<\cdots$ be a sequence of bodies on a
+ray with $t_0\geq d$, $s_0=t_0$, $s_j=t_j-t_{j-1}>0$, and masses
+$0<q_j\leq\min(s_j,s_{j+1})$. If the sum converges, then
+\begin{equation}\label{low:packbound}
+ \sum_jq_jK(t_j)\leq d\sum_{j=1}^\infty K(jd).
+\end{equation}
+For a strictly positive Laplace transform of a positive density on
+$(0,\infty)$, equality with $d=1$ forces
+$t_j=j+1$ and $q_j=s_j=1$ for every $j$.
+\end{lemma}
+\begin{proof}
+Compare with equally spaced points $t+js$ of mass $s>0$. The sums
+including and excluding the first point, respectively, are
+$H_K(t,s)=s\sum_{j\geq0}K(t+js)$ and
+$T_K(t,s)=s\sum_{j\geq1}K(t+js)$.
+We prove that $H_K$ increases with $s$ for $t\ge d$ and $T_K$
+decreases for $t+s\ge d$, both in the weak sense.
+A finite convex function is locally absolutely continuous in the
+interior of its domain and differentiable almost everywhere. On a
+compact interval of positive step sizes, each finite sum below is
+absolutely continuous away from a possible endpoint $t+js=d$.
+For almost every step size, put $v_j=K(t+js)$ and
+$z_j=K'(t+js)$ for $j\geq1$. For the head sum alone, where
+$t\ge d$, put $v_0=K(t)$ and $z_0=0$. Convexity gives
+$v_{j+1}-v_j\leq sz_{j+1}$ for the head and
+$sz_{j+1}\leq v_{j+2}-v_{j+1}$. Summing these after multiplication
+by $j+1$ yields
+\[
+ \sum_{j=0}^N(v_j+jsz_j)\geq(N+1)v_N\geq0,
+ \quad
+ \sum_{j=1}^N(v_j+jsz_j)\leq Nv_{N+1}.
+\]
+The second upper bound tends locally uniformly to zero by cubic decay.
+Integrate these almost-everywhere inequalities between two interior
+step sizes and pass to the limit in the finite sums. Cubic decay gives
+locally uniform convergence. Continuity then includes any endpoint
+where a sample equals $d$. This proves both monotonicities, including
+the boundary function $T_K(0,s)$ for $s\geq d$.
+The identity $H_K(t,s)=sK(t)+T_K(t,s)$ now gives
+\[
+ \min(s,h)K(t)+H_K(t+h,h)\leq H_K(t,s).
+\]
+For $s\leq h$ this is tail monotonicity. For $h\leq s$ it is head
+monotonicity. Apply it successively with $(t,s,h)=(t_j,s_j,s_{j+1})$.
+The nonnegative remainders telescope and give
+$\sum q_jK(t_j)\leq H_K(t_0,s_0)=T_K(0,s_0)\leq T_K(0,d)$.
+For a positive Laplace density the head and tail monotonicities are
+strict by integration of the strict scalar monotonicities of
+$s/(1-e^{-us})$ and $s/(e^{us}-1)$ for $u>0$.
+If equality holds, no nonnegative local deficit in the telescoping
+inequality can be positive. The boundary strictness first gives $s_0=1$.
+The strict one-step inequality gives $s_{j+1}=s_j$, and positivity of
+$K(t_j)$ gives $q_j=\min(s_j,s_{j+1})=1$. This proves the equality claim.
+\end{proof}
+
+\begin{lemma}[The force balances]\label{low:balances}
+For the normalized pair put $D=k(1)+S$. For $p>0$,
+\begin{align}
+ \sum_jq_jA(t_j)+\sum_jr_jB(v_j)&=U(1)+(1-b)D,\label{low:balanceA}\\
+ \sum_jq_jB(t_j)+\sum_jr_jA(v_j)&=bU(1)-(1-b)D.\label{low:balanceB}
+\end{align}
+For $0<p\leq1$, these identities imply
+\begin{equation}\label{low:cubic}
+ Q_p(b):=(3p+6)b^3+2pb^2+(p-4)b-2>0
+\end{equation}
+and
+\begin{equation}\label{low:circledefect}
+ 0\leq F_{p,L}(b):=
+ \sum_{j=1}^\infty\{A(j)-B(j)/4\}
+ +b\sum_{j=1}^\infty\{B(jb)-A(jb)/4\}
+ -(1-b/4)U(1)-\tfrac54(1-b)D.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At a body position $x$, sum the image potential over all other atoms
+and their translates, including the nonzero translates of $x$. By
+\eqref{low:periodicidentity} the result is the scaled radial sum plus
+$m_x S$, where $m_x$ is the mass at $x$. Differentiating the chord potential
+gives the tangential equation. The derivatives from nonzero translates of
+$x$ cancel in pairs. Subtracting the radial sum at $1$ from the row at $0$
+gives
+\begin{equation}\label{low:radialdiff}
+ \sum_jq_j C_1(t_j)-\sum_jr_j C_1(v_j)=(1-b)(k(1)+S).
+\end{equation}
+The two zero tangential rows at $0$ and $1$ give, respectively,
+\begin{equation}\label{low:tangentrows}
+ \sum q_jU(t_j)-\sum r_jU(v_j+1)=bU(1),\qquad
+ \sum r_jU(v_j)-\sum q_jU(t_j+1)=U(1).
+\end{equation}
+Combining these three identities gives the two balances.
+
+Now assume $0<p\le1$.
+The ratio $r_0$ is strictly increasing, lies in $(0,1)$, and every
+$v_j\geq b$. Lemma~\ref{low:kernelcomparison} therefore gives
+\[
+ r_0(b)\{\sum q_jA(t_j)+\sum r_jB(v_j)\}
+ <\sum q_jB(t_j)+\sum r_jA(v_j).
+\]
+The strict part follows already from $A<B$ on the nonempty left ray.
+Substitute the balances. Since $U(1),D>0$, this implies $b>r_0(b)$ and
+\[
+ (1-b)(1+r_0(b))<\frac{U(1)}D(b-r_0(b))
+ \leq p(b-r_0(b)),
+\]
+where the last step is \eqref{low:radialslope}. Multiplication by the
+positive denominator $(b+1)(3b+2)$ gives exactly \eqref{low:cubic}.
+Finally subtract one quarter of \eqref{low:balanceB} from
+\eqref{low:balanceA} and apply Lemma~\ref{low:packing} to the left ray
+with $K=A-B/4$, $d=1$, and the right ray with $K=B-A/4$, $d=b$.
+Lemma~\ref{low:kernelcomparison} verifies all its hypotheses. The result
+is \eqref{low:circledefect}.
+\end{proof}
+
+\begin{corollary}[Equality at the normalized pair]\label{low:equality}
+For the normalized pair, $b=1$ implies equal masses and a
+regular polygon for every $0<p\le2$.
+\end{corollary}
+\begin{proof}
+The identity
+\[
+ \sum_{j=1}^\infty\{A(j)+B(j)\}
+ =\sum_{j=1}^\infty\{U(j)-U(j+1)\}=U(1)
+\]
+and \eqref{low:balanceA} show that the separate nonnegative packing
+deficits for the left $A$ ray and the right $B$ ray both vanish.
+These kernels have strictly positive Laplace densities, so the equality
+part of Lemma~\ref{low:packing} forces every atom on the repeated left
+ray to have mass one and consecutive gap one. Every original atom occurs
+there. Thus all normalized masses and gaps are one and $L=n$.
+\end{proof}
+
+\subsection{Transfer to the line and the scalar exclusion}
+For $s,b>0$ write
+\begin{align*}
+ T_b(s)&=\frac{b}{e^{bs}-1},\quad
+ P(s)=P_B(s)-\tfrac14P_A(s),\quad c_b=\tfrac54(1-b),\\
+ E_b(s)&=P(s)\{T_b(s)-T_1(s)\}
+           -(1-b)(s/4+5/4)e^{-s},\\
+ \mathcal L_p(b)&=\int_0^\infty s^{p-1}E_b(s)\dd s.
+\end{align*}
+
+\begin{lemma}[The finite-period comparison]\label{low:comparison}
+For $0<p\leq1$ and $2/3\leq b\leq1$,
+\begin{equation}\label{low:transfer}
+ F_{p,L}(b)\leq\mathcal L_p(b)/\Gamma(p).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Summing the geometric series inside the Laplace representations gives
+\begin{equation}\label{low:defectintegral}
+ F_{p,L}(b)=\int_0^\infty w_{p,L}(s)E_b(s)\dd s-c_bS.
+\end{equation}
+For example $\sum_{j\geq1}b e^{-jbs}=T_b(s)$. The identity
+$(P_A+P_B)T_1=(s e^{-s})$ accounts for the remaining terms.
+All integrations converge. At zero $E_b$ is bounded, and at infinity
+it is bounded by a polynomial times $e^{-2s/3}$ for $b\in[2/3,1]$.
+
+We need a decreasing test with exactly the constant term $c_b$. Put
+$h(x)=x/(e^x-1)$ and $\Delta_b(s)=T_b(s)-T_1(s)$. Direct differentiation
+shows $h'<0$ and
+\[
+ h''(x)=\frac{e^x\{(x-2)e^x+x+2\}}{(e^x-1)^3}>0.
+\]
+The numerator in braces has value and first derivative zero at zero,
+and second derivative $xe^x>0$. Also $0\leq-h'(x)\leq1$, the upper
+bound following from $e^x\geq1+x$. Thus
+\[
+ \Delta_b(s)=\int_b^1-h'(sx)\dd x
+\]
+lies in $[0,1-b]$ and is nonincreasing in $s$.
+Differentiating $P(s)/s$ shows that it is nondecreasing and belongs to
+$[0,1]$. Its derivative has the sign of
+$5/4-(5/4+5s/4+s^2/4)e^{-s}$, which is nonnegative by
+$e^s\geq1+s+s^2/2$. The identity
+\[
+ f_b(s):=\frac{c_b+E_b(s)}s
+ =(1-b)-\frac{P(s)}s\{(1-b)-\Delta_b(s)\}
+\]
+therefore proves that $f_b$ is nonnegative, nonincreasing and bounded by
+$1-b$. Apply Lemma~\ref{low:test} to $e^{-\tau s}f_b(s)$, $\tau>0$.
+Its product with the signed first density is integrable, and the result is
+\[
+ 0\leq c_b\{\tau^{-p}-k(\tau)\}
+       +\int_0^\infty(\rho_p-w_{p,L})E_b(s)e^{-\tau s}\dd s.
+\]
+Let $\tau\downarrow0$. Equation~\eqref{low:abel} and dominated
+convergence yield $0\leq c_bS+\int(\rho_p-w)E_b$.
+Combine this with \eqref{low:defectintegral} to obtain
+\eqref{low:transfer}.
+\end{proof}
+
+\begin{lemma}[The scalar sign]\label{low:scalarsign}
+For $0<p\leq1$ and $2/3\leq b<1$, $\mathcal L_p(b)<0$.
+\end{lemma}
+\begin{proof}
+We first prove the assertion at $b=2/3$. Put $x=e^{s/3}$ and
+\[
+ \begin{gathered} B_*(s)=\frac{x^3(2x+1)}{3(x+1)(x^2+x+1)},\qquad
+ R_*(s)=4-\frac{25}{s+5}+e^{-s},\\
+ J(s)=\frac{s+5}{4}\{B_*(s)R_*(s)-1/3\}.\end{gathered}
+\]
+The two factors come from the multiplier and the change in spacing.
+In fact $4P(s)=4s-5+(s+5)e^{-s}=(s+5)R_*(s)$, and
+\[
+ e^s(T_{2/3}-T_1)=x^3\left(\frac{2}{3(x^2-1)}
+          -\frac1{x^3-1}\right)=B_*(s).
+\]
+Thus $E_{2/3}(s)=e^{-s}J(s)$.
+The factor $B_*$ is positive and nondecreasing, as is seen from
+\[
+ B_* =\tfrac13(2-1/(x+1))\,
+                 \frac{x}{1+1/x+1/x^2}.
+\]
+The function $R_*$ has value zero at zero and positive derivative for
+$s>0$. Indeed,
+$R_*'=25/(s+5)^2-e^{-s}>0$, since $1+s/5<e^{s/2}$.
+Thus $B_*R_*$ increases strictly from zero to infinity.
+There is exactly one $c>0$ where $J(c)=0$, with $J<0$ before it
+and $J>0$ after it.
+
+At $p=1$ the sum can be evaluated in closed form. Define
+\[
+ f(t)=\frac{3t-1}{4t^2(t+1)^2},\qquad
+ g(t)=\frac{3t+4}{4t^2(t+1)^2}.
+\]
+Indeed, integrating $4P(s)=4s-5+(s+5)e^{-s}$ against $e^{-ts}$
+gives $4g(t)$. The identity
+$f(t)+g(t)=\tfrac34(t^{-2}-(t+1)^{-2})$ gives
+$\sum_{k\ge1}(f(k)+g(k))=3/4$. Hence the integral of $P(T_b-T_1)$
+is $\sum_{k\ge1}(b g(kb)+f(k))-3/4$ by the geometric series.
+The remaining term integrates to $-3(1-b)/2$, giving
+\[
+ \mathcal L_1(b)=\sum_{k=1}^\infty\{f(k)+b g(kb)\}-9/4+3b/2.
+\]
+Put $\Delta(t)=1/t-1/(t+1)$. Partial fractions give
+\[
+ 4f(t)=5\Delta(t)-t^{-2}-4(t+1)^{-2},\quad
+ 4g(t)=-5\Delta(t)+4t^{-2}+(t+1)^{-2}.
+\]
+At $b=2/3$ the shift in the second sum is $3/2$. Separating odd
+and even terms gives
+\[
+ \sum_{k\ge1}(k+3/2)^{-2}=3\zeta(2)-4-4/9,\quad
+ \sum_{k\ge1}(1/k-1/(k+3/2))=8/3-2\log 2.
+\]
+The first sum omits $1/2$ and $3/2$ from the positive half-integers.
+For the second, writing $H_N=\sum_{k=1}^N1/k$, the partial sum is
+$8/3+2H_N-2H_{2N+3}+1/(N+1)$, and $H_{2N+3}-H_N\to\log2$.
+Using $\zeta(2)=\pi^2/6<242/147$ and $\log2<.69325$ gives
+\[
+ \mathcal L_1(2/3)=11\zeta(2)/8+(5/2)\log2-4<-3/1000.
+\]
+In particular $\int_0^\infty e^{-s}J(s)\dd s<0$.
+For $p\leq1$, the weight $s^{p-1}$ is nonincreasing. On both sides of
+the crossing $c$ this gives
+\[
+ s^{p-1}e^{-s}J(s)\leq c^{p-1}e^{-s}J(s).
+\]
+The integrals converge, so $\mathcal L_p(2/3)<0$.
+
+Finally $b\mapsto T_b(s)=h(bs)/s$ is convex, by the displayed formula
+for $h''$. The coefficient $P(s)$ is positive since $P_B>P_A>0$.
+Consequently $b\mapsto s^{p-1}E_b(s)$ is convex.
+Write $b=\tau(2/3)+(1-\tau)1$ with $\tau=3(1-b)>0$.
+Since $E_1=0$, pointwise convexity and integration give
+$\mathcal L_p(b)\leq\tau\mathcal L_p(2/3)<0$.
+\end{proof}
+
+\begin{theorem}\label{low:rigidity}
+Under the hypotheses of Theorem~\ref{thm:main}, if $0<\alpha\leq1$,
+the masses are equal and the bodies form a regular polygon.
+\end{theorem}
+\begin{proof}
+Choose the normalized pair and take $p=\alpha$.
+The cubic inequality \eqref{low:cubic} implies $b>2/3$. Indeed
+\[
+ Q_1(b)-Q_p(b)=(1-p)(3b^3+2b^2+b)\geq0,\qquad
+ Q_1(b)=(b-2/3)(9b^2+8b+7/3)-4/9.
+\]
+If $b<1$, Lemmas~\ref{low:balances}, \ref{low:comparison} and
+\ref{low:scalarsign} give $0\leq F_{p,L}(b)<0$. Thus $b=1$.
+Corollary~\ref{low:equality} now gives the result.
+\end{proof}
+\section{Density comparisons and row curvature}\label{sec:subquadratic}
+Above one the cumulative estimate has a stronger counterpart.
+The density itself is ordered relative to two powers. Their roles
+interchange at $p=2$, but the same argument covers both sides.
+
+\begin{lemma}[The image density between two powers]\label{sq:density}
+For $p\ge1$ let $\ell=\min(p,2)$ and $h=\max(p,2)$. Then
+$w_{p,L}/\rho_\ell$ is nondecreasing and $w_{p,L}/\rho_h$ is
+nonincreasing. The orders are strict if $p\ne2$. Moreover
+$w_{p,L}<\rho_p$ for $1\le p<2$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{low:orders} gives the comparison with $\rho_2(s)=s$.
+For the other comparison put $d=p/2$, $X=Ls/(2\pi)$, so
+\[
+ \frac{w_{p,L}(s)}{\rho_p(s)}
+ =D_d(X):=\frac{\sinh(\pi X)|\Gamma(d+\ii X)|^2}{\pi X^{2d-1}} .
+\]
+Fix $0<X<Y$. We show that
+$\Lambda(d)=\log D_d(Y)-\log D_d(X)$ is concave on $d\ge1/2$.
+The two explicit densities give
+\[
+ \Lambda(1/2)=\log\frac{\tanh(\pi Y)}{\tanh(\pi X)}>0,\qquad \Lambda(1)=0.
+\]
+Concavity then gives $\Lambda(d)>0$ for $1/2\le d<1$ and
+$\Lambda(d)\le-2(d-1)\Lambda(1/2)<0$ for $d>1$.
+
+To prove concavity write $\psi=\Gamma'/\Gamma$ and put
+$A_d(X)=\Re\psi'(d+\ii X)$. Differentiating twice gives
+$\Lambda''(d)=2\{A_d(Y)-A_d(X)\}$. By the trigamma series,
+\[
+ A_d(X)=\int_0^\infty \frac{t e^{-dt}}{1-e^{-t}}\cos(Xt)\dd t .
+\]
+Indeed, integrate $t e^{-(j+d+\ii X)t}$ and sum for $j\ge0$. The absolute integrals sum to $\sum_{j\ge0}(j+d)^{-2}$.
+Reflection gives $A_{1/2}(X)=(\pi^2/2)\sech^2(\pi X)$.
+For $d=1/2+\eta$, $\eta>0$, the extra factor $e^{-\eta t}$
+in the integral gives
+$A_d=P_\eta*A_{1/2}$, with $P_\eta(z)=\eta/[\pi(\eta^2+z^2)]$.
+This follows by Fubini and the Fourier transform
+$\int_{\R}P_\eta(z)e^{\ii tz}\dd z=e^{-\eta|t|}$,
+or by inverting the elementary transform of $e^{-\eta|t|}$.
+Each positive superlevel set of $A_{1/2}$ is an interval $(-a,a)$.
+For $X>0$,
+\[
+ \frac{\dd}{\dd X}\int_{-a}^aP_\eta(X-z)\dd z
+   =P_\eta(X+a)-P_\eta(X-a)<0.
+\]
+Integrating the interval comparisons over the levels shows that
+$A_d$ decreases on the positive half-line. This proves the concavity.
+
+For $1\le p<2$ the increasing ratio $w_{p,L}/\rho_p$ cannot reach
+one. Otherwise it would eventually exceed $1+\epsilon$ for some
+$\epsilon>0$, making $t^{-p}-k(t)=\int_0^\infty(\rho_p-w_{p,L})
+e^{-ts}\dd s$ tend to $-\infty$ as $t\downarrow0$, contrary to
+\eqref{low:abel}.
+\end{proof}
+
+The comparisons persist when the densities are multiplied by the
+same positive factor and normalized to probability laws. Denote the
+law obtained from $w$ by $\mu_w$. An increasing
+test $f$ has larger expectation under the law from $w$ than under
+that from $\rho_\ell$, and smaller expectation than under that from
+$\rho_h$, whenever the integrals exist. For the first assertion take
+$r=w/\rho_\ell$ and independent samples $S,S'$ from the reference law. Then
+\[
+ \E_{\mu_w} f-\E_{\rho_\ell} f
+ =\frac{\operatorname{Cov}_{\rho_\ell}(f,r)}{\E_{\rho_\ell} r}
+ =\frac{\E[(f(S)-f(S'))(r(S)-r(S'))]}{2\E_{\rho_\ell}r}\ge0 .
+\]
+The second follows with a decreasing ratio. In particular let
+$k_j(t)=\int_0^\infty s^j w_{p,L}(s)e^{-ts}\dd s$. With multiplier
+$s^j e^{-ts}$ the two reference means are $(j+\ell)/t$ and
+$(j+h)/t$, by Gamma recurrence. Taking $f(s)=s$ gives
+\begin{equation}\label{sq:moment-elasticity}
+ (j+\ell)k_j(t)\le t k_{j+1}(t)\le(j+h)k_j(t)
+       \qquad (j\ge0,\ t>0).
+\end{equation}
+Both inequalities are strict unless $p=2$.
+
+\subsection{Exact cancellation of the self images}
+For the rest of this section let $1\le p\le2$.
+Choose units with period $L=1$, and abbreviate $w=w_{p,1}$.
+Let $\beta_B(u)=(e^u-1)^{-1}$ and
+\[
+ S=2\int_0^\infty w(u)\beta_B(u)\dd u.
+\]
+Expanding $\beta_B(u)=\sum_{j\ge1}e^{-ju}$ and applying Tonelli
+identifies this integral with $2\sum_{j\ge1}k(j)$.
+For $1\le p<2$, Lemmas~\ref{low:periodization} and
+\ref{sq:density}, followed by monotone convergence in
+\eqref{low:abel}, give the exact equality
+\begin{equation}\label{sq:selfmass}
+ \int_0^\infty\{\rho_p(u)-w(u)\}\dd u=S.
+\end{equation}
+At $p=1$ this is $\int_0^\infty2/(e^u+1)\dd u=2\log2$.
+At $p=2$, in contrast, $w=\rho_2$ and
+$S=2\int_0^\infty u/(e^u-1)\dd u=\pi^2/3$.
+The endpoint's self term must therefore be retained separately.
+
+Let $S_p(N)$ denote the analytic row from \eqref{eq:analytic-row},
+and put $F_p(N)=S_p(N)/N^p$. The substitution $u=2\pi\xi$ in
+the integral representation gives, for every $N>1$,
+\begin{equation}\label{sq:row}
+ F_p(N)=\frac{2N^{-p}}{\pi^p}
+       \int_0^\infty w(u)\{\beta_B(u/N)-\beta_B(u)\}\dd u.
+\end{equation}
+Thus $F_p(N)>0$ for $N>1$ and the continuous extension has $F_p(1)=0$.
+For $1<N\le2$ the integrand is dominated by $w(u)\beta_B(u/2)$,
+bounded at zero and integrable at infinity.
+
+\begin{lemma}[Strict row curvature]\label{sq:rowcurvature}
+For $1<p\le2$, both $F_p(e^s)$ and $\log F_p(e^s)$ are strictly
+increasing and strictly concave in $s>0$.
+\end{lemma}
+\begin{proof}
+At $p=2$ this follows from $F_2(e^s)=(1-e^{-2s})/3$
+by \eqref{eq:even-rows}. Suppose $1<p<2$. By \eqref{sq:selfmass} we can place the dependence on $s$ under a single integral with a positive weight.
+Indeed, write $D(u)=\rho_p(u)-w(u)>0$. Putting $N=e^s$ and
+changing variables $u=Nx$ gives
+\[
+ N^{-p}\int_0^\infty \rho_p(u)\beta_B(u/N)\dd u
+ =\int_0^\infty \rho_p(x)\beta_B(x)\dd x=\zeta(p).
+\]
+The integral converges since $p>1$. Substitute $w=\rho_p-D$ in
+the first term of \eqref{sq:row}, and use
+$\int w\beta_B=\tfrac12\int D$ in the second. Thus
+\[
+ \frac{\pi^p}2 F_p(e^s)=\zeta(p)-\int_0^\infty D(u) \Psi_u(s)\dd u,
+ \qquad \Psi_u(s)=\frac{e^{-ps}}2\coth\!\left(\frac{ue^{-s}}2\right).
+\]
+For $s>0$ we have $\Psi_u(s)\le1/2+1/u$, since $e^x-1\ge x$ for $x>0$.
+This bound is integrable against $D(u)\dd u$ by \eqref{sq:selfmass}
+and $D(u)\le\rho_p(u)=O(u^{p-1})$ at zero.
+For $x=ue^{-s}>0$ the logarithmic derivative of $\Psi_u$ is
+\[
+ (\log \Psi_u)'(s)=-p+\frac{x}{\sinh x}.
+\]
+It is negative and strictly increasing in $s$, since
+$x\cosh x>\sinh x>x$. Thus $\Psi_u$ is strictly decreasing and
+strictly convex. Integrating the two strict inequalities against
+$D$ gives the asserted increase and strict concavity of $F_p(e^s)$.
+Composition with the increasing concave logarithm proves the
+second assertion.
+\end{proof}
+\section{Cancellation between the equations at adjacent bodies}\label{sec:source-edge}
+\begin{lemma}[Bounds for $1/(e^x-1)$]\label{mid:commonbose}
+For every $x>0$,
+\begin{equation}\label{pf:bose}
+ \frac1x-\frac12+\frac{5x}{60+x^2}
+ <\frac1{e^x-1}
+ <\frac1x-\frac12+\frac{x}{12}.
+\end{equation}
+With $h_0(x)=x/(1-e^{-x})$, we have $h_0(x)-1<x/2+x^2/12$ and
+$\coth t-1/t<t/3$ for $t>0$.
+\end{lemma}
+\begin{proof}
+Put $P_2(x)=12+6x+x^2$, $P_3(x)=120+60x+12x^2+x^3$, and
+$R_j(x)=e^x P_j(-x)/P_j(x)$. Both quotients equal one at zero. Differentiating gives
+\[
+ R_2'(x)=\frac{e^x x^4}{P_2(x)^2},\qquad
+ R_3'(x)=-\frac{e^x x^6}{P_3(x)^2}.
+\]
+Thus $R_3(x)<1<R_2(x)$. Subtract $P_j(-x)$ from each side of the
+corresponding comparisons between $e^xP_j(-x)$ and $P_j(x)$.
+Dividing by $(e^x-1)(P_j(x)-P_j(-x))>0$ gives \eqref{pf:bose},
+since the two rational bounds are $P_j(-x)/(P_j(x)-P_j(-x))$
+for $j=3,2$, respectively. Use $h_0(x)=x+x/(e^x-1)$ for the first
+consequence. The second uses $1/(e^{2t}-1)=(\coth t-1)/2$.
+\end{proof}
+
+The following common estimate will suffice for every zeta value in
+Sections~\ref{sec:middle} and~\ref{sec:pressure-floor}. For $1<s\le4$ put
+$\mathcal Z_c(s)=2/(s-1)+1/2+cs/24$. Then
+\begin{equation}\label{eq:common-tail}
+ \mathcal Z_{7/8}(s)<2^s(\zeta(s)-1)<\mathcal Z_1(s).
+\end{equation}
+Indeed, let $X$ have the Gamma distribution of shape $s$ and rate $2$.
+By the geometric series,
+$\E(1-e^{-X})^{-1}=\sum_{j\ge0}[2/(2+j)]^s=2^s(\zeta(s)-1)$.
+In \eqref{pf:bose} add one throughout and use
+$5x/(60+x^2)>x/12-x^3/720$. Since
+$\E X^{-1}=2/(s-1)$, $\E X=s/2$ and
+$\E X^3=s(s+1)(s+2)/8$, the lower estimate loses a fraction
+$(s+1)(s+2)/240\le1/8$ of the term $s/24$.
+
+\subsection{Cancellation at a pair of adjacent bodies}
+Retain the normalized pair $(0,1),(1,b)$ and $D=k(1)+S$ from
+Section~\ref{sec:low}. Write the Laplace sums of the sequences of bodies on the two rays as
+\[
+ X(s)=\sum_j q_j e^{-st_j},\qquad Y(s)=\sum_j r_j e^{-sv_j}.
+\]
+Using $P_A,P_B$ from Section~\ref{low:normalization}, the two force
+balances and the tangential equation give
+\begin{align*}
+ \int w(P_A(s)X+P_B(s)Y)&=U(1)+(1-b)D,\\
+ \int w(P_B(s)X+P_A(s)Y)&=bU(1)-(1-b)D,\qquad
+ T_X:=\int wsX>bU(1).
+\end{align*}
+Lemma~\ref{low:packing} with $K(t)=e^{-st}$ and $d=1$ gives
+$X(s)\le1/(e^s-1)$. Every distance in $Y$ is at least $b$.
+The integral identities are the balances in Lemma~\ref{low:balances},
+and the strict torque bound follows from the first row of
+\eqref{low:tangentrows}. The identities hold for every $p>0$.
+
+\begin{lemma}\label{edge:cancellation}
+Fix $0<\lambda<1$ and $0<b_0<1$. Assume that for the normalized pair
+\[
+ b\le b_0\quad\Longrightarrow\quad
+ \int_0^\infty w(s)\{P_A(s)-\lambda bP_B(s)\}Y(s)\dd s>0 .
+\]
+Let $\mathsf{P}$ be a probability law on $(0,\infty)$ such that the normalized density
+$w(s)e^{-s}/k(1)$ stochastically dominates $\mathsf{P}$. Define
+\[
+ F_{\lambda,b_0}(s)
+ =[1+\lambda b_0-\lambda(1+b_0)h_0(s)+\lambda b_0s]_+.
+\]
+If $\E_{\mathsf{P}} F_{\lambda,b_0}<(1-b_0)(1+\lambda b_0)$, then $b>b_0$.
+\end{lemma}
+\begin{proof}
+Set $c=\lambda b$ and $\theta=1-\lambda$. Packing gives
+\[
+ \int w(P_B(s)-cP_A(s))X\ge\theta T_X-\mathcal E_{\mathrm{edge}},\quad
+ \mathcal E_{\mathrm{edge}}=\int ws[\theta-(P_B(s)-cP_A(s))/s]_+/(e^s-1).
+\]
+After division by $k(1)$ the correction term is the expectation of
+$[1+c-(\lambda+c)h_0(s)+cs]_+$. Differentiation gives
+$h_0'(s)=1/2+(\sinh s-s)/(4\sinh^2(s/2))>1/2$.
+Hence
+this test decreases in $s$ for $b<1$. It increases with $b$, since
+$1-h_0(s)+s=1-s/(e^s-1)>0$. Thus the stipulated expectation bounds it.
+Subtracting $c$ times the first balance from the second, the coefficient
+of $U(1)$ after the left-ray estimate is $b-c-\theta b=0$.
+Consequently $\mathcal E_{\mathrm{edge}}>(1-b)(1+c)D$.
+But $(1-b)(1+\lambda b)$ decreases in $b$, and $D>k(1)$, a contradiction.
+\end{proof}
+
+\subsection{Two bounds for the positive-part correction}
+\begin{lemma}\label{edge:corrections}
+For Gamma laws of shape $a$ and rate one we have
+\[
+\begin{array}{c|c|c|c}
+ \lambda&b_0&a&\E F_{\lambda,b_0}\\\hline
+ 4/9&2/3&1&<35/81\\
+ 1/4&1/2&2&<9/16
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+The lower bound in Lemma~\ref{mid:commonbose} gives $h_0(s)>1+s/2+5s^2/(60+s^2)$.
+For these two choices $F\le Q(s)\mathbf1_{[0,T]}$ with
+\[
+\begin{array}{c|c}
+ Q(s)&T\\\hline
+ (15-2s-s^2)/27&3\\
+ 3/4-s/16-s^2/48&9/2
+\end{array}
+\]
+Indeed each $Q$ is nonnegative on its displayed interval, and its
+absolute value of the quadratic coefficient is at most
+$5\lambda(1+b_0)/(60+T^2)$. The first vanishes at $T$.
+In the second row the rational bound in Lemma~\ref{mid:commonbose}
+on the raw test at $T$ is $-15/3424<0$. Monotonicity therefore excludes
+the tail in both cases.
+
+The Gamma densities are $e^{-s}$ and $se^{-s}$, respectively.
+Integrating the two quadratics against them, using
+$\int_0^T s^j e^{-s}\dd s=j!(1-e^{-T}\sum_{k=0}^j T^k/k!)$, gives
+\[
+ \frac{11+10e^{-3}}{27}<\frac{35}{81},\qquad
+ \frac12+\frac{215}{128}e^{-9/2}<\frac9{16}.
+\]
+The exponential series through degrees four and three gives
+$e^3>15$ and $e^{9/2}>215/8$, respectively.
+\end{proof}
+
+\subsection{The second mass for exponents from one to two}
+\begin{lemma}\label{edge:low}
+Under the hypotheses of Theorem~\ref{thm:main} with $n\ge3$
+and $1\le p=\alpha\le2$, the second mass $b$ of the normalized pair
+satisfies $b>2/3$.
+\end{lemma}
+\begin{proof}
+Suppose $b\le2/3$ and take $\lambda=4/9$.
+Lemma~\ref{low:kernelcomparison} gives $A(t)/B(t)\ge r_0(t)\ge r_0(b)$ for $t\ge b$.
+The inequality $r_0(b)>4b/9$ follows from
+\[
+ 9(3b+1)-4(b+1)(3b+2)=1+7b-12b^2>0,
+\]
+by concavity and the values at $0$ and $2/3$.
+Thus the right-ray contribution is positive.
+By Lemma~\ref{sq:density}, $w$ is nondecreasing, so the density
+$w(s)e^{-s}/k(1)$ stochastically dominates the exponential density
+$e^{-s}$. The first estimate of Lemma~\ref{edge:corrections} contradicts
+the necessary bound in Lemma~\ref{edge:cancellation}, since
+$(1-2/3)(1+8/27)=35/81$.
+\end{proof}
+\section{The interval \texorpdfstring{$1\leq\alpha\leq7/4$}{1 <= alpha <= 7/4}}\label{sec:middle}
+Fix $1\le p=\alpha\le7/4$. Use the normalized pair and the kernels
+$k,U,w_{p,L}$ of Section~\ref{sec:low}. By Proposition~\ref{prop:small}
+we may assume $n\ge5$.
+We use one more body than in the preceding two-body comparison.
+The first pair needs the third mass to be large enough to supply a
+given force. The next pair sets an upper bound on that same mass.
+Together they give a necessary inequality on the line. We shall
+violate it at a trial mass determined by the gap and the exponent.
+
+\subsection{A constraint on the third mass}
+Suppose the configuration is not already equal-mass regular. In cyclic
+order write three consecutive atoms as
+\begin{equation}\label{mid:chart}
+ (0,1),\quad(1,b),\quad(1+u,m).
+\end{equation}
+Lemma~\ref{edge:low} gives $b>2/3$. The gap bounds give $b\leq\min(1,u)$, $m\leq u$.
+In fact $u<1$. Indeed, if $u\ge1$, Lemma~\ref{low:packing} bounds the
+left sum for $A$ by $T_A(0,1)$. On the right retain $mB(u)$.
+Measured from the third body, the next gap is at least $m$.
+Apply the lemma with $d=m$ and $K(v)=B(u+v)$ to bound the rest
+by $T_B(u,m)$. Thus the right sum is at most
+$H_B(u,m)\le H_B(u,u)=T_B(0,u)\le T_B(0,1)$.
+The first force balance
+\eqref{low:balanceA} and $T_A(0,1)+T_B(0,1)=U(1)$ now force $b=1$.
+Corollary~\ref{low:equality} would then make the configuration regular.
+Thus
+\begin{equation}\label{mid:domain}
+ 2/3<b\leq u<1,\qquad0<m\leq u.
+\end{equation}
+
+For a spacing $h>0$ the two tangent remainders of the convex kernel $k$ are
+\[
+ A_h(t)=k(t)-k(t+h)-hU(t+h),\qquad
+ B_h(t)=hU(t)-k(t)+k(t+h).
+\]
+Their Laplace densities are $w(s)P_A(hs)$ and $w(s)P_B(hs)$.
+In particular $A_1=A$ and $B_1=B$. Positivity of these densities
+gives the monotonicity and strictness statements of
+Lemma~\ref{low:packing} for any positive starting distance.
+
+With $k$ and $S$ fixed, put
+\begin{equation}\label{mid:q}
+ q_A(u,m)=T_{B_u}(0,1)+T_{A_u}(0,m)
+          -umU(u)+(u-m)(k(u)+S).
+\end{equation}
+To see that $q_A(u,m)\ge0$, take the pair of masses $b,m$ across
+the gap $u$. Denote the exterior sums, weighted by mass and evaluated at
+distance from the nearer endpoint, by $\Sigma_-$ and $\Sigma_+$. Put
+$\Delta_u k(t)=k(t)-k(t+u)$. As in \eqref{low:radialdiff}, the two
+radial sums differ by the self-image contribution $(b-m)S$ before
+the mutual terms are removed. Thus the radial difference and the left
+tangential equation read
+\[
+ \Sigma_-(\Delta_u k)-\Sigma_+(\Delta_u k)=(b-m)(k(u)+S),\quad
+ \Sigma_-(U)-\Sigma_+(U(\cdot+u))=mU(u).
+\]
+Subtract the first from $u$ times the second to get
+$\Sigma_-(B_u)+\Sigma_+(A_u)=umU(u)-(b-m)(k(u)+S)$.
+The left sum starts at the unit mass one unit away.
+The right sum starts at distance at least $m$. Apply the packing lemma
+on each side, then replace $b$ by its upper bound $u$.
+
+We compare two choices of density and self-interaction term,
+$(w_{p,L},S)$ for the circle and $(\rho_p,0)$ for the line. Use $w$ for either
+density and $k,U$ for its Laplace kernels. The ratio $w(s)/s$ is
+nonincreasing in both cases by Lemma~\ref{sq:density}.
+Write $\beta_h(s)=h/(e^{hs}-1)$.
+
+\subsection{Signed sampling and positive parts}\label{mid:sampling}
+When a density changes sign, the comparison of the sums $H_K,T_K$
+requires control of their derivatives with respect to the step.
+Recall $h(x)=x/(e^x-1)$ and $h_0(x)=h(x)+x$. Put
+\[
+ \psi(x)=1-h_0'(x)=-h'(x)=\frac{(x-1)e^x+1}{(e^x-1)^2},\qquad E(x)=1-\psi(x).
+\]
+For $x>0$ we have $0<\psi(x)<1$, $\psi'<0$, $\psi''>0$, and $\log \psi$
+is concave. A convolution proves all four facts. Put
+\[
+ f(t)=\frac1{1+e^t},\qquad D(t)=-f'(t)=\frac{1}{4\cosh^2(t/2)} .
+\]
+Both functions have decreasing logarithmic derivative, and $D$ is
+an even probability density. Partial fractions followed by differentiation
+give
+\[
+ h(x)=\int_0^\infty\frac{\dd y}{(1+y)(e^x+y)},\qquad
+ \psi(x)=\int_{\R}D(x-t)f(t)\dd t ,
+\]
+where the second identity uses $y=e^t$. All derivatives used below
+are dominated locally in $x$ by a constant times $e^{-|t|}$
+in the convolution. Thus $\psi$ decreases and takes values in $(0,1)$.
+Writing $-\psi'(x)=\int D(x-t)D(t)\dd t$ and differentiating gives
+\[
+ -\psi''(x)=\int_0^\infty [D(x-t)-D(x+t)]D'(t)\dd t<0.
+\]
+For log concavity, $\psi'(x)/\psi(x)$ is the mean of
+$f'(t)/f(t)$ under the density proportional to $D(x-t)f(t)$.
+When $x$ increases to $x'$, the ratio $D(x'-t)/D(x-t)$ increases
+in $t$ by log concavity of $D$. Therefore the mean of the
+decreasing function $f'/f$ decreases, as claimed.
+It follows that $\psi(x)/x$ and $E(x)/x$ are decreasing. For $E$, use
+concavity and $E(0+)=1/2$ to get $xE'(x)\leq E(x)$.
+Also, for every $q\geq1$, $\psi(qx)/\psi(x)$ is nonincreasing. Differentiate its
+logarithm, use the negative nonincreasing logarithmic derivative of $\psi$,
+and multiply its value at $qx$ by $q\geq1$.
+
+We shall repeatedly use a simple signed comparison. If an integrable
+function $f$ is nonnegative before a single crossing $s_0>0$ and
+nonpositive after it, $\int f>0$, and $g>0$ is decreasing, then
+\begin{equation}\label{mid:onecut}
+ \int_0^\infty f(s)g(s)\dd s
+ \geq g(s_0)\int_0^\infty f(s)\dd s>0,
+\end{equation}
+provided the product is integrable. This follows by comparing $g(s)$ with $g(s_0)$ on each side of the crossing.
+
+For the first two bodies, combine the radial difference with their
+two tangential rows. To retain the packing bound on the left and reduce the sum on the right, set
+\[
+ \begin{gathered}a(u)=\frac6{25}+\frac{1-u}{15},\quad z(u)=u-a(u),\\
+ \ell(s)=1-e^{-s}-a(u)s-z(u)se^{-s},\\
+ g_u(s)=z(u)+a(u)e^{-s}-\frac{1-e^{-s}}s.\end{gathered}
+\]
+Define the signed left and right kernels
+\begin{align}
+ F_u(t)&=k(t)-k(t+1)-a(u)U(t)-z(u)U(t+1),\label{mid:FG}\\
+ G_u(t)&=z(u)U(t)+a(u)U(t+1)-k(t)+k(t+1),\nonumber\\
+ J_u(t)&=\max(0,G_u(t)).\nonumber
+\end{align}
+Their densities are respectively $w(s)\ell(s)$ and
+$w(s)s g_u(s)$.
+
+\begin{lemma}[The signed left ray and positive right part]
+\label{mid:signedpacking}
+For $2/3\leq u\leq1$, the left kernel $F_u$ has nonnegative values on
+$[1,\infty)$, increasing head sampling and decreasing tail sampling
+there, and decreasing boundary tail for step sizes at least one.
+Consequently the sum along its left-hand sequence of bodies is at most $T_{F_u}(0,1)$.
+The function $J_u$ is nonnegative, decreasing and convex on
+$(0,\infty)$, with summable samples on every positive arithmetic ray.
+It therefore satisfies all packing inequalities of
+Lemma~\ref{low:packing}.
+\end{lemma}
+\begin{proof}
+Write $a=a(u)$ and $z=z(u)$. Then $0<a<4/15$, $z\geq0$,
+$a+z\leq1$. The multiplier $\ell$ has exactly one crossing from positive
+to negative. Indeed
+$e^s\ell(s)=(1-as)e^s-1-zs$. Its second derivative is
+$(1-2a-as)e^s$, which changes sign once. The first derivative starts
+at $1-a-z\geq0$, and the function itself starts at zero and is negative
+at $s=1/a$. Thus it first increases and then decreases through a unique
+positive zero.
+The two reference integrals we need are
+\begin{align*}
+ \int_0^\infty s\ell(s)se^{-s}\dd s
+      &=7/4-6a-3z/8=1/40,\\
+ \int_0^\infty s\ell(s)\psi(s)\dd s
+      &=2(1-2(a+z))\zeta(3)+6z\zeta(4)-1-2z>1/128.
+\end{align*}
+The first is elementary exponential integration. To verify the
+second expand $\psi(s)=\sum_{j\ge1}(js-1)e^{-js}$. For
+$M_{k,r}=\int_0^\infty s^k e^{-rs}\psi(s)\dd s$ the four needed values are
+\begin{align*}
+ M_{1,0}&=\zeta(2), & M_{1,1}&=\zeta(2)-2\zeta(3)+1,\\
+ M_{2,0}&=4\zeta(3), & M_{2,1}&=4\zeta(3)-6\zeta(4)+2 .
+\end{align*}
+Indeed the $j$th term integrates to
+$k![k/(j+r)^{k+1}-(k+1)r/(j+r)^{k+2}]$, with absolute integrals
+summable for $k\ge1$. The desired moment is
+$M_{1,0}-aM_{2,0}-M_{1,1}-zM_{2,1}$.
+We only need an upper bound for $\zeta(3)$ and a lower bound
+for $\zeta(4)$, since $a+z=u\ge2/3$ and $z>0$.
+Formula \eqref{eq:common-tail} gives
+\[
+ \zeta(3)<1+\frac{\mathcal Z_1(3)}8=\frac{77}{64},\qquad
+ \zeta(4)>1+\frac{\mathcal Z_{7/8}(4)}{16}=\frac{277}{256}.
+\]
+Substitution gives the lower bound
+$1/128+(1-u)/48$ for the second reference moment.
+Multiplication by the decreasing ratio $w(s)/s$ in
+\eqref{mid:onecut} makes both corresponding moments with density $w$ positive.
+
+For $t\geq1$, apply \eqref{mid:onecut} to the first moment with density $w$ and
+the decreasing multipliers
+\[
+ e^{-(t-1)s}/s,\qquad
+ e^{-(t-1)s}E(qs)/s,\qquad
+ e^{-(t-1)s}\psi(qs)/s.
+\]
+This proves $F_u(t)>0$ and the required signs of the head and tail
+derivatives. The head and tail factors $q/(1-e^{-qs})$ and
+$q/(e^{qs}-1)$ have derivatives $E(qs)$ and $-\psi(qs)$, respectively.
+For the boundary derivative at $q\geq1$, use the second moment with density $w$
+and the decreasing ratio $\psi(qs)/\psi(s)$.
+Near zero, $\ell(s)$ and $sg_u(s)$ are $O(s)$, $w(s)=O(s^{p-1})$,
+and the sampling factors are $O(1/s)$ with bounded step derivatives.
+At infinity the positive distances give exponential decay. These bounds
+justify summation and differentiation under the integral.
+The one-step telescope in Lemma~\ref{low:packing} uses exactly these
+inequalities and gives the bound for the left sum.
+
+For the right kernel, $g_u$ is strictly increasing, since
+\[
+ s^2g_u'(s)=1-(1+s+as^2)e^{-s}>0
+\]
+when $a<1/2$. It starts at $u-1\leq0$ and ends at $z>0$.
+Therefore its density has at most one crossing, from negative to
+positive. Whenever $G_u(t)\geq0$, multiplication by the increasing
+positive functions $s$ and $s^2$ shows that its first and second
+Laplace moments are positive. Hence $G_u'(t)<0$ and $G_u''(t)>0$ on
+its positive part. If $G_u(t)\le0$, multiplying the density by
+$e^{-hs}$ with $h>0$ gives $G_u(t+h)\le0$ by the same crossing argument.
+Thus $J_u=[G_u]_+$ is decreasing and convex, with an upward jump
+of its derivative to zero at any transition.
+
+Since $g_u(0+)=u-1\le0$, we have $[g_u(s)]_+\le g_u(s)-g_u(0+)=O(s)$
+near zero. This difference stays bounded at infinity. Using
+$w(s)\le s^{p-1}/\Gamma(p)$, we obtain for $t\ge1$
+\[
+ J_u(t)\le\int_0^\infty w(s)s[g_u(s)]_+e^{-ts}\dd s
+   =O(t^{-p-2})=O(t^{-3}).
+\]
+Hence Lemma~\ref{low:packing} applies to $J_u$.
+\end{proof}
+
+\subsection{The upper bound from the first two bodies}
+\begin{lemma}[The comparison functional]\label{mid:receiver}
+Let $Z=\sum_{j=1}^\infty U(j)$ and
+\[
+ \mathcal B_u=u\{k(1)+a(u)U(1)-Z\}-(1-u)S.
+\]
+At \eqref{mid:chart} we have
+\begin{equation}\label{mid:physicalreceiver}
+ 0\leq\mathcal B_u+H_{J_u}(u,m),\qquad \mathcal B_u<0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take the radial difference \eqref{low:radialdiff}, subtract $a$ times
+the tangent row at $0$, and add $z$ times the tangent row at $1$, in the
+orientations of \eqref{low:tangentrows}. This gives
+\[
+ \text{left }F_u\text{ ray}+\text{right }G_u\text{ ray}
+ =(1-b)(k(1)+S)-abU(1)+zU(1).
+\]
+The signed left sampling bound is
+$T_{F_u}(0,1)=k(1)-uZ+zU(1)$, by telescoping $k(j)-k(j+1)$.
+On the right replace $G_u$ by $J_u$ and retain $mJ_u(u)$.
+As in the comparison for $B$, measure distances from the third body
+and apply Lemma~\ref{low:packing} with $d=m$ and $K(v)=J_u(u+v)$.
+Adding back the retained term gives the bound
+$mJ_u(u)+m\sum_{j\ge1}J_u(u+jm)=H_{J_u}(u,m)$.
+Rearrangement gives
+\[
+ 0\leq b\{k(1)+aU(1)+S\}-uZ-S
+              +H_{J_u}(u,m).
+\]
+Its coefficient of $b$ is positive, so $b\leq u$ gives the first inequality of
+\eqref{mid:physicalreceiver}.
+The strict convexity of $U$ gives a strict trapezoidal bound on each unit interval. Summing yields
+$Z>\int_1^\infty U(t)\dd t+\tfrac12U(1)=k(1)+\tfrac12U(1)$.
+Since $a<1/2$ and $S>0$, it follows that $\mathcal B_u<0$.
+
+\end{proof}
+\subsection{A fixed trial step on the line}
+The third mass must satisfy both
+$q_A(u,m)\ge0$ and $\mathcal B_u+H_{J_u}(u,m)\ge0$.
+They pull in opposite directions. A large third mass helps
+the second inequality but makes the first one harder to satisfy.
+We can compare both at a single trial mass $r$, independent of the
+period, by bounding how much the second inequality gains per unit
+increase of the mass.
+
+Use the subscript $\circ$ for the periodic kernel $(w_{p,L},S)$,
+and $0$ for the power kernel $(\rho_p,0)$.
+Set $a=a(u)$, $z=z(u)$ and $\delta=1-u$. Write
+\[
+ \mathcal L(r)=\mathcal B_u+r\sum_{j\ge0}[G_u(u+jr)]_+,\qquad
+ \mathcal Q(r)=q_A(u,r).
+\]
+For either kernel, with its density denoted by $w$,
+\begin{equation}\label{mid:qint}
+ \mathcal Q(r)=\int w(s)[P_B(us)\beta_1(s)+P_A(us)\beta_r(s)]\dd s
+      -urU(u)+(u-r)(k(u)+S).
+\end{equation}
+
+\begin{lemma}[Fixed-step comparison]\label{mid:adjacentreturn}
+Let $1\le p\le7/4$. Assume that the normalized triple
+\eqref{mid:chart} satisfies \eqref{mid:domain} and that
+$\mathcal L_\circ(m)\ge0$ and $\mathcal Q_\circ(m)\ge0$.
+Then for every $2u-1\le r\le u$,
+\begin{equation}\label{mid:fixedstep}
+ 0\le \mathcal L_0(r)+\tfrac13[\mathcal Q_0(r)]_+ .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First work on the circle. By Lemmas~\ref{low:packing}
+and~\ref{mid:signedpacking} the head increases and the tail
+decreases with the step. Thus for $r'\ge r$
+\[
+ 0\le \mathcal L_\circ(r')-\mathcal L_\circ(r)\le(r'-r)J_u(u).
+\]
+On the other hand $\beta_r(s)$ decreases with $r$.
+By \eqref{mid:qint} the decrease of $\mathcal Q_\circ$ is at least
+$(r'-r)\{uU(u)+k(u)+S\}$.
+
+We claim that $3J_u(u)\le uU(u)+k(u)$. Indeed,
+$g_u(s)-(u+1/s)/3$ is increasing. Its integral against
+$s w(s)e^{-us}\dd s$ equals $G_u(u)-(uU(u)+k(u))/3$.
+Since $w(s)/s$ decreases, \eqref{mid:onecut} applied with the opposite
+sign reduces the claim to the choice $w(s)=s$. For this density
+$k(t)=t^{-2}$. Writing $R=u/(1+u)$ gives
+\[
+ u^2G_u(u)=1+R^2-2(a/u)(1-R^3)<1,\qquad
+ u^2\{uU(u)+k(u)\}=3
+\]
+because $R\le1/2$ and $a/u\ge6/25$. This proves the claim.
+
+If $m\le r$, then $\mathcal L_\circ(r)\ge \mathcal L_\circ(m)\ge0$.
+If $m>r$, use $\mathcal Q_\circ(m)\ge0$ and the two increment bounds to get
+$\mathcal L_\circ(r)+\mathcal Q_\circ(r)/3\ge \mathcal L_\circ(m)\ge0$.
+It remains to show that $\mathcal L$ and $\mathcal L+\mathcal Q/3$ can only increase
+when we pass to the line with $r$ fixed.
+
+Write $\Delta w=\rho_p-w_{p,L}\ge0$. By \eqref{low:abel},
+$S=\int_0^\infty \Delta w(s)\dd s$ by monotone convergence.
+Moreover $\Delta w/w_{p,L}$ is decreasing by Lemma~\ref{sq:density}.
+At a distance $t$ where $G_{u,\circ}(t)\le0$, the
+negative-to-positive crossing of $g_u$ gives
+\[
+ G_{u,0}(t)-G_{u,\circ}(t)=\int \Delta w(s)e^{-ts}s g_u(s)\dd s\le0.
+\]
+Indeed, replacing the decreasing multiplier $\Delta w/w_{p,L}$ by its
+value at the crossing gives an upper bound. It follows at every $t$
+that
+\[
+ [G_{u,0}(t)]_+-[G_{u,\circ}(t)]_+
+ \ge G_{u,0}(t)-G_{u,\circ}(t).
+\]
+When the circle value is positive this inequality follows simply
+from $[G_{u,0}]_+\ge G_{u,0}$. Thus we may sum the full signed
+differences to obtain a lower bound for the change in $\mathcal L$.
+
+Put $x=us$, $X=e^{-s}$, $Y=e^{-x}$ and
+\[
+ A_0=1-(1+as)X,\quad \gamma=A_0-zs=-sg_u(s),\quad
+ B=\beta_u-\beta_1,\quad D=u+\beta_u-r-\beta_r .
+\]
+For $\lambda=0,1/3$, summing the geometric series gives
+\begin{equation}\label{mid:fixed-integral}
+ \mathcal L_0(r)+\lambda \mathcal Q_0(r)-\mathcal L_\circ(r)-\lambda \mathcal Q_\circ(r)
+ \ge \int \Delta w(s)(R_L+\lambda R_Q)\dd s ,
+\end{equation}
+where
+\[
+ R_L=\delta A_0+\gamma(YD-B),\qquad
+ -R_Q=P_B(x)B+P_A(x)D.
+\]
+The base and the signed sum give
+$u(1-A_0-s\beta_1)+\delta-Y(r+\beta_r)\gamma$.
+Use $Y(u+\beta_u)=\beta_u$ and $(us+\gamma)\beta_1=1-A_0$
+to obtain $R_L$. In \eqref{mid:qint} the corresponding difference
+has density
+$P_B(x)\beta_1+P_A(x)\beta_r-ur sY+(u-r)(Y-1)$. Now
+use $(P_A+P_B)(x)\beta_u=uxY$ to obtain $R_Q$.
+For both the signed sum and its difference, $w,\Delta w\le\rho_p$
+bound the absolute integrand near zero by
+$\rho_p(s)s|g_u(s)|(r+\beta_r(s))=O(s^{p-1})$. At infinity the factor
+$e^{-us}$ dominates the polynomial growth of both densities.
+
+Since $\psi$ decreases from $1/2$, $E=1-\psi$ lies in $(0,1)$, and
+$0\le u-r\le\delta$, we have
+\[
+ 0\le B=\int_u^1 \psi(ts)\dd t\le\delta \psi(x)<\delta/2,\qquad
+ 0\le D=\int_r^u E(ts)\dd t\le\delta.
+\]
+If $\gamma\ge0$, then $R_L\ge\delta(A_0-\gamma)=\delta zs$.
+Also $0<P_A(x)<P_B(x)<x$ gives $-R_Q\le x(B+D)\le3\delta x/2$.
+Hence
+\[
+ R_L+\lambda R_Q\ge\delta(z-u/2)s>0,
+\]
+since $z/u>3/5$.
+
+If $\gamma<0$, put $g=-\gamma$. Using $D\le\delta$, $B\ge0$ and
+$B\le\delta \psi(x)$ gives
+\[
+ R_L+\lambda R_Q\ge\delta\{A_0-Yg-\lambda K(x)\},\qquad
+ K(x)=P_A(x)+P_B(x)\psi(x).
+\]
+Since $X\le Y$ and $A_0-Yg=(1+Y)A_0-Yzs$,
+\[
+ A_0-Yg\ge 1-Y^2-xY-asY^2.
+\]
+The inequalities $e^x\ge1+x$ and $\sinh x\ge x$ give, respectively,
+$1-Y\ge xY$ and $(1-Y^2)/2\ge xY$. Thus
+\[
+ A_0-Yg-\tfrac12(1-Y)
+ \ge \bigl\{(1-Y^2)/2-xY\bigr\}+Y(1-Y)/2-asY^2
+ \ge(x/2-as)Y^2>0
+\]
+because $a/u<2/5$. Expanding $\psi$ gives
+$K=1-(1+x)Y+Y(h_0(x)-1)^2$. Here $0<h_0(x)-1<x$ follows from
+$1-e^{-x}<x$ for the lower bound and
+$h_0(x)=x+x/(e^x-1)<x+1$ for the upper bound, since $e^x-1>x$. Hence
+\[
+ \tfrac32(1-Y)-K>Y\{(e^x-1)/2+x-x^2\}>0 .
+\]
+The expression in braces starts at zero and its derivative has
+minimum $3-2\log4>0$ at $\log4$, since the first four terms of
+the series for $e^{3/2}$ already exceed $4$. Thus $R_L+\lambda R_Q>0$
+also in this case. Equation~\eqref{mid:fixed-integral} proves the two
+comparisons, and taking their maximum proves \eqref{mid:fixedstep}.
+\end{proof}
+\subsection{Choosing the trial step}\label{sec:power-cap}
+Fix $1\le p\le7/4$ and $2/3<u<1$. We use the line kernel $k(t)=t^{-p}$ with $S=0$.
+The two objectives are $\mathcal Q_0(r)\le0$ and
+$\mathcal L_0(r)<0$. To balance them we take $r$ slightly below $u$.
+We first estimate the effect on $\mathcal Q_0$.
+
+Write $\langle f\rangle=\int_0^\infty\rho_p(x)f(x)\dd x$ and set
+\[
+ P=p+1,\quad Z=p\zeta(p+1),\quad Q=pP\zeta(p+2),
+ \quad I=1+(p-1)Z,\quad D=Q-(p-1)Z.
+\]
+With $X=e^{-x}$ the geometric series and
+$\langle x^jX^k\rangle=(p)_j/k^{p+j}$ for $k>0$ give
+\[
+ \left\langle\frac{xX}{1-X}\right\rangle=Z,\quad
+ \left\langle\frac{x^2X}{(1-X)^2}\right\rangle=P Z,\quad
+ \left\langle\frac{x^2X}{1-X}\right\rangle=Q .
+\]
+Here $Q$ is a scalar moment, distinct from the function $\mathcal Q_0$, and $(p)_j=p(p+1)\cdots(p+j-1)$.
+Using $\psi=X P_B/(1-X)^2$, $P_B=x-(1-X)$ and $P_A+P_B=x(1-X)$ gives
+\begin{equation}\label{mid:moments}
+ \langle P_B \psi\rangle=I,\qquad \langle P_A \psi\rangle=D-P>0 .
+\end{equation}
+\begin{lemma}\label{mid:mom}
+For $1\le p\le7/4$,
+\begin{equation}\label{mid:short}
+ .9+.71p<Z<.9+.75p,\qquad
+ .3+.1p<Q-pP<1/2 .
+\end{equation}
+In particular $I/D>2p/5$ and $(D-P)/D<4/15$.
+\end{lemma}
+\begin{proof}
+Set $x=p-1\in[0,3/4]$. To estimate both moments we compare $2^x$ with a Taylor polynomial and its endpoint chord,
+\begin{equation}\label{eq:dyadic-chord}
+ P_-(x)=1+.69x+.23x^2+.05x^3\le2^x\le1+11x/12=P_+(x).
+\end{equation}
+The lower bound follows from the first four terms of $e^{.69x}$
+by \eqref{low:small-logs}. For the upper bound use convexity and
+$2^{3/4}<27/16$ by fourth powers.
+
+By \eqref{eq:common-tail}, each of
+$2^p(Z-p)$ and $2^p(Q-pP)$ lies strictly between the values
+at $c=7/8$ and $c=1$ of the corresponding polynomial
+\[
+ F_c=1+p/4+cpP/48,\qquad H_c=p/2+pP/8+cpP(p+2)/96.
+\]
+Here $H_c=pP \mathcal Z_c(p+2)/4$. The purpose of the affine bounds is to control the two ratios in
+the lemma, and later to bound a function affine in $Z$ and $Q$.
+For the lower bounds, use $2^p\le 2P_+$, since both proposed lower
+bounds for the tails are positive. The differences are
+\begin{align*}
+ 9600[F_{7/8}-2P_+(.9-.29p)]&=638-2243x+5279x^2,\\
+ 3840[H_{7/8}-2P_+(.3+.1p)]&=18+x(161-14x+35x^2).
+\end{align*}
+The first exceeds $500(1-5x+10x^2)=500[10(x-1/4)^2+3/8]$ and the second is positive
+since $x\le3/4$. For the upper bounds use $2^p\ge2P_-$ and write
+\begin{align*}
+ 6000[2P_-(.9-.25p)-F_1]&=50+x(507-401x-300x^2-150x^3),\\
+ 2400[P_--H_1]&=450-719x+102x^2+95x^3 .
+\end{align*}
+The first is concave, so its minimum is at an endpoint. The second
+decreases, since its derivative increases but is still negative at
+$3/4$. At $x=3/4$ both exceed $8$, and at zero both are positive.
+
+Finally use $Z_-=.9+.71p$ and $D_+=pP+1/2-(p-1)Z_-$.
+We have
+\begin{align*}
+ 1+(p-1)Z_--(2p/5)D_+
+   &=(p-1)(-58p^2+135p-50)/500\ge0,\\
+ P-(11/15)D_+&=(-319p^2+609p-40)/1500>0 .
+\end{align*}
+Both quadratics are concave and positive at the two ends.
+Since $D<D_+$, this proves the two ratios.
+\end{proof}
+
+Write $\delta=1-u$ and set
+\begin{equation}\label{mid:step}
+ k_0=2p/5,\qquad h=\frac{k_0u\delta}{1+\delta/4},\qquad \tau=1-h .
+\end{equation}
+In particular $0<\delta<1/3$ and $h\le28/195<3/20$ since
+$\delta(1-\delta)/(1+\delta/4)$ increases here
+($4-8\delta-\delta^2>0$).
+\begin{lemma}\label{mid:step-bound}
+For $1\le p\le7/4$ and $2/3<u<1$, the step $r=u\tau$ of \eqref{mid:step} lies in $[2u-1,u]$ and satisfies $\mathcal Q_0(r)\le0$.
+\end{lemma}
+\begin{proof}
+Since $0<uh\le\delta$ we have $2u-1\le r\le u$.
+Rescale \eqref{mid:qint} by $x=us$. Then
+$\beta_r(s)=u\beta_\tau(x)$ and $\beta_1(s)=u\beta_{1/u}(x)$.
+Dividing by $u^{1-p}$ gives
+\[
+ \langle P_B(x)\beta_{1/u}(x)+P_A(x)\beta_\tau(x)\rangle-p+P h .
+\]
+Since $\langle(P_A+P_B)\beta_1\rangle=p$ and
+$\partial_t\beta_t(x)=-\psi(tx)$, its nonpositivity is equivalent to
+\[
+ P h+\int_\tau^1\langle P_A(x)\psi(tx)\rangle\dd t
+ \ \le\ \int_1^{1/u}\langle P_B(x)\psi(tx)\rangle\dd t .
+\]
+The functions $P_A(x)/x^2$ and $P_B(x)/x^2$ decrease, since
+they are the integrals over $0\le z\le1$ of $ze^{-zx}$ and
+$(1-z)e^{-zx}$, respectively. Changing variables to $tx$ bounds the
+first integrand above by $(D-P)t^{-p-2}$ and the second below by
+$I t^{-p-2}$. Therefore it suffices that
+\[
+ h\left(P+\frac{D-P}{1-2h}\right)
+ \le I\delta(1-p\delta/2).
+\]
+Indeed the left integral of $t^{-p-2}$ is bounded by the one with
+$p=2$, and
+\[
+ \frac h{1-2h}-\int_{1-h}^1t^{-4}\dd t
+ =\frac{h^3(2-h)}{3(1-2h)(1-h)^3}>0.
+\]
+On the right use $v=1/t$ and the tangent $v^p\ge1+p(v-1)$
+to get $\int_u^1v^p\dd v\ge\delta(1-p\delta/2)$.
+By Lemma~\ref{mid:mom} it now suffices to check
+\[
+ u\left(1+\frac4{15}\frac{2h_*}{1-2h_*}\right)
+ \le (1+\delta/4)(1-7\delta/8),\qquad
+ h_*=\frac{7u\delta}{10(1+\delta/4)}\ge h.
+\]
+The difference of the right and left sides is
+\[
+ \frac{\delta(21\delta+4)(4+211\delta-140\delta^2)}
+ {480(20-23\delta+28\delta^2)}>0 .
+\]
+This proves $\mathcal Q_0(r)\le0$.
+\end{proof}
+
+\subsection{Comparison with the unit spacing}\label{sec:spacing}
+The remaining sum contains positive parts. We compare every term to a
+single positive kernel at the unit gap. The omitted negative part will
+cost at most the maximum of a difference of two powers.
+
+Write $a=6/25$, $b_*=1/15$ and $A_*=a+b_*$. The coefficient at
+gap $u$ is $a(u)=a+b_*\delta$. Put
+\[
+\begin{gathered}
+ U(t)=pt^{-P},\quad V(t)=-U'(t),\qquad
+ \ell=1/u,\quad d=\ell-1,\\
+ \Delta_r f(t)=f(t)-f(t+r),\qquad \Delta=\Delta_1 .
+\end{gathered}
+\]
+Scaling distances by $u$ gives
+\begin{align*}
+ G(t)&=U(t)-a\Delta U(t)-\Delta k(t),\\
+ G^{[d]}(t)&=U(t)-(a+A_*d)\Delta_\ell U(t)-\Delta_\ell k(t)
+           =u^pG_u(ut),\\
+ W&=\sum_{i\ge1}G(i)=Z-1-ap.
+\end{align*}
+Multiplying the desired inequality $\mathcal L_0(u\tau)<0$ by $u^{p-1}$ reduces it to
+\begin{equation}\label{mid:scaled}
+ \tau\sum_{j\ge0}[G^{[d]}(1+j\tau)]_+ < u^p(W-b_*p\delta).
+\end{equation}
+If $G^{[d]}(1)\le0$ the entire left side is zero and the right side
+is positive because $W-b_*p\delta=Z-1-a(u)p>0$
+by the strict trapezoidal inequality $Z>1+p/2$ for $U$ and $a(u)<1/2$. Henceforth assume $G^{[d]}(1)>0$.
+
+\begin{lemma}[Change of step]\label{mid:step-change}
+For $\mathcal H(r)=r\sum_{j\ge0} G(1+jr)$ and
+\[
+ M_0=(1+a)Q-I-p-ap(p+2),
+\]
+we have $0<M_0\le G(1)$ and
+$\mathcal H(1-h)\le W-(h-h^2/4)M_0$.
+\end{lemma}
+\begin{proof}
+The kernel $G$ is $G_u$ at $u=1$ and has positive Laplace density.
+At unit spacing the derivative is
+$\mathcal H'(1)=\sum_{i\ge1}\{G(i)+(i-1)G'(i)\}=M_0$.
+For this identity use
+\[
+ \sum_{i\ge1}(i-1)V(i)=P Z-Q,\quad
+ \sum_{i\ge1}(i-1)\Delta V(i)=Q-pP,\quad
+ \sum_{i\ge1}(i-1)\Delta U(i)=Z-p .
+\]
+For each exponential $e^{-st}$ the derivative of the corresponding
+head sum is $e^{-s}E(rs)$. Since $E$ is concave, with $E(0)=1/2$
+and $E\le1$, integration gives $M_0\le G(1)$ and
+\[
+ \mathcal H'(r)\ge r M_0+(1-r)G(1)/2\qquad(0<r\le1).
+\]
+Integrating this inequality from $1-h$ to $1$ proves the claim.
+\end{proof}
+
+\begin{lemma}[Change of kernel]\label{mid:kernel-change}
+Let
+\[
+ J(t)=A_*U(t)+(1-A_*)U(t+1)+aV(t+1).
+\]
+For $t\ge1$ one has $G(t)-G^{[d]}(t)\ge\delta J(t)$.
+At the first term the stronger estimate is
+\begin{equation}\label{mid:first-gain}
+ \tau\{G(1)-G^{[d]}(1)\}\ge
+ \delta J(1)+p\delta^2(1/25+2\delta/5).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The derivative of $G(t)-G^{[d]}(t)$ in $d$ is
+\[
+ A_* U(t)+(1-A_*)U(t+1+d)+(a+A_*d)V(t+1+d).
+\]
+It equals $J(t)$ at zero. Its rate of decrease is
+$(1-2A_*)V(t+1+d)+(a+A_*d)(-V'(t+1+d))$, itself decreasing
+because $3A_*<1$ and $V''>0$.
+Put $B(t)=\{(1-2A_*)V(t+1)-aV'(t+1)\}/2$. Then
+\[
+ G(t)-G^{[d]}(t)\ge dJ(t)-d^2B(t).
+\]
+As $J(t)\ge U(t+1)$,
+\[
+ B(t)/J(t)\le\frac{P}{2(t+1)}
+ \left(1-2A_*+\frac{a(P+1)}{t+1}\right)<2/3\le u.
+\]
+Since $d=\delta/u$, this proves the first assertion.
+
+At $t=1$ we use $J(1)/p>9/20$ and $B(1)/J(1)<1/5$.
+Indeed $J(1)/p=A_*+(1-A_*+aP/2)2^{-P}$.
+Use $2^P\le4P_+(p-1)$ from \eqref{eq:dyadic-chord}. The desired
+inequality follows since $1-A_*+aP/2-4(9/20-A_*)P_+(p-1)$ is
+affine and positive at both ends. For the second assertion it suffices to prove
+\[
+ 4(A_*2^P+1-A_*+aP/2)>5P(1-2A_*+a(P+1)/2).
+\]
+Replace $2^P$ by its lower bound $4[1+.69(p-1)]$. The difference
+is then a concave quadratic in $p$ with endpoint values $88/75$ and
+$1051/30000$, both positive.
+To use the two bounds in order, first write
+\[
+ \frac{\tau(dJ-d^2B)-\delta J}{\delta^2 J}
+ =\frac1u\left(1-\frac h\delta-\frac{1-h}u\frac BJ\right).
+\]
+At $t=1$ this is bounded below by the expression with $B/J=1/5$
+and $h=h_*$, since $1/\delta>1/(5u)$. The resulting bound satisfies
+\[
+ \frac9{20u}\left(1-\frac{h_*}{\delta}-\frac{1-h_*}{5u}\right)
+ >\frac1{25}+\frac25\delta .
+\]
+Indeed multiplying the difference by $500u^2(4+\delta)$ gives
+$10+6\delta+\delta^2(379-420\delta-200\delta^2)>0$.
+We can now use $J(1)/p>9/20$ in this positive estimate.
+\end{proof}
+
+\begin{lemma}[The discarded tail]\label{mid:discard}
+For every $1\le p\le7/4$ we have
+\[
+ \tau\sum_{j\ge1}[\delta J-G]_+(1+j\tau)
+ \le \delta^2\,\frac{5}{P^2}\left(\frac{5\delta}{P}\right)^{p-1}.
+\]
+\end{lemma}
+\begin{proof}
+Split $\Delta k=\delta\Delta k+(1-\delta)\Delta k$ in $\delta J-G$.
+Use $\Delta k\le U(t)-\Delta U/2$ in the second term by convexity,
+and $V(t+1)\le\Delta U$ in $J$. This gives
+\[
+ \delta J-G\le\delta\Delta k-
+ \bigl[\tfrac12-a-\delta(A_*+a-\tfrac12)\bigr]\Delta U
+ \le\delta\Delta k-B_*\Delta U,
+\]
+where $B_*=\tfrac12-a-b_*\delta$, since $A_*+a-\tfrac12=7/150<b_*=1/15$.
+Since $U$ is decreasing, $\Delta k\le\Delta_\tau k/\tau$, and
+$\Delta U\ge\Delta_\tau U$. Thus we can use
+$\delta\Delta_\tau k/\tau-B_*\Delta_\tau U$ as a majorant.
+Its positive terms form a final interval. To see this, note that the ratio
+$\Delta_\tau U/\Delta_\tau k$ is the mean of $s$ under the density
+proportional to $\rho_p(s)e^{-ts}(1-e^{-\tau s})$, and decreases with
+$t$ by the variance identity. Starting at the first positive term,
+the two differences telescope. After multiplication by $\tau$ the
+result is at most
+\[
+ \max_{t>0}\{\delta t^{-p}-B_*\tau p\,t^{-P}\}
+ =\frac{\delta}{P}\left(\frac{\delta}{B_*\tau P}\right)^p.
+\]
+Since $B_*\tau>(.26-1/45)(1-3/20)>1/5$, the stated bound follows.
+\end{proof}
+
+\subsection{Summing the three estimates}
+The quantity $J$ is a positive mixture of exponentials, so the tail
+with spacing $\tau\le1$ is at least the tail with unit spacing. Hence
+\[
+ \tau\sum_{j\ge1}J(1+j\tau)\ge\sum_{i\ge2}J(i),\qquad
+ \sum_{i\ge1}J(i)=Z-(1-A_*)p+a(Q-pP).
+\]
+For $j\ge1$ use
+$[G^{[d]}]_+\le G-\delta J+[\delta J-G]_+$.
+For $j=0$ use \eqref{mid:first-gain}. Thus the left side of
+\eqref{mid:scaled} is at most
+\begin{equation}\label{mid:collect}
+ W-(h-h^2/4)M_0-\delta\sum_{i\ge1}J(i)
+ +\delta^2\left\{C_p(\delta)-p(1/25+2\delta/5)\right\},
+ \qquad C_p(\delta)=\frac5{P^2}\left(\frac{5\delta}{P}\right)^{p-1}.
+\end{equation}
+It remains to compare the quadratic remainders. The following bounds
+reduce the comparison to the two endpoints of the exponent interval.
+
+First, $u^p\ge1-p\delta+p(p-1)\delta^2/2$ by the lower bound for its
+second derivative. Next, by \eqref{mid:step},
+\[
+ h-h^2/4\ge k_0\delta-K_0\delta^2,\qquad
+ K_0=\tfrac p2(1-\delta/5)+\tfrac{p^2}{25}(1-\delta).
+\]
+Indeed $k_0\delta-h=5k_0\delta^2/(4+\delta)$ and
+$1/(1+\delta/4)\le1-\delta/5$.
+Finally $C_p(\delta)$ is convex in $p$. Its logarithmic derivative
+is $\log(5\delta/P)-1<-1$ and the second logarithmic derivative
+is $-1/P$. Thus $C_p''/C_p=((\log C_p)')^2-1/P>0$, with
+derivatives taken in $p$. At $p=1$ its value is $5/4$. At $p=7/4$, applying the
+tangent $x^{3/4}\le16/125+15x/16$ at $x=(4/5)^4$ to $x=20\delta/11$
+gives $C_{7/4}(\delta)\le256/3025+1500\delta/1331<.085+1.13\delta$.
+Interpolating between the endpoints gives
+\[
+ C_p(\delta)\le C_*=(1-\theta)5/4+\theta(.085+1.13\delta),
+ \qquad \theta=4(p-1)/3 .
+\]
+
+Subtracting $u^p(W-b_*p\delta)$ from \eqref{mid:collect} and dividing by
+$\delta$ now gives the upper bound $g_0+\delta g_1$, where
+\begin{align*}
+ g_0&=(p-1)Z-aQ-k_0M_0,\\
+ g_1&=K_0M_0-p(1/25+2\delta/5)
+   -p\big\{(p-1)(W-b_*p\delta)/2+b_*p\big\}+C_* .
+\end{align*}
+In the linear term we used $pW+b_*p-\sum J(i)=(p-1)Z-aQ$.
+The combined bound increases with $Z$ and decreases with $Q$. Their coefficients are $(p-1)[1+k_0-\delta(K_0+p/2)]\ge0$ and
+$-a-(1+a)(k_0-\delta K_0)<0$, since $K_0/k_0\le5/4+p/10$.
+We may therefore use
+\[
+ Z=.9+.75p,\qquad Q=pP+.3+.1p
+\]
+in the combined bound by Lemma~\ref{mid:mom}. It remains to show
+that $g_0+\delta g_1<0$.
+
+\paragraph{Expansion at the upper endpoint.}
+Fix $\delta$ and put $r_*=7/4$ and $y=r_*-p\in[0,3/4]$.
+We will bound the loss from $g_1$ by $9y/4$. Since
+$\delta\le1/3$, it suffices to gain more than $3y/4$ from $g_0$.
+Substituting the two moment bounds gives
+\[
+ g_0=-\frac{809}{80000}
+ -y\left(\frac{20317}{20000}-\frac{457}{5000}y-\frac{y^2}{10}\right)
+ <-\frac45y .
+\]
+Indeed the bracket decreases and is greater than $4/5$ at $3/4$.
+
+For $g_1$ put $v=51/100-\delta/15$ and $c=(1-\delta)/25$.
+Then $W-b_*p\delta=vp-1/10$ and
+\[
+ K_0=\tfrac12(1-\delta/5)p+cp^2,\qquad
+ M_0=\tfrac{32}{125}+\tfrac{117}{500}(p-1)+\tfrac14(p-1)^2 .
+\]
+Apart from affine terms, $g_1$ is $K_0M_0-T$, where
+$T=p(p-1)(vp-1/10)/2+p^2/15$.
+Let $m_*=M_0(r_*)$, $m'_* = M_0'(r_*)$, and $k'_* = K_0'(r_*)$.
+Substitution in the value and first derivative gives
+\begin{align*}
+ g_1(r_*)&=-\frac{1330081}{9600000}+\frac{1076337}{3200000}\delta
+      \le-\frac{15859}{600000}<0,\\
+ g_1'(r_*)&=-\frac{261401}{120000}+\frac{78221}{80000}\delta
+      >-\frac94 .
+\end{align*}
+For the quadratic remainder, expand $M_0(p)=m_*-m'_*y+y^2/4$
+and $K_0(p)=K_0(r_*)-k'_*y+cy^2$. Multiplying, and subtracting
+the corresponding expansion of $T$, gives
+\[
+ g_1(p)=g_1(r_*)-y g_1'(r_*)+y^2
+ \left[cm_*+(k'_* -cy)m'_*+\frac{K_0(p)}4
+       -\frac v2(p+2r_*-1)-\frac1{60}\right].
+\]
+The three positive contributions are at most
+$3/125+4/9+1/4$, since $c\le1/25$, $m_*<3/5$,
+$0<m'_*,k'_*\le2/3$ and $K_0(p)\le p/2+p^2/25<1$.
+Already $v(p+2r_*-1)/2\ge63/80$ because $v\ge9/20$.
+The bracket is therefore negative. This proves
+$g_1(p)<9y/4$ and hence $g_0+\delta g_1<-y/20\le0$,
+as required in \eqref{mid:scaled}.
+
+\begin{theorem}\label{mid:rigidity}
+For $1\le\alpha\le7/4$ every configuration in
+Theorem~\ref{thm:main} is equal-mass regular.
+\end{theorem}
+\begin{proof}
+Unequal masses would give a triple satisfying \eqref{mid:domain}.
+By \eqref{mid:physicalreceiver} and the estimate following
+\eqref{mid:q}, both $\mathcal L_\circ(m)$ and $\mathcal Q_\circ(m)$ are nonnegative.
+By Lemma~\ref{mid:step-bound}, $r=u\tau$ lies in $[2u-1,u]$ and
+$\mathcal Q_0(r)\le0$. We may therefore apply
+Lemma~\ref{mid:adjacentreturn} at this step. It gives
+$0\le \mathcal L_0(r)+[\mathcal Q_0(r)]_+/3=\mathcal L_0(r)$,
+whereas \eqref{mid:scaled} gives $\mathcal L_0(r)<0$.
+Mass equality now gives regularity by Corollary~\ref{cor:equal}.
+\end{proof}
+\section{A lower bound for the smallest mass}\label{sec:pressure-floor}
+For the next range of exponents we combine information at three bodies.
+Tangential equilibrium makes a certain sum over pairs crossing an arc
+cut independent of the cut. At an edge where mass per unit gap is
+largest, the two adjacent bodies alone give a lower bound for this sum.
+At the heaviest body the radial equation gives a second lower bound.
+At the lightest body a small mass would make both bounds impossible.
+
+\begin{theorem}\label{pf:floor}
+Assume the hypotheses of Theorem~\ref{thm:main} with $n\ge5$ and
+$7/4\le p=\alpha\le4$. The ratio $q=\min m_i/\max m_i$ satisfies
+\[
+ q>1/16\quad(7/4\le p\le2),\qquad
+ q>1/(5p)\quad(2\le p\le4).
+\]
+\end{theorem}
+
+For three and four bodies both lower bounds follow immediately
+from Proposition~\ref{prop:small}. In this section put $\ell=\min(p,2)$, $h=\max(p,2)$,
+and use the Laplace moments $k_j$ of Section~\ref{sec:subquadratic}.
+In particular $k=k_0$ and $U=k_1$. The moment bounds
+\eqref{sq:moment-elasticity} hold on both sides of two.
+At infinity $k_j(t)=O(t^{-j-2})$, by $w(s)=O(s)$ near zero
+and polynomial growth at infinity.
+
+\subsection{The pressure across a cut}\label{pf:common}
+Use the normalized pair $(0,1),(1,b)$ of Section~\ref{low:normalization}.
+Recall that $0<b\le1$ and every gap is at least both endpoint masses.
+Write $a_m$ and $Q_m$ for the minimum and maximum mass in these
+units, $q=a_m/Q_m$, and $L$ for the circumference. In particular
+$a_m\le1\le Q_m$. The circle kernel in these units is
+$K_{p,L}$ from \eqref{low:periodicidentity}. Denote its common
+radial sum by $C$.
+
+For a body of mass $r$, let $X_r(s)$ and $Y_r(s)$ be its complete
+left and right exponential image sums. These include the body's
+own images at nonzero multiples of $L$. The radial and tangential equations become
+\begin{equation}\label{pf:rows}
+ \int_0^\infty w(X_r+Y_r)\dd s=C+rS,\qquad
+ \int_0^\infty wsX_r\dd s=\int_0^\infty wsY_r\dd s,
+\end{equation}
+where $w=w_{p,L}$ and $S=2\sum_{j\ge1}k(jL)>0$.
+The packing lemma bounds each full ray by
+$\beta_r(s)=r/(e^{rs}-1)$. If a ray begins at a neighbor of
+mass $u$ at distance $d$, translate the start of the ray by $d-u$.
+Packing at distance $u$ then bounds the sum from the original
+start by $e^{-(d-u)s}\beta_u(s)=e^{-ds}u/(1-e^{-us})$.
+There is one cut-independent pressure
+\begin{equation}\label{pf:pressure}
+ \Pi=\int_0^\infty ws\{r(X_r+Y_r)/2+X_rY_r\}\dd s
+     =\int_0^\infty ws(r+Y_r)X_r\dd s.
+\end{equation}
+To check independence, sum $m_im_jU(t_j-t_i)$ over pairs on
+opposite sides of a cut in the periodic lift. Moving the cut past
+one label changes the sum by its mass times its zero torque row.
+The sum converges because $U(t)=O(t^{-3})$ and the number of crossing
+pairs at a fixed separation grows at most linearly. The cuts just before
+and just after the atom of mass $r$ give factors $X_r(r+Y_r)$ and
+$(X_r+r)Y_r$, respectively, after the exponential is factored.
+Their integrals agree by \eqref{pf:rows}. Averaging the two gives
+\eqref{pf:pressure}.
+
+At a body of maximum mass $Q_m$ the ray bounds imply
+\[
+ X_{Q_m}Y_{Q_m}\ge\beta_{Q_m}(X_{Q_m}+Y_{Q_m})-\beta_{Q_m}^2.
+\]
+Since $s(Q_m/2+\beta_{Q_m})=(sQ_m/2)\coth(sQ_m/2)>1$, substitution into \eqref{pf:pressure} and then \eqref{pf:rows} gives
+\begin{equation}\label{pf:max}
+ \Pi>C+Q_mS-J_Q,\qquad J_Q=\int_0^\infty ws\beta_{Q_m}(s)^2\dd s.
+\end{equation}
+The integral converges since $w(s)=O(s)$ at zero and $\beta_{Q_m}$ decays exponentially at infinity.
+
+We also need a local bound. On an empty angular interval $(0,\delta)$ between masses $r,u$, let $P(t)$ be the potential of the remaining bodies, with kernel $f(t)=\sin(t/2)^{-p}$. Each term is convex because $f''/f=p[1+(p+1)\cot^2(t/2)]/4>0$. The radial and tangential equations give
+\[
+ P(\delta)-P(0)=(u-r)f(\delta),\quad
+ P'(0)=uf'(\delta),\quad P'(\delta)=-rf'(\delta).
+\]
+Thus $f'(\delta)\le0$ and $\delta\le\pi$. The secant bounds
+$u\delta f'(\delta)\le(u-r)f(\delta)\le-r\delta f'(\delta)$ imply
+\begin{equation}\label{pf:adjacent}
+ \max\{r/u,u/r\}\le1+\frac{p\delta}2\cot(\delta/2)<p+1,
+\end{equation}
+where the last inequality follows from $\sin x-x\cos x>0$ for $0<x\le\pi/2$.
+
+\subsection{The selected neighbor above two}
+For $7/4\le p\le2$ we retain $b>2/3$ from Lemma~\ref{edge:low}.
+For $2\le p\le4$ we need only $b>1/2$. To see this,
+take $\lambda=1/4$ and $b_0=1/2$ in Lemma~\ref{edge:cancellation}.
+By Lemma~\ref{sq:density}, $w/s$ is nondecreasing for $p\ge2$. Thus the normalized law with density proportional
+to $w(s)e^{-s}$ dominates Gamma$(2,1)$. The last estimate in
+Lemma~\ref{edge:corrections} puts the correction strictly below $(1-b_0)(1+\lambda b_0)=9/16$.
+
+For the right ray, the proof of Lemma~\ref{low:kernelcomparison} shows that $P_A/P_B$
+decreases independently of the exponent.
+Thus the ratio of their integrals against $w(s)e^{-ts}$ is
+nondecreasing in $t$ by exponential tilting. At $t=b$ it is at least
+the analogous ratio for $\rho_4$, because $w/\rho_4=(w/\rho_p)(\rho_p/\rho_4)$ is nonincreasing
+by Lemma~\ref{sq:density} and $p\le4$. Apply the same monotone
+comparison with weight $P_B(s)e^{-bs}\rho_4(s)$. For $\rho_4$ the two integrals are
+\[
+ A_4=b^{-4}-(1+b)^{-4}-4(1+b)^{-5},\qquad
+ B_4=4b^{-5}-b^{-4}+(1+b)^{-4}.
+\]
+If $b\le1/2$, then
+$b^4(1+b)^5(4A_4-bB_4)=b(1+5b+10b^2-10b^3)>0$.
+All distances on that ray are at least $b$, so the cancellation
+lemma applies and rules out $b\le1/2$.
+
+\subsection{A lower bound at the normalized pair}
+Let $X$ be the full left ray at zero and $Y$ the full ray beyond
+the atom at one, measured from that atom. Put
+$U_1=U(1)$ and $T_X=\int wsX$. The complete torque gives
+$T_X=bU_1+\int wse^{-s}Y>bU_1$.
+Since the right ray at zero is $e^{-s}(b+Y)$,
+\eqref{pf:pressure} gives $\Pi>T_X+b\int wse^{-s}X$.
+For $t\ge1$, integrating \eqref{sq:moment-elasticity} gives
+$U(t+1)/U(t)\ge(t/(t+1))^{h+1}\ge2^{-h-1}$.
+Also $U_1\ge\ell k(1)$ and
+$Q_mk(Q_m)\le k(1)Q_m^{1-\ell}$. Consequently
+\begin{equation}\label{pf:firstlower}
+ \widehat\Pi:=\frac{\Pi}{Q_mk(Q_m)}
+   >\ell b(1+2^{-h-1}b)Q_m^{\ell-1}.
+\end{equation}
+For $7/4\le p\le2$ this is greater than
+$(7/4)(2/3)(1+1/12)=91/72$. For $2\le p\le4$ it is greater than $1$.
+At two both estimates apply.
+
+\subsection{A lower bound at a heaviest body}
+We estimate the correction $J_Q$ in \eqref{pf:max}.
+
+With $x=Q_ms$ the ratio $J_Q/(Q_mk(Q_m))$ is the expectation of
+$x/[4\sinh^2(x/2)]$ under the law proportional to $w(x/Q_m)e^{-x}$.
+The test decreases since its logarithmic derivative is
+$1/x-\coth(x/2)<0$.
+Since $w/\rho_\ell$ is nondecreasing, this expectation is at most
+the Gamma$(\ell,1)$ expectation. Expanding $(1-e^{-s})^{-2}$
+gives the latter as $d(\ell)=\ell(\zeta(\ell)-\zeta(\ell+1))$.
+Hence $\widehat\Pi>(C+Q_mS)/(Q_mk(Q_m))-d(\ell)$.
+Set
+\[
+ x_c=\frac C{Q_mk(Q_m)},\quad z_c=\frac S{k(Q_m)},\quad
+ R_c=x_c+z_c.
+\]
+The row at the mass $b$ contains the unit atom and gives
+$C>K_{p,L}(1)>k(1)\ge Q_mk(Q_m)$, so $x_c>1$.
+Packing both maximum rays and using the lower elasticity gives
+$R_c\le2\zeta(\ell)$ since $k(jQ_m)\le j^{-\ell}k(Q_m)$.
+Use \eqref{eq:common-tail} at $\ell$ and $\ell+1$ to get
+\begin{align*}
+ \zeta(\ell)&<1+2^{-\ell} \mathcal Z_1(\ell),\\
+ d(\ell)&<2^{-\ell}\ell[\mathcal Z_1(\ell)-\mathcal Z_{7/8}(\ell+1)/2]\\
+ &=2^{-\ell}\left[1+\frac{2}{\ell-1}+\frac\ell4+
+                       \frac{\ell(9\ell-7)}{384}\right].
+\end{align*}
+For $7/4\le\ell\le2$ we have $2^{-\ell}<3/10$ by
+\eqref{eq:dyadic-chord} at $3/4$, and $\mathcal Z_1(\ell)\le13/4$.
+The function $2/(\ell-1)+\ell/4$ decreases on this interval.
+Thus the bracket is at most
+$1+8/3+7/16+22/384=799/192<25/6$. This gives
+$\zeta(\ell)<2$ and $d(\ell)<5/4$. At $\ell=2$ direct substitution
+gives $\zeta(2)<79/48<33/20$ and $d(2)<683/768<9/10$.
+Combining the estimates, we obtain
+\begin{equation}\label{pf:lowerpair}
+\begin{array}{rll}
+ 7/4\le p\le2:&1<R_c<4,&\widehat\Pi>\max\{91/72,R_c-5/4\},\\
+ 2\le p\le4:&1<R_c<33/10,&\widehat\Pi>\max\{1,R_c-9/10\}.
+\end{array}
+\end{equation}
+
+\subsection{The minimum and its opposite neighbor}
+Suppose that the claimed lower bound for $q$ fails in either interval.
+In both cases $q\le1/10$. At a body of minimum mass $a_m$, write
+$X,Y$ for the full rays and $I_m(s)=a_m/(e^{Ls}-1)$ for the self images
+on each side. The exterior rays $X^{\rm ext}=X-I_m$ and $Y^{\rm ext}=Y-I_m$
+have radial values summing to $C$ and equal forces by \eqref{pf:rows}.
+Choose a side of radial value at most $C/2$, and define $t_*>0$ by
+$k(t_*)=C/(2a_m)$. Such a point exists and is unique because $k$ decreases
+strictly to zero at infinity, and \eqref{sq:moment-elasticity} gives
+$k(t)\ge k(1)t^{-\ell}$ for $0<t\le1$. Every atom on that side has distance $t>t_*$, since
+its mass is at least $a_m$, and its individual radial contribution
+is strictly less than $C/2$ because other positive atoms remain.
+Indeed $(U/k)'$ is minus the variance of $s$ under the law proportional
+to $w(s)e^{-ts}\dd s$, so $U(t)/k(t)$ strictly decreases.
+Multiplying each radial contribution by this ratio at its distance,
+we see that the whole force on that side
+is less than $a_mU(t_*)$.
+
+Let the first atom on the opposite side have mass $r=\kappa_m a_m$
+and gap $g_m$. Equation~\eqref{pf:adjacent} gives
+$1\le\kappa_m<p+1$ and packing gives $g_m\ge r$.
+Its force is below the common force, so
+$rU(g_m)<a_mU(t_*)$. Since $r\ge a_m$, we have $g_m>t_*$.
+Integrating $-U'/U\le(h+1)/t$ gives
+$U(g_m)/U(t_*)\ge(t_*/g_m)^{h+1}$, whence
+\begin{equation}\label{pf:minimum-distance}
+ g_m>t_*\kappa_m^{1/(h+1)}.
+\end{equation}
+Also $t_*<Q_m$, since $x_c>1>2q$.
+Integrating the lower elasticity of $k$ between these two scales gives
+\begin{equation}\label{pf:inverse}
+ y:=a_m/t_*\le(q^{\ell-1}x_c/2)^{1/\ell}.
+\end{equation}
+
+Return now to the full rays in \eqref{pf:pressure}, with $X$ on the
+chosen side. The product is $(a_m+Y)X=(a_m+Y)X^{\rm ext}+(a_m+Y)I_m$.
+Packing bounds the full opposite ray $Y$ by
+$r e^{-g_ms}/(1-e^{-rs})$. Thus a chosen-side atom at
+distance $t$ contributes at most its radial value times the average of
+\[
+ f(s)=a_ms+e^{-(g_m-r)s}\omega(rs),\qquad \omega(x)=x/(e^x-1),
+\]
+under the density proportional to $w(s)e^{-ts}$.
+By Section~\ref{mid:sampling}, $-\omega'=\psi$ is positive and
+decreasing. As $g_m\ge r$, the product in $f$ is a product of two
+nonnegative decreasing convex functions and is therefore convex.
+Thus $f$ is convex with $f(0)=1$ by continuity.
+
+For a nonself atom the mean of $f$ is at most
+$\max\{1,\E_{\mathrm{Gamma}(h,t_*)} f\}$, with $t_*$ a rate.
+Subtract this maximum from $f$. The difference has nonpositive
+Gamma mean and its positive set is a final interval by convexity.
+The ratio of the actual density to the Gamma density is proportional to
+$(w(s)/\rho_h(s))e^{-(t-t_*)s}$, a decreasing function.
+Comparison with its value at the crossing proves the assertion.
+Expansion in exponentials gives
+\[
+ \E_{\mathrm{Gamma}(h,t_*)} f
+ =hy+hr t_*^h\sum_{j\ge0}(t_*+g_m+jr)^{-h-1}.
+\]
+Keep the first term and bound the rest by the midpoint integral from
+$1/2$. Put $v=\kappa_m^{1/(h+1)}$. Since $g_m>vt_*$,
+\[
+ \E_{\mathrm{Gamma}(h,t_*)} f
+ \le B_v(y):=hy+\frac{h\kappa_m y}{(1+v)^{h+1}}
+                   +(1+v+\kappa_m y/2)^{-h}.
+\]
+For a self image at $t=jL$ use $f(s)<1+a_ms$. By
+\eqref{sq:moment-elasticity} its average is less than
+$1+ha_m/t\le1+hq<2$, since $L\ge Q_m$.
+The chosen nonself terms have radial sum at most $C/2$,
+and the self terms on that side sum to $a_mS/2$. Hence
+\begin{equation}\label{pf:upper}
+ \widehat\Pi<\frac{x_c}2\max\{1,B_v(y)\}+qz_c .
+\end{equation}
+
+\subsection{Two endpoint comparisons}
+Write $R=R_c$. In each interval we majorize $B_v(y)$ by an
+increasing function $D(R)$. Since $q<1/2$, \eqref{pf:upper}
+will then give
+\[
+ \widehat\Pi<F(R):=\frac R2\max\{1,D(R)\}.
+\]
+We choose $D$ so that $F$ is convex. To contradict
+\eqref{pf:lowerpair} it suffices to check $F$ at the intersection
+of the two lower bounds and at the right endpoint. To the left
+of their intersection use monotonicity. On the right, the difference
+between $F$ and the sloping lower bound is convex and lies below
+its endpoint chord.
+
+\paragraph{From $7/4$ to $2$.}
+Here $h=2$ and $q\le1/16$. By \eqref{pf:inverse},
+$y\le(8R)^{1/p}/16\le Y:=(R/16)^{4/7}$ since $R>1$.
+As $1+v\ge2\sqrt v$ and $\kappa_m=v^3\ge\sqrt v$,
+\[
+ B_v(y)\le 2y+\frac{v^{3/2}y}4+\frac1{v(2+y/2)^2}.
+\]
+This increases with $y$ and is convex in $v$. Take $y=Y<1/2$
+and $v=1,3^{1/3}$. The chord on $[0,1/2]$ gives
+$(2+Y/2)^{-2}\le1/4-Y/10$. Using also $\sqrt3<7/4$ and
+$3^{-1/3}<7/10$ gives the majorant
+\[
+ D(R)=\max\left\{\frac14+\frac{43}{20}Y,\,
+                  \frac7{40}+\frac{947}{400}Y\right\}.
+\]
+Thus $F$ is a maximum of positive linear combinations of $R$ and
+$R^{11/7}$. The two lower bounds meet at $R_*=91/72+5/4=181/72$.
+Here $Y<7/20$ because $(R_*/16)^2<1/40$ and
+$(7/20)^7>1/1600$. Hence $D(R_*)<201/200<182/181$ and
+$F(R_*)<91/72$. At $R=4$ use $Y<1/2$ to obtain
+$D(4)<1.36$, so $F(4)<4-5/4$.
+
+\paragraph{From $2$ to $4$.}
+Here $\ell=2$, $h=p$ and $q\le1/(5p)$, so
+$y\le\sqrt{R/(10p)}$. The same bound $1+v\ge2\sqrt v$ gives
+\[
+ \frac{p\kappa_m}{(1+v)^{p+1}}\le
+ \frac{p\sqrt{p+1}}{2^{p+1}}<\frac12.
+\]
+The last function decreases since its logarithmic derivative is
+$1/p+1/(2p+2)-\log 2<0$. We obtain
+\[
+ B_v(y)\le (\sqrt p+1/(2\sqrt p))\sqrt{R/10}+2^{-p}.
+\]
+The right side is convex in $\sqrt p$ since
+$(2^{-x^2})''=2\log(2)(2x^2\log(2)-1)2^{-x^2}$.
+Take $D(R)$ to be its maximum at $p=2,4$. Again $F$ is increasing
+and convex, now as a maximum of positive combinations of $R$ and
+$R^{3/2}$. At $R=19/10$ the two bounds are
+$(5/2)\sqrt{19/200}+1/4$ and $(9/2)\sqrt{19/400}+1/16$,
+both less than $21/20$. At $R=33/10$ they are both less than $7/5$
+by the same squaring. Thus $F(19/10)<1$ and $F(33/10)<33/10-9/10$.
+This finishes the proof of Theorem~\ref{pf:floor}.
+\section{A weighted sum of the radial equations}\label{sec:pressure}
+Assume $n\ge5$ and $7/4\le p=\alpha\le4$.
+Theorem~\ref{pf:floor} bounds every mass
+ratio. We can now sharpen the lower comparison in
+Section~\ref{sec:comparison}. A weight on the receiving mass changes
+the moment that occurs there. Taking a fifth root works throughout
+this interval.
+
+\subsection{A comparison for each pair}
+Put $P=p+1$, $r=1/5$ and $s=(1+r)/P$. The following two inequalities
+explain the choice of $r$. Write $\eta(x)=e^x-1-x$.
+\begin{lemma}\label{rank:scalar}
+For $P\ge11/4$,
+\begin{align}
+ \cosh((1-r)v)&\ge\cosh(sv)^P\qquad(0\le2v\le\log20),\label{rank:cosh}\\
+ P \eta((1-s)X)&\ge \eta((1-r)X)\qquad(X\le\log16),\label{rank:exp}
+\end{align}
+with strict inequality in the second line for $X\ne0$.
+\end{lemma}
+\begin{proof}
+Write $u=2v/5$ and $f(x)=\log\cosh x$. Then $(1-r)v=2u$
+and $sv=3u/P$. Since $f$ is convex with $f(0)=0$, the expression
+$P f(3u/P)$ decreases with $P$. At $P=11/4$, interpolation between
+$u$ and $2u$ gives
+\[
+ P f(3u/P)=\tfrac{11}4 f(12u/11)
+ \le \tfrac52 f(u)+\tfrac14 f(2u).
+\]
+Thus it suffices to prove $10 f(u)\le3 f(2u)$.
+Now $u\le(\log20)/5<\log2$, so $z=\cosh u\le5/4$.
+The arithmetic--geometric mean inequality gives
+\[
+ z^{10/3}\le z^3\frac{z+2}{3}\le 2z^2-1=\cosh(2u).
+\]
+For the second inequality put $x=z-1$. Three times the difference
+is $x(2-6x-6x^2-x^3)\ge0$ for $0\le x\le1/4$.
+This proves \eqref{rank:cosh}.
+
+For \eqref{rank:exp} it again suffices to take $P=11/4$, since
+$\eta$ is nonnegative and $\eta(cX)$ increases with $c>0$ for
+either sign of $X$. Put $b=1-r=4/5$ and $c=1-s=31/55$.
+The second derivative of
+$P \eta(cX)-\eta(bX)$ is $Pc^2e^{cX}-b^2e^{bX}$, positive on $X\le0$
+and changing sign once, from positive to negative, for $X>0$.
+The difference and its first derivative vanish at zero, so the
+difference is positive for negative $X$. To the right of zero its
+derivative first increases and then decreases. The difference can
+therefore have no interior minimum there. It suffices to check the right endpoint.
+As $c>9/16$ and $(19/16)^4<2<(23/20)^5$, we have
+\[
+ 16^c>4\cdot2^{1/4}>19/4,\qquad
+ 16^b=8\cdot2^{1/5}<9.2.
+\]
+Since $\log16<14/5$, the difference at the endpoint exceeds
+$(11/4)(19/4)-46/5-7/4-(3/4)(14/5)=1/80$.
+\end{proof}
+
+For two masses $x,y$ take $v=|\log(x/y)|/2$.
+By Theorem~\ref{pf:floor} the mass ratio is at most $20$ in
+either range, so $2v\le\log20$.
+Factoring out their geometric mean in \eqref{rank:cosh} gives
+\begin{equation}\label{rank:pair}
+ \left(\frac{x^r y+y^r x}{2}\right)^{1/P}
+ \ge\frac{x^s+y^s}{2}.
+\end{equation}
+Set $a_{ij}=(m_i^r m_j+m_j^r m_i)/2$. Multiply \eqref{eq:radial}
+by $m_i^r$ and average over $i$. Reversing each directed pair
+$(i,k)\mapsto(i+k,n-k)$ preserves the chord, including at $k=n/2$.
+Averaging the two orders gives
+\[
+ C\,\E_U m^r
+ =\frac1n\sum_i m_i^r\sum_{j\ne i}m_jd_{ij}^{-p}
+ =\sum_{k=1}^{n-1}\E_U\!\left[a_{i,i+k}d_{i,i+k}^{-p}\right].
+\]
+Fix $k$. The forward angle has mean $2\pi k/n$ as in
+Proposition~\ref{prop:lower}. Apply Lemma~\ref{lem:holder} with
+$A=a_{i,i+k}^{1/P}$ and reference angle $2\pi k/n$ to get
+\[
+ \E_U\!\left[a_{i,i+k}d_{i,i+k}^{-p}\right]\ge
+ Q_R\sin(\pi k/n)^{-p}\left(\E_U a_{i,i+k}^{1/P}\right)^P .
+\]
+By \eqref{rank:pair} the mean inside parentheses is at least
+$\E_U m^s$, since $i\mapsto i+k$ permutes the labels. Summing yields
+\begin{equation}\label{rank:lower}
+ \frac{C}{Q_RS_p(n)}\ge \frac{(\E_Um^s)^P}{\E_Um^r}.
+\end{equation}
+
+\subsection{Closing the comparison up to two}
+\begin{theorem}\label{rank:low-result}
+Under the hypotheses of Theorem~\ref{thm:main}, if $n\ge5$ and
+$7/4\le\alpha\le2$, the masses are equal and the polygon is regular.
+\end{theorem}
+\begin{proof}
+Set $p=\alpha$ and put
+\[
+ g=\exp(\E_w\log m),\qquad t=\frac{ng}{M},\qquad
+ X_i=\log(g/m_i),\qquad K_a=\E_w e^{aX}.
+\]
+We have $\E_w X=0$ and $t\ge1$ by convexity of $u\log u$ with
+$\E_Uu=1$. In particular $M/g=n/t\le n$, and $M/g>1$ since $g<M$.
+Using $F_p$ from \eqref{sq:row}, Proposition~\ref{prop:upper} yields
+\[
+ \log\frac{C}{Q_RS_p(n)}
+ \le\log(g/t^p)+\E_w\log F_p(M/m_i)-\log F_p(n)
+ \le\log(g/t^p).
+\]
+The last step uses Lemma~\ref{sq:rowcurvature}, applying concavity of $\log F_p(e^x)$ at
+$\E_w\log(M/m_i)=\log(M/g)$ and monotonicity.
+But $\E_Um^b=g^b K_{1-b}/t$ for every real $b$. Since $sP-r=1$
+and $P-1=p$, \eqref{rank:lower} would require $K_{1-s}^P\le K_{1-r}$.
+Now $g\le\max_i m_i$ and Theorem~\ref{pf:floor} gives $X_i\le\log16$.
+If the masses are unequal, some $X_i\ne0$, and \eqref{rank:exp} gives
+\[
+ K_{1-s}^P\ge 1+P(K_{1-s}-1)
+ =1+P\E_w \eta((1-s)X)>1+\E_w \eta((1-r)X)=K_{1-r}.
+\]
+Thus the masses are equal. Corollary~\ref{cor:equal} gives regularity.
+\end{proof}
+
+\subsection{A necessary moment inequality from two to four}
+For $2\le p\le4$ we have $s\ge r$, so Jensen gives
+$\E_Um^r\le(\E_Um^s)^{r/s}$. As $sP=1+r$, \eqref{rank:lower} gives
+\[
+ \frac{C}{Q_RS_p(n)}\ge(\E_Um^s)^{1/s}.
+\]
+Substitute $m_i=(M/n)u_i$ and use the upper comparison in
+Proposition~\ref{prop:upper}. After cancelling $M/n$ and taking logarithms,
+we obtain the necessary inequality
+\begin{equation}\label{rank:necessary}
+ \ell\log\E_Uu^{1/\ell}\le
+ \E_w\log\!\left(\frac{u_iS_p(n/u_i)}{S_p(n)}\right),
+ \qquad \ell=\frac{1}{s}=\frac{5(p+1)}6.
+\end{equation}
+The row on the right is evaluated at a different argument for
+each mass. We next obtain a common upper bound by comparing it
+with its value at $n$. The identity $\E_w(1/u)=1$ will cancel
+the linear term.
+\section{A positive integral for the regular-polygon sum}\label{sec:joint-law}
+The integral formula of \eqref{eq:bose-row} has a positive representation
+that supplies the comparison on the closed interval $[2,4]$.
+We prove it for every positive exponent, since the same argument
+handles the endpoints without a separate limiting construction.
+The probability space in this section is auxiliary and independent
+of the finite mass laws $\E_U$ and $\E_w$.
+
+Return to the Gamma sum of Lemma~\ref{low:gaussianorders}, now for any $\alpha>0$. Let $X_{\alpha,j}$, $j\ge1$, be independent Gamma variables of shape $\alpha$ and rate $4\pi^2j^2$, and set
+\[
+ X_\alpha=\sum_{j\ge1}X_{\alpha,j}.
+\]
+Take $J$ and $E_0$ independent of one another and of the Gamma variables,
+with $\Pr(J=j)=j^{-2}/\zeta(2)$ and $E_0$ exponential of mean one. Put $\chi=E_0/(4\pi^2J^2)$. Since $\E X_\alpha=\alpha/24$, the positive sum defining $X_\alpha$ is finite almost surely. The product for $\sinh$ gives
+\begin{align}
+ \E e^{-tX_\alpha}&=\varphi(t)^\alpha,
+ &\varphi(t)&=\frac{\sqrt t}{2\sinh(\sqrt t/2)},\label{eq:X-laplace}\\
+ \E e^{-zt\chi}&=\frac6{\sqrt{zt}}\coth(\sqrt{zt}/2)-\frac{12}{zt}.
+ \label{eq:chi-laplace}
+\end{align}
+For example, the second formula follows by summing
+$[\zeta(2)j^2(1+zt/(4\pi^2j^2))]^{-1}$ using the logarithmic derivative of the same product. Both right sides take the value one at zero.
+
+\begin{theorem}\label{thm:joint-law}
+For $\alpha>0$, $N>0$, and $\beta=(\alpha-2)/2$,
+\begin{equation}\label{eq:joint-row}
+ B_\alpha(N)=\frac{4^\beta N^2}{3\Gamma(\beta+1)}
+           \E(X_\alpha+N^2\chi)^\beta.
+\end{equation}
+All positive and negative real moments appearing here are finite.
+\end{theorem}
+\begin{proof}
+For $0<\alpha<1$, put $\vartheta=\pi\alpha/2$ and
+$f_\alpha(v)=(2\sinh(v/2))^{-\alpha}$. The sine identity proved
+in Lemma~\ref{low:gaussianorders}, together with Gamma reflection,
+gives
+\[
+ \nu_\alpha(\xi)=\frac{2\sin\vartheta}{\pi}
+                \int_0^\infty f_\alpha(v)\sin(\xi v)\dd v.
+\]
+
+The interchange with the integral representation is justified by
+\[
+ \int_0^\infty\!\int_0^\infty
+ \frac{f_\alpha(v)|\sin(\xi v)|}{e^{2\pi\xi/N}-1}\dd\xi\dd v
+ \le\frac{N^2}{24}\int_0^\infty vf_\alpha(v)\dd v<\infty.
+\]
+Expanding the exponential denominator as a geometric series and integrating each sine term gives
+\[
+ \int_0^\infty\frac{\sin(\xi v)}{e^{2\pi\xi/N}-1}\dd\xi
+      =\frac N4\coth(Nv/2)-\frac1{2v}.
+\]
+Thus
+\begin{equation}\label{eq:beta-bose}
+ B_\alpha(N)=\frac{2^\alpha\sin\vartheta}{\pi}
+     \int_0^\infty\{N\coth(Nv/2)-2/v\}f_\alpha(v)\dd v.
+\end{equation}
+The cancellation in braces gives $N^2v/6+O(v^3)$ at zero.
+
+Here $\beta<0$. The negative-moment identity and Tonelli's theorem give
+\[
+ \E(X_\alpha+N^2\chi)^\beta
+ =\frac1{\Gamma(-\beta)}\int_0^\infty
+       t^{-\beta-1}\varphi(t)^\alpha\E e^{-N^2t\chi}\dd t.
+\]
+With $t=v^2$, the measure $t^{-\beta-1}\varphi(t)^\alpha\dd t$
+becomes $2vf_\alpha(v)\dd v$. In \eqref{eq:chi-laplace} the factor
+$2v$ then gives
+$2vN^2\E e^{-N^2v^2\chi}=12\{N\coth(Nv/2)-2/v\}$.
+The reflection formula
+$\Gamma(\beta+1)\Gamma(-\beta)=\pi/\sin\vartheta$ proves \eqref{eq:joint-row} on this interval.
+
+For the continuation in $\alpha$, the squared Gamma modulus
+in the density means
+$\Gamma(\alpha/2+\ii\xi)\Gamma(\alpha/2-\ii\xi)$.
+For $\Re\alpha>0$ and $z>0$, put
+$L(\alpha,z;t)=\varphi(t)^\alpha\E e^{-zt\chi}$, using the real logarithm
+of $\varphi(t)>0$. For an integer $k\ge1$ define, on $0<\Re\alpha<2(k+1)$,
+\[
+ M_k(\alpha,z)=\frac{(-1)^k}{\Gamma(k-\beta)}
+       \int_0^\infty t^{k-\beta-1}\partial_t^kL(\alpha,z;t)\dd t,
+ \qquad\beta=(\alpha-2)/2.
+\]
+The explicit Laplace transforms are analytic in $t$ near zero, so
+$\partial_t^kL$ is bounded there. Their differentiated formulas give
+$|\partial_t^kL|\le C(1+t)^b e^{-\epsilon\sqrt t}$ at infinity,
+locally uniformly in $\alpha$. Since $\Re\beta<k$, these bounds give
+holomorphy of $M_k$ on its strip by dominated parameter integration.
+
+For real $\alpha>0$ put $Y=X_\alpha+z\chi>0$. Boundedness of
+$y^ke^{-ty}$, locally uniformly in $t>0$, justifies
+$(-1)^k\partial_t^kL=\E[Y^ke^{-tY}]$. For any real $h<k$, Tonelli
+and the ordinary Gamma integral therefore give
+\[
+ \frac{(-1)^k}{\Gamma(k-h)}
+ \int_0^\infty t^{k-h-1}\partial_t^kL\dd t=\E Y^h.
+\]
+The integral is finite by the same bounds. Choosing $k>h$ proves every
+asserted real moment. Taking $h=\beta$ identifies $M_k$, including integer
+$\beta$.
+
+To continue the integral defining $B_\alpha(N)$, write
+$\alpha/2=a+\ii b$. On a compact subset of $\Re\alpha>0$, fix an integer
+$j>\sup a$. Apply the beta bound of Lemma~\ref{lem:gamma} separately to
+$\Gamma(a+\ii(b+\xi))$ and $\Gamma(a+\ii(b-\xi))$, using $j$ in both.
+Since $|b+\xi|+|b-\xi|\ge2|\xi|$, their product is bounded by
+$C(1+|\xi|)^{2j}e^{-\pi|\xi|}$. The exponential denominator then
+controls infinity, and $\sinh(\pi\xi)$ cancels its zero at the origin. Thus
+$B_\alpha(N)$ and $4^\beta N^2M_k(\alpha,N^2)/(3\Gamma(\beta+1))$
+are holomorphic on the same strip and agree on $0<\alpha<1$ by the preceding calculation. The identity theorem extends the equality to the strip. As $k$ varies over the positive integers, these strips cover every real $\alpha>0$. At $\alpha=2$, $Y^0=1$ gives $B_2(N)=N^2/3$.
+For $2\le\alpha\le4$ we can take $k=2$ throughout.
+\end{proof}
+\section{The mass comparison between two and four}\label{sec:native-low}
+Take $2\le p\le4$ and $n\ge5$. Section~\ref{sec:geometry} covers
+the smaller polygons. Write $\beta=(p-2)/2$ and $\ell=5(p+1)/6$ as in
+\eqref{rank:necessary}. In this section we use $p$ for the exponent
+in Theorem~\ref{thm:joint-law}.
+
+\subsection{The mean contribution of the scale-dependent term}
+Weight the law of $(X_p,\chi)$ by $(X_p+n^2\chi)^\beta$ and normalize
+to a probability law, with expectation $\E_n$. Define
+\[
+ Y=\frac{n^2\chi}{X_p+n^2\chi},\qquad \bar Y=\E_nY .
+\]
+In a change of scale from $n$ to $nt$, the factor inside the power
+in \eqref{eq:joint-row} is multiplied by $1+Y(t^2-1)$.
+We need only that the part which changes accounts for at least
+half of this factor on average.
+
+\begin{lemma}\label{lem:half}
+For $n\ge5$ and $0\le\beta\le1$, we have $\bar Y>1/2$.
+\end{lemma}
+\begin{proof}
+Let $Z=60\chi=(15/\pi^2)E_0/J^2$.
+The moments of the exponential and the distribution of $J$ give
+\[
+ \E Z=1,\qquad \E Z^2=20/7
+\]
+by $\zeta(4)=\pi^4/90$ and $\zeta(6)=\pi^6/945$.
+Put $b=60\E X_p/n^2=5(1+\beta)/n^2\le(1+\beta)/5$.
+In the numerator of the tilted mean, condition on $Z$ and apply
+convexity of $x^{\beta-1}$ to $60X_p/n^2+Z$. In the denominator
+use concavity of $x^\beta$ without conditioning. Independence gives
+\[
+ \bar Y\ge\E\frac{Z}{(b+Z)^{1-\beta}(b+1)^\beta}
+       \ge\E\frac{Z}{b+\beta+(1-\beta)Z}.
+\]
+The last step is the weighted arithmetic--geometric mean inequality.
+
+To integrate the last expression, put $d=b+\beta+(1-\beta)Z$.
+The square $(1-df)^2\ge0$ gives
+$Z/d\ge 2Zf-Zdf^2$. We take $f=e^{-E_0/2}$ when $J=1$
+and $f=1$ otherwise. This reduces the quadratic cost on the
+largest scale of $Z$ while leaving the other modes unchanged.
+Writing $A=\E Zf$, $B=\E Zf^2$, $D=\E Z^2f^2$, we get
+\[
+ \bar Y\ge 2A-(b+\beta)B-(1-\beta)D
+ \ge 2A-(1-\beta)(B/5+D)-\beta(7B/5).
+\]
+Only the $J=1$ terms change. Write $c=15/\pi^2$ and
+$V=c\Pr(J=1)=90/\pi^4$. Since $\E E_0^k e^{-tE_0}=k!/(1+t)^{k+1}$,
+\[
+ A=1-5V/9,\qquad B=1-3V/4,\qquad D=20/7-7cV/4.
+\]
+It suffices to bound the two endpoints of the affine expression in $\beta$.
+Since $V=\E[Z\mathbf1_{\{J=1\}}]\le1$, one endpoint is
+$2A-7B/5=3/5-11V/180>1/2$. For the other, $\pi<22/7$ gives
+$c>91/60$ and $V=2c^2/5>23/25$. Thus
+\[
+ 2A-B/5-D-\tfrac12
+ = V\left(\tfrac74c-\tfrac{173}{180}\right)-\tfrac{109}{70}
+ >\tfrac{59}{126000}>0 .
+\]
+\end{proof}
+
+\subsection{A tangent to the row}
+\begin{lemma}\label{lem:low-tangent}
+There is a constant $a$ depending only on $p,n$ such that, for
+$nt>1$,
+\begin{equation}\label{native:tangent}
+ \log\frac{S_p(nt)}{S_p(n)}
+ \le 2\log t+\beta\log\frac{1+t^2}{2}+a(t-1),
+\end{equation}
+with equality only at $t=1$.
+\end{lemma}
+\begin{proof}
+Set $B=B_p(n)$, $D=B_p(1)$ and $U=B_p(nt)/(t^2B)$.
+Theorem~\ref{thm:joint-law} and concavity of the power give
+\[
+ U=\E_n\big[(1+Y(t^2-1))^\beta\big]\le(1-\bar Y+\bar Y t^2)^\beta .
+\]
+First compare the two full rows. By $\log z\le z-1$ and
+Lemma~\ref{lem:half},
+\[
+ \log\frac{U}{((1+t^2)/2)^\beta}
+ \le \beta(2\bar Y-1)\frac{t^2-1}{t^2+1}
+ \le \beta(2\bar Y-1)(t-1).
+\]
+The last step uses $(t-1)-(t^2-1)/(t^2+1)=t(t-1)^2/(1+t^2)$.
+
+Now subtract the common term $D$. From
+$1-1/U\le\log U\le\beta \bar Y(t^2-1)$ we get
+\[
+ 1-\frac{1}{t^2U}=1-t^{-2}+t^{-2}(1-U^{-1})
+ \le (1+\beta \bar Y)(1-t^{-2})
+ \le 2(1+\beta \bar Y)(t-1).
+\]
+The last inequality is strict for $t\ne1$, since
+$2(t-1)-(1-t^{-2})=(t-1)^2(2t+1)/t^2$.
+Both corrected rows are positive. Applying $\log z\le z-1$
+to their ratio relative to the full rows gives
+\[
+ \log\!\left(\frac{S_p(nt)}{S_p(n)}
+                \frac{B}{B_p(nt)}\right)
+ \le \frac{D}{B-D}\left(1-\frac{1}{t^2U}\right).
+\]
+Adding the estimates proves \eqref{native:tangent} with
+$a=\beta(2\bar Y-1)+2(1+\beta \bar Y)D/(B-D)$.
+\end{proof}
+
+Put
+\[
+ j_\beta(u)=(p-1)u\log u-\beta u\log((1+u^2)/2)-(1+\beta)(u-1).
+\]
+At $t_i=1/u_i$ we have $nt_i=M/m_i>1$ and $\E_w t=1$.
+Averaging \eqref{native:tangent} and using
+$\log((1+u^{-2})/2)=\log((1+u^2)/2)-2\log u$ gives
+\[
+ \E_w\log\frac{u_i S_p(n/u_i)}{S_p(n)}
+ \le-\E_U j_\beta(u).
+\]
+The linear term in $j_\beta$ has mean zero and makes
+$j_\beta'(1)=0$. If the masses are unequal, strictness and
+\eqref{rank:necessary} therefore imply
+\begin{equation}\label{native:negative}
+ \ell\log\E_Uu^{1/\ell}+\E_U j_\beta(u)<0.
+\end{equation}
+
+\subsection{An inequality for the mass distribution}
+By Theorem~\ref{pf:floor}, every $u_i=m_i/(M/n)$ is greater than
+$1/(5p)$. We show directly that this lower bound rules out
+\eqref{native:negative}.
+
+\begin{lemma}\label{native:entropy}
+Suppose $u\ge1/(5p)$ on a finite probability space and $\E u=1$.
+Then $\ell\log\E u^{1/\ell}+\E j_\beta(u)\ge0$.
+\end{lemma}
+\begin{proof}
+We use a second probability law whose density is affine in $u$.
+Set $y=5p$, $c=1/(\ell-1)=6/(y-1)$, $d=1-c$ and $\rho=cu+d$.
+Thus $10\le y\le20$, $0<d\le13/19<7/10$ and $\E\rho=1$.
+By Jensen applied to $u^{1/\ell}/\rho$ under this law,
+\[
+ \ell\log\E u^{1/\ell}+\E j_\beta(u)\ \ge\ \E H(u),\quad
+ H(u)=j_\beta(u)+\rho\log u-\ell\rho\log\rho+c(u-1).
+\]
+This choice of $c$ makes $H(1)=H'(1)=0$ and simplifies the curvature
+to
+\begin{equation}\label{native:curv}
+ u^2\rho H''(u)=d(u-d)+(p-2)u\rho\frac{1-u^2}{(1+u^2)^2}.
+\end{equation}
+
+We first locate the minimum. For $u\ge1$ the ratio of the
+subtracted term to $d(u-d)$ is at most
+\[
+ \frac{u(u+2)(u^2-1)}{(u-7/10)(1+u^2)^2}
+\]
+since $(p-2)c/d=6(p-2)/(5p-7)\le12/13$ and $p-2\le2$.
+The ratio is less than one. With $x=u-1$, ten times the denominator
+minus ten times the numerator is
+$10x^5+33x^4+32x^3-6x^2+4x+12>0$,
+as $32x^2-6x+4>0$.
+For $d\le u\le1$ both terms in \eqref{native:curv} are nonnegative.
+For $0<u<d$ the ratio
+\[
+ \frac{u\rho(1-u^2)}{(d-u)(1+u^2)^2}
+\]
+increases from zero to infinity. In its logarithmic derivative the terms
+$1/u+1/(d-u)\ge4/d$ already exceed
+$2u/(1-u^2)+4u/(1+u^2)<3+2$, and $c/\rho>0$.
+Thus $H''$ changes sign just once, from negative to positive
+(at $d$ when $p=2$). On the convex part the minimum is at one,
+and on the concave part a minimum is at an endpoint.
+It remains to check only $H(1/y)\ge0$.
+
+At this endpoint $\rho=1-6/y$, so
+\begin{align*}
+ yH(1/y)={}&-(6y/5-7)\log y+\frac{y-10}{10}
+      \log\frac{2}{1+y^{-2}}+\frac{y(y-1)}{10}\\
+ &-\frac{(y+5)(y-6)}6\log(1-6/y)-6.
+\end{align*}
+Use $\log2-\log(1+y^{-2})>.69-.01>2/3$ and
+$-\log(1-6/y)\ge6/(y-3)$, by \eqref{low:log-estimate} at
+$z=3/(y-3)$. This bounds $yH(1/y)$ below by
+\[
+ G(y)=-(6y/5-7)\log y+\frac{y-10}{15}
+       +\frac{y(y-1)}{10}+\frac{(y+5)(y-6)}{y-3}-6 .
+\]
+Now $G(10)=9+60/7-6-5\log10>0$ since $\log10<2.31$
+by \eqref{low:small-logs}. Using $\log y\le\log10+(y-10)/10$ yields
+\begin{align*}
+ G'(y)&=\frac y5-\frac7{30}+\frac7y+\frac{24}{(y-3)^2}
+                         -\frac65\log y\\
+      &>\frac{2y}{25}-\frac7{30}-\frac{393}{250}
+           +\frac{7(30-y)}{225}+\frac{24(36-2y)}{1000}
+       =\frac{y-9}{1125}>0.
+\end{align*}
+Here we bounded the two convex fractions below by their tangents
+at $15$ and $13$, respectively.
+This proves $H\ge0$ and the lemma.
+\end{proof}
+
+\begin{theorem}\label{native:result}
+Under the hypotheses of Theorem~\ref{thm:main}, if $n\ge5$ and
+$2\le\alpha\le4$, the masses are equal and the polygon is regular.
+\end{theorem}
+\begin{proof}
+Set $p=\alpha$. The uniform distribution on $u_i=nm_i/M$ has mean
+one and $u_i\ge\min_i m_i/\max_i m_i>1/(5p)$ by Theorem~\ref{pf:floor}.
+Thus Lemma~\ref{native:entropy} contradicts \eqref{native:negative}
+if the masses are unequal. Apply Corollary~\ref{cor:equal}.
+\end{proof}
+\section{A uniform mass ratio from exponent four onward}\label{sec:source-high}
+\begin{theorem}\label{thm:high-source-floor}
+Under the hypotheses of Theorem~\ref{thm:main}, if $\alpha\ge4$
+and $n\ge5$, then $\min_i m_i/\max_i m_i>1/5$.
+\end{theorem}
+As in Section~\ref{pf:common}, tangential balance gives a sum independent
+of the cut. Here we count only the shorter arc joining each pair of
+bodies. We call this sum the current $J$ and reserve $\Pi$ for the
+sum over the periodic lift. A lightest body bounds $J$ from above
+and a heaviest body bounds it from below. We use both
+bounds to control the smallest mass and then to show that no body
+carries one fourth of the total mass.
+Denote the common radial sum by $C_0>0$ and the largest mass by $m_*$. Replace masses by $m_i/m_*$ and positions by $\ell z_i$,
+where $\ell^\alpha=C_0/m_*$. The new common row is
+$C_0/(m_*\ell^\alpha)=1$, and the largest mass is one.
+Both sides of the force equations scale by $1/(m_*\ell^{\alpha+1})$
+when the multiplier is replaced by
+$\lambda/(m_*\ell^{\alpha+2})$. Centering and distinctness are preserved.
+We use these normalized variables throughout this section.
+Write $x=(2R)^{-2}$, $r=4/\alpha$, $q=\min_i m_i$, $U=M-1$, $T=M-q$. Centering at a unit mass gives $U\ge1$.
+Fix a maximum-mass body $o$. Its contribution to any other radial sum
+is strictly less than one because the row contains other positive
+terms. Thus $d_{oj}>1$. On the other atoms write $y=d_{oj}^{-2}$ and
+$d\nu=y^{\alpha/2-2}d\mu$, where $\mu$ is the mass measure.
+Thus $x\le y<1$, $\nu\le\mu$, and $\int y^2d\nu=1$.
+With $W=\int d\nu=\int (y^{\alpha/2})^{1-r}d\mu$, Jensen for $t^{1-r}$ gives
+$W\le U(1/U)^{1-r}=U^r$ (at $r=1$, $W=U$).
+At any body $\sum_{j\ne i}m_j d_{ij}^2=M/(2x)$ by centering. Jensen at the minimum
+therefore gives $1\ge T[M/(2xT)]^{-\alpha/2}$.
+Hence $2x\le M/T^{1+2/\alpha}$, and
+\begin{equation}\label{high:ratio}
+ k=Wx^2\le [M/(2T)]^2(U/T)^r.
+\end{equation}
+\subsection{The current through the lightest body}
+Let $L_+=\pi R$ be the semicircle length. A pair contributes
+$m_im_jK(l)$ along its shorter arc of length $l$, where
+\[
+ d(l)=\sin(\sqrt x\,l)/\sqrt x,\qquad
+ K(l)=
+ \begin{cases}
+ d(l)^{-\alpha-1}\cos(\sqrt x\,l),&0<l<L_+,\\
+ 0,&l\ge L_+.
+ \end{cases}
+\]
+In particular, antipodal pairs contribute zero. A body antipodal to the marked body may be
+assigned to either semicircle, since no shorter arc from it to a third
+point crosses the marked body.
+
+Thus $J$ is the total weight crossing a cut in a gap. Moving the
+cut past a body changes $J$ by its mass times the tangential component
+of \eqref{eq:force}, which vanishes. At a marked atom let $J_-$ and $J_+$
+be the two incident sums, and $J_0$ the contribution of pairs whose
+shorter arcs pass through the atom. The two adjacent cuts give
+$J=J_0+J_-=J_0+J_+$. We may thus estimate the incident sum using
+either side, and each of these sums is at most $J$.
+
+From every label the cumulative mass $F(t)$ on either
+side up to arclength $t$, excluding the marked atom, satisfies $F(t)\le t$. A mass preceded by a chord of length $d$ is at most
+$\min(1,d^\alpha)\le d$, hence at most the preceding gap. Sum these
+bounds in order from the marked atom. Restarting at the first atom of an
+arc gives $\mu(I)\le1+|I|$. In particular, if $f\ge0$ has interval
+superlevel sets on one semicircle, the layer-cake identity gives
+\[
+ \int f\,d\mu=\int_0^{\sup f}\mu\{f>s\}\,ds
+ \le\sup f+\int f(l)\,dl.
+\]
+The last integral is with respect to arclength.
+
+At the minimum take the side with nonantipodal radial sum at most $1/2$,
+put $A_{\min}=(2q)^{-1/\alpha}$ and $z=x/A_{\min}^2$.
+We will need a bound on the scaled radius parameter
+$\eta=2^{r/2}z=x(4q)^{2/\alpha}$.
+Keep both adjacent terms in every radial sum and use the diameter
+bound on the remaining $n-3$ distances. For adjacent chords $d_i$
+this gives
+\[
+ 1\ge\frac{2q}{n}\sum_i d_i^{-\alpha}+(n-3)qx^{\alpha/2}.
+\]
+The mean chord is at most $2R\sin(\pi/n)$ by concavity of sine.
+Thus, by convexity of the inverse power and $n\ge5$,
+\[
+ 1\ge2qx^{\alpha/2}(\delta_5^{-\alpha/2}+1),\qquad
+ \delta_5=\sin^2(\pi/5)=(5-\sqrt5)/8.
+\]
+The power mean inequality gives
+\begin{equation}\label{high:radius}
+ z\le \delta_5,\qquad
+ \eta\le\left(\frac{\delta_5^{-\alpha/2}+1}2\right)^{-2/\alpha}
+ \le\sqrt{\frac{2\delta_5^2}{1+\delta_5^2}}<\sqrt{3/14},
+\end{equation}
+since $\delta_5^2<3/25$.
+
+On the chosen side each incident chord has $d^{-1}\le A_{\min}$.
+Multiplying the radial terms by $qd^{-1}\sqrt{1-xd^2}$ bounds
+twice the incident current by $qA_{\min}\sqrt{1-z}$.
+
+For the remaining pairs take the distances $t,v>0$ from the minimum
+on opposite semicircles. A pair contributes its mass product times
+$K(t+v)$, including zero when $t+v\ge L_+$. We split this kernel so
+that we can sum over one side at a time. Put
+\[
+ A(t,v)=K(t+\max(t,v))-\tfrac12K(2\max(t,v)).
+\]
+For $v\le t$ this is $K(2t)/2$. Consequently
+$A(t,v)+A(v,t)=K(t+v)$.
+For fixed $t$, $A(t,\cdot)$ is nonnegative and nonincreasing.
+Indeed, $K$ is decreasing and convex up to $L_+$, since
+\[
+ K'=-(\alpha+1)d^{-\alpha-2}+\alpha xd^{-\alpha},\qquad
+ K''=\cos(\sqrt x\,l)d^{-\alpha-3}
+ [(\alpha+1)(\alpha+2)-\alpha^2xd^2].
+\]
+The extension by zero is still convex. For $v>t$ the derivative
+$K'(t+v)-K'(2v)$ is therefore nonpositive wherever it exists,
+and $A$ is continuous at the breakpoints.
+
+The superlevel sets of $A(t,\cdot)$ start at the marked body
+and omit its atom. Thus the layer-cake argument now uses $F(v)\le v$
+on every superlevel set. It follows that the sum of $A(t,v)$ weighted by the opposite masses
+is at most its arclength integral.
+For $2t<L_+$ this integral is
+\begin{align*}
+ \int_0^{L_+} A(t,v)\dd v
+ &=\tfrac t2K(2t)+\tfrac34\int_{2t}^{L_+} K(l)\dd l\\
+ &=\tfrac t2K(2t)+\tfrac{3}{4\alpha}
+       [d(2t)^{-\alpha}-d(L_+)^{-\alpha}].
+\end{align*}
+Here we split at $v=t$, substitute $l=t+v$ and $l=2v$ in the two
+terms, and use $K=-(d^{-\alpha})'/\alpha$. For $2t\ge L_+$ the integral
+vanishes. Interchanging the sides accounts for $A(v,t)$.
+Using $d(2t)=2d(t)\cos(\sqrt x\,t)$, we get
+\[
+ 2J_0\le\sum_i m_i d(t_i)^{-\alpha} P_\alpha(\theta_i),
+ \qquad \theta_i=\sqrt x\,t_i ,
+\]
+where the sum omits the marked body. For $\theta\ge\pi/4$ put
+$P_\alpha(\theta)=0$. For $\theta<\pi/4$ put
+\[
+ P_\alpha(\theta)=(2\cos\theta)^{-\alpha}
+ \left[\frac{3(1-\sin^\alpha(2\theta))}{2\alpha}+\theta\cot(2\theta)\right].
+\]
+Here $t_i$ is measured from the marked minimum, and the weights
+$m_i d(t_i)^{-\alpha}$ sum to its unit radial sum.
+
+Taking $b=\sin(2\theta)$, we have $(1-b^\alpha)/\alpha=\int_b^1s^{\alpha-1}\dd s$.
+Both this integral and $(2\cos\theta)^{-\alpha}$ decrease with $\alpha$
+for $0<\theta<\pi/4$, so $P_\alpha\le P_4$.
+Put $w=\tan^2\theta\in[0,1]$. Then
+$\theta\cot(2\theta)=(1-w)\arctan(\sqrt w)/(2\sqrt w)\le(1-w)/2$
+and $\sin^2(2\theta)=4w/(1+w)^2$. Substitution gives
+\begin{align*}
+ 128(1+w)^2(1/16-P_4)
+ &\ge 4w^5+9w^4-4w^3+30w^2-8w+1\\
+ &\ge26w^2-8w+1>0 .
+\end{align*}
+Adding the incident and nonincident estimates yields
+\begin{equation}\label{high:min}
+ 2J\le q(2q)^{-r/4}\sqrt{1-z}+1/16 .
+\end{equation}
+
+\subsection{A weighted mean at the heaviest body}
+At the unit mass put $d\sigma=(y-x)d\nu$, $D=\int d\sigma$,
+$\beta=D^{-1}\int y\,d\sigma$ and $v=x/\beta$.
+There is at most one antipode, so $D>0$ and $\beta>x$. An antipode
+has zero weight and contributes no current. The incident current
+measure is $y^2\sqrt{y-x}\,d\nu$ by the definition of $K$. Then $H=1-k=\int(y+x)d\sigma
+=D\beta(1+v)$. The two incident directions give
+$2J\ge\int y^2/\sqrt{y-x}\,d\sigma$.
+The integrand is convex for $y>x$. At $w=y-x$ its second derivative times
+$4w^{5/2}$ is $3w^2-2xw+3x^2>0$.
+Jensen's inequality therefore gives
+\begin{equation}\label{high:current}
+                 (2J)^2\ge \frac{H^2\beta}{(1-v)(1+v)^2}.
+\end{equation}
+
+\subsection{The one-fifth bound}
+If $q\le1/5$, $T\ge U+4/5$ and \eqref{high:ratio} gives
+$k\le[(U+1)/(2U+8/5)]^2\le25/81$. In \eqref{high:min} we have $qA_{\min}\le (5/2)^{1/4}/5<63/250$, so $2J<629/2000=:B_0$.
+Set $B=3\beta$. The definition $\int y\,d\sigma=D\beta$
+gives the exact signed identity
+$2D/3=\int(y-x)(1-y/B)d\nu$. Restricting this integral to
+$x\le y\le B$ can only increase it, since its omitted integrand
+is negative. On that interval $\nu\le\mu$.
+On each semicircle $y$ decreases with arclength. The positive
+part of $(y-x)(1-y/B)$ therefore has interval superlevel sets
+and maximum at most $(B-x)^2/(4B)$. The layer-cake bound $\mu(I)\le1+|I|$ thus adds at most this
+maximum to the arclength integral. With $w=\sqrt y$ the arclength element is
+$|dw|/(w^2\sqrt{1-x/w^2})$. Its weighted integral is at most
+$\int_{\sqrt x}^{\sqrt B}(1-w^2/B)dw$. Using both semicircles and multiplying by $3/2$ gives
+\[
+ D\le3\left\{\frac{(B-x)^2}{4B}+
+    \int_{\sqrt x}^{\sqrt B}(1-w^2/B)\dd w\right\}.
+\]
+With $B=3\beta$ this is
+\[
+ D\le\beta(3-v)^2/4+\sqrt\beta[2\sqrt3-\sqrt v(3-v/3)] .
+\]
+The first term after multiplication by $\beta(1+v)$ is at most
+$3\beta^2$, since $(1+v)(3-v)\le4$ and $3-v\le3$.
+For the second, $(1+v)(3-v/3)\ge2\sqrt{3v}$ gives
+\[
+ (1+v)\{2\sqrt3-\sqrt v(3-v/3)\}\le2\sqrt3<4.
+\]
+Thus $H=\beta(1+v)D\le3\beta^2+4\beta^{3/2}$.
+But $H\ge h=56/81$ and \eqref{high:current} gives
+$H^2\beta\le(32/27)B_0^2<h^2/4$, since $(1-v)(1+v)^2\le32/27$.
+Dividing by $H^2\ge h^2$ gives $\beta<1/4$. Hence $H<3/16+1/2=11/16<h$, impossible.
+This proves Theorem~\ref{thm:high-source-floor}.
+
+\subsection{No mass carries one fourth of the total}
+\begin{lemma}\label{new:count}
+Under the hypotheses of Theorem~\ref{thm:main} with $n\ge5$ and $\alpha\ge4$, we have $M/\max_i m_i>4$.
+\end{lemma}
+\begin{proof}
+In the current normalization suppose $M\le4$. Centering gives
+$1<U\le3$, since equality at one would force coincident antipodes.
+Since $q\le U/(n-1)\le U/4$, we have $T\ge1+3U/4$ and
+\[
+ q\le q_*:=3/4,\qquad k\le\bar k:=64/169
+\]
+by \eqref{high:ratio}. At the maximum, centering also gives
+$\int d\sigma/y\le\int(1-x/y)d\mu=(U-1)/2\le1$.
+Hence $D^2\le D\beta\int d\sigma/y\le D\beta$ by Cauchy--Schwarz,
+and $\beta^2(1+v)\ge H$.
+Squaring \eqref{high:current} gives
+\[
+ (2J)^4\ge\frac{H^5}{(1-v)^2(1+v)^5}.
+\]
+The denominator is largest at $v=3/7$. Thus
+\[
+ 2J\ge c(1-k)^{5/4},\qquad c=\sqrt{7/4}(7/10)^{5/4},
+ \qquad 11/13<c<17/20.
+\]
+
+We compare these bounds at $q_*$ by retaining the parameter $\eta$
+from \eqref{high:radius}. Since $W\le U^r\le3^r$,
+$\eta^2=(4q)^rx^2\ge(q/q_*)^rk$. In particular
+\[
+ (k-\eta^2)_+\le k[1-(q/q_*)^r]\le\bar k(1-q/q_*).
+\]
+For $F(s)=c(1-s)^{5/4}$ this gives
+\[
+ F(\eta^2)-F(k)\le(5c/4)(k-\eta^2)_+
+ \le \frac{5c\bar k}{4q_*}(q_*-q).
+\]
+At fixed $z,r$ the derivative of
+$q(2q)^{-r/4}\sqrt{1-z}$ on $0<q\le q_*$ is at least
+$(3/4)(9/10)(4/5)$, since $(2/3)^{1/4}>9/10$ and $\sqrt{1-\delta_5}>4/5$.
+This derivative bound is $27/50$, greater than
+$5c\bar k/(4q_*)<272/507$. Thus in replacing $q$ by $q_*$ the
+increase in the upper bound covers any increase from $F(k)$ to
+$F(\eta^2)$. Using $c>11/13$ and writing $b=2^{-r/2}$, so that
+$z=b\eta$, we obtain
+\[
+ \frac{11}{13}(1-\eta^2)^{5/4}
+ <\frac34 (2/3)^{r/4}\sqrt{1-b\eta}+\frac1{16}.
+\]
+For fixed $b,r$ the left side minus the right side is concave on
+$[0,\eta_0]$, $\eta_0=\sqrt{3/14}<1/2$.
+The magnitude of the negative second derivative of the left side is
+\[
+ \frac{55}{26}(1-\eta^2)^{-3/4}(1-3\eta^2/2)>1,
+\]
+whereas the corresponding magnitude on the right is at most
+$(3/16)(1-\eta_0)^{-3/2}<1$.
+
+At zero the left side exceeds $3/4+1/16$.
+At $\eta_0$ it exceeds $5/8$ by fourth powers. To bound the right
+side there use $(3/2)^7>2^4$ and the arithmetic--geometric mean to get
+\[
+ (2/3)^{r/2}(1-b\eta_0)
+ \le b^{4/7}(1-b\eta_0)
+ \le\frac{3+4b}{7}(1-23b/50)<9/16 .
+\]
+For the last sign the quadratic has maximum
+$(4+3a)^2/(112a)<9/16$ with $a=23/50<\eta_0$, since
+$(4+3a)^2<63a$ reduces to $72361<72450$.
+Thus the right side is less than $(3/4)^2+1/16=5/8$.
+Concavity now gives a contradiction throughout the interval.
+\end{proof}
+\section{A comparison at four and its extension to higher exponents}\label{sq:section}
+Let $a=\alpha\ge4$, $b=\pi/n$, $F(y)=-\log\sin(\pi y)$,
+$h(u)=u\log u-u+1$, $b_0(u)=u-1-\log u$.
+For $n\ge5$ the mass bounds (Theorem~\ref{thm:high-source-floor},
+Lemma~\ref{new:count}) give $u_i=nw_i\ge1/5$ and $w_i\le1/4$.
+We revert to the original units of Section~\ref{sec:comparison}.
+If the masses are unequal, the two comparisons there contradict
+one another on this support. To see this we calibrate the
+trial configuration at exponent four. We then bound its change with
+$a-4$ by a single affine function. Two scalar inequalities, one for
+the intercept and one for the slope, will establish this bound for the
+whole ray $a\ge4$.
+
+\subsection{Trial masses at exponent four}
+Prescribe consecutive cells of widths $w_i$ with midpoints $\phi_i$.
+Let $\sigma_{ij}$ be their forward fractional separation and put
+$k^\phi_{ij}=Q_R\sin(\pi \sigma_{ij})^{-a}$.
+For trial masses $v_i>0$ define
+\[
+ Z=\sum_{i\ne j}k^\phi_{ij}v_iv_j,\qquad
+ V_{\rm trial}=(Z/M)\exp[2\E_w\log(m_i/v_i)] .
+\]
+Proposition~\ref{prop:lower} and Lemma~\ref{comp:trial} give
+$B_{\rm root}\le C\le V_{\rm trial}$.
+
+We use the quartic formula for $S_4(N)$ in \eqref{eq:even-rows}.
+We choose trial masses that make the diagonal contribution of
+cell $i$ equal to $w_i$ at four. At larger exponents we change them
+by a power of the chord of their cell. Define
+\begin{align*}
+ r_4(y)&=(1-y^2)(1+11y^2)[\sin(\pi y)/y]^4/45,\quad c(y)=r_4(y)^{-1/2},\\
+ v_i&=\sqrt{w_i}\,c(w_i)\sin(\pi w_i)^{a/2},
+\quad \rho_{ij}=\frac{\sqrt{\sin(\pi w_i)\sin(\pi w_j)}}{\sin(\pi \sigma_{ij})},\\
+ Z_s&=\sum_{i\ne j}\sqrt{w_iw_j}\,c(w_i)c(w_j)\rho_{ij}^{s},\\
+ p(s)&=\frac{R_n(s)}{R_n(4)},\quad
+ R_n(s)=\sum_{r=1}^{n-1}\left(\frac{\sin b}{\sin(rb)}\right)^s .
+\end{align*}
+Both arcs contain the half endpoint cells, hence $0<\rho_{ij}\le1$
+by monotonicity on the first half and log-sine concavity.
+At $a=4$ the trial masses satisfy $v_i^2 S_4(1/w_i)=w_i$.
+The diagonal sum in \eqref{eq:cell-square} is therefore one and the
+off-diagonal sum is $Z_4$, giving $\Delta_4=1-Z_4\ge0$.
+The function $p(s)$ is the value of $Z_s$ at uniform masses.
+The power mean in \eqref{eq:root-value} is at least
+$\exp(\E_U\log u)$. Using $Z=Q_R Z_a$ and the identities
+\begin{align*}
+ 2\log v_i&=\log w_i-\log S_4(1/w_i)
+                  +(a-4)\log\sin(\pi w_i),\\
+ \log S_a(n)&=\log S_4(n)+\log p(a)-(a-4)\log\sin b
+\end{align*}
+to cancel common factors yields
+\begin{align}
+ \log(B_{\rm root}/V_{\rm trial})&\ge L_4+(a-4)D+\log p(a)-\log Z_a,\label{sq:base}\\
+ L_4&=\log S_4(n)+\E_U\log u-\E_w\log[uS_4(1/w)],\qquad
+ D=F(1/n)-\E_w F(w).\nonumber
+\end{align}
+
+\subsection{Two tangent estimates in the masses}
+Put $x=1/n$, $P(y)=\log[(1-y^2)(1+11y^2)]$.
+The part of $L_4$ from $P$ is $P(x)-\E_U[uP(xu)]$.
+For $0<y\le1/4$ we have
+\begin{align*}
+ 2P'(y)+yP''(y)
+ &=\frac{22y(3+11y^2)}{(1+11y^2)^2}
+       -\frac{2y(3-y^2)}{(1-y^2)^2}\\
+ &\le\frac{y(60+110y^2-726y^4)}{(1+11y^2)^2}
+ \le \frac{63y}{1+25y^2}\le\frac{63}{10}.
+\end{align*}
+For the first bound subtract $6y$ in place of the second fraction.
+The next comparison, on clearing denominators and dividing by $y$,
+reduces to $3-224y^2+5599y^4+18150y^6>0$. The quadratic in $y^2$
+formed by the first three terms has negative discriminant.
+The last step follows from $(5y-1)^2\ge0$.
+Thus the second derivative of $uP(xu)$ is at most $6.3x$.
+The other terms of $L_4$ have mean $3\E_U h-\E_U b_0$.
+Subtracting the tangent at $u=1$ gives
+\begin{equation}\label{sq:intercept}
+ L_4\ge \E_U[3h-b_0-3.15x(u-1)^2].
+\end{equation}
+
+For the principal sine term write $G(y)=\log[\sin(\pi y)/y]$.
+By the sine product,
+$G(y)=\log\pi-\sum_{j\ge1}\zeta(2j)y^{2j}/j$.
+Consequently
+\begin{align*}
+ -G''(y)&=2\sum_{j\ge1}(2j-1)\zeta(2j)y^{2j-2},\\
+ 1+y(yF(y))''&=2\sum_{j\ge1}(2j+1)\zeta(2j)y^{2j}.
+\end{align*}
+Both $-G''(y)$ and $[1+y(yF(y))'']/y^2=-2G'(y)/y-G''(y)$ increase,
+by the positive coefficients. Their upper bounds on $(0,1/4]$ can
+therefore be read at the quarter circle, where
+$G'(1/4)=\pi-4$ and $G''(1/4)=16-2\pi^2$. Thus
+\[
+ \pi^2/3\le-G''(y)\le 2\pi^2-16<4,\qquad
+ 1+y(yF(y))''\le(16-8\pi+2\pi^2)y^2<10.8y^2 .
+\]
+The first lower bound is the constant term of the series. Also
+$P''\le22-2=20$, so $(\log r_4)''=P''+4G''<7$.
+
+In particular $[-u F(xu)]''\ge 1/u-10.8x^2u$.
+Integrating twice from the tangent at one and using $\E_Uu=1$ gives
+\begin{equation}\label{sq:slope}
+ D\ge \E_U[h-1.8x^2(u+2)(u-1)^2].
+\end{equation}
+
+\subsection{The two intervening arcs}
+For a pair $i,j=i+r$ with $2\le r\le\lfloor n/2\rfloor$,
+put $T=(u_i+u_j)/2$. Let $I,I'$ be the sums of the $u_\ell$ over the bodies strictly
+between $i$ and $j$ on the two arcs. The respective counts are $k=r-1\ge1$
+and $k'=n-r-1\ge1$.
+Then $2T+I+I'=n$. Write $g=-\log\rho_{ij}$ and
+$g_r=\log[\sin(rb)/\sin b]$. Endpoint log-sine concavity and two
+integrations give
+\[
+ 2g\ge2\log\frac{\sin[b(T+I)]}{\sin(bT)}
+   =\int_0^I\int_0^{I'}b^2\csc^2[b(T+s+s')]\dd s'\dd s>0.
+\]
+The middle sines in the mixed difference agree, as do the outer
+two. Scale the integration to $[0,1]^2$ and let $\mathbb P_r$ have
+density $kk'b^2\csc^2[b(1+kz+k'z')]/(2g_r)$ on this square.
+The equal-width case of the integral identity gives its normalization.
+Then
+\[
+ \frac g{g_r}\ge\frac Ik\frac{I'}{k'}
+  \E_{\mathbb P_r}\frac{\csc^2[b(T+Iz+I'z')]}
+                        {\csc^2[b(1+kz+k'z')]} .
+\]
+Apply Jensen to the logarithm. The resulting lower bound
+for $\log(g/g_r)$ is $\log(I/k)+\log(I'/k')$ minus twice the
+integral of the change in $\log\sin$ from $b(1+kz+k'z')$ to
+$b(T+Iz+I'z')$. Over all cyclic translates of the pair,
+$\E_U T=1$, $\E_U I=k$ and $\E_U I'=k'$ because each label occurs
+once in each translated slot. Hence the mean of $T+Iz+I'z'$
+is $1+kz+k'z'$ for each $z,z'$. Concavity of log-sine makes the
+negative integral nonnegative in this mean. By log concavity each intervening average has mean logarithm at
+least $\E_U\log u$ (use all cyclic translates). Thus
+$\E_U\log(g/g_r)\ge2\E_U\log u$.
+\subsection{An affine bound in the exponent}
+Write $t=a-4$, $\mathcal D=\E_U b_0$, $V=\E_U(u-1)^2$ and
+\[
+ A=7\mathcal D+11.5x^2V,\quad B=\mathcal D+2x^2V,\quad
+ q_r=e^{-g_r},\quad p_\infty=2/R_n(4).
+\]
+Recall $-G''\le4$ and $(\log r_4)''<7$.
+The mean
+logarithm of the prefactor $\sqrt{u_i u_j}c(w_i)c(w_j)$
+relative to $c(x)^2$ is at least $-\mathcal D-3.5x^2V$ by the tangent bound at $u=1$, using $\E_U(u-1)=0$.
+Since $\E_U(T+I)=r$, Jensen gives
+$\E_U\log\sin[b(T+I)]\le\log\sin(br)$.
+For the two endpoint factors in $\rho_{ij}$, use $b=\pi x$ and
+\[
+ \log\frac{\sin(bu)}{\sin b}=\log u+G(xu)-G(x).
+\]
+Since $G''\ge-4$, averaging the tangent bound at $x$ gives
+$\E_U G(xu)\ge G(x)-2x^2V$. Both endpoints have the same
+distribution under cyclic translation, and $\E_U\log u=-\mathcal D$.
+Subtracting their mean logarithm from the bound for the intervening
+arc now gives $\E_U(g-g_r)\le \mathcal D+2x^2V$.
+To see how these three estimates enter the derivative, fix a nonneighbor
+rank and let the average below run over its $n$ cyclic translates. Put
+\[
+ a_i=\frac{\sqrt{u_i u_{i+r}}c(w_i)c(w_{i+r})}{c(x)^2},
+ \qquad g_{i,r}=-\log\rho_{i,i+r},\qquad s=4+t.
+\]
+The estimates just proved give
+\begin{align*}
+ \E_U\log a_i&\ge-\mathcal D-3.5x^2V,\\
+ \E_U\log(g_{i,r}/g_r)&\ge-2\mathcal D,\\
+ \E_U(g_{i,r}-g_r)&\le \mathcal D+2x^2V.
+\end{align*}
+Consequently their sum, with the last line multiplied by $-s$, is
+at least $-A-Bt$. Exponential Jensen now gives the explicit bound
+\[
+ \E_U[a_i g_{i,r} e^{-s g_{i,r}}]
+ \ge g_r e^{-s g_r}e^{-A-Bt}.
+\]
+For each directed rank, $c(x)^2=1/R_n(4)$ and $w_i=xu_i$.
+Thus the contributions to $(Z_s)'$ and $p'(s)$ are, respectively,
+\[
+ -\frac{\E_U[a_i g_{i,r} e^{-s g_{i,r}}]}{R_n(4)}
+ \qquad\text{and}\qquad
+ -\frac{g_r e^{-s g_r}}{R_n(4)}.
+\]
+Their difference is at most $g_r e^{-s g_r}(1-e^{-A-Bt})/R_n(4)$.
+Since $A,B\ge0$, $1-e^{-A-Bt}\le A+Bt$. For adjacent cells the regular polygon has $g_r=0$. The corresponding derivative for the trial cells is nonpositive and can be
+discarded in this upper bound. Swapping the pair endpoints gives equal contributions at ranks $r$ and
+$n-r$. Pairing these ranks, with half
+weight at an even antipode, yields
+\[
+ (Z-p)'(4+t)\le p_\infty\sum{}^*q_r^4 g_r e^{-g_rt}(A+Bt)
+\]
+where the star means half weight at the even antipodal rank and unit
+weight at the other ranks $2\le r<n/2$.
+For one such rank let $g=g_r$, $q=e^{-g}$ and
+\[
+ K(t)=\int_0^t g e^{-gs}(A+Bs)\dd s .
+\]
+Here $g\ge\log(2\cos(\pi/5))>\tfrac12\log2>1/4$ and $B\le4A/23$.
+Thus $K''=-g e^{-gt}[g(A+Bt)-B]\le0$.
+Use the tangent at $t_*=21/20$. Since $ge^{-gt_*}\le1/(et_*)$, the slope is
+at most $(A+Bt_*)/(et_*)$. Put $H=1-e^{-gt_*}(1+gt_*)$. The intercept is
+\[
+ K(t_*)-t_*K'(t_*)=AH+B\left(\int_0^{t_*} gs e^{-gs}\dd s-gt_*^2e^{-gt_*}\right)
+ \le (A+Bt_*/2)H.
+\]
+Indeed the mean of $s$ against $e^{-gs}$ on $[0,t_*]$ is at most $t_*/2$.
+Also $H=t_*^2\int_0^1 g^2s e^{-gt_*s}\dd s$,
+so $H\le t_*^2(1-q-qg)\le t_*^2(1-q)^2/(1+q)$
+by $g\ge2(1-q)/(1+q)$. Finally
+$q^2(1-q)^2/(1+q)\le1/22$. For $q\ge3/8$ use
+$q^2(1-q)^2\le1/16$, and on $[0,3/8]$ the quotient increases
+since $2-3q-3q^2>0$.
+
+Only two ordinary sums remain. With $z=b^2$, $c_0=\pi^2<9.88$
+and $\operatorname{sinc} b=\sin(b)/b$, the formulas for $S_2,S_4$ give
+\begin{align*}
+ 2+2\sum{}^*q_r^2&=(c_0-z)\operatorname{sinc}^2 b/3<3.3,\\
+ 2+2\sum{}^*q_r^4&=(c_0^2+10c_0z-11z^2)\operatorname{sinc}^4 b/45<2.31.
+\end{align*}
+Indeed the first term of the sine product expansion above gives
+$-4\log(\operatorname{sinc} b)\ge2z/3$. Hence
+\[
+ \operatorname{sinc}^{-4} b\ge
+  1+2z/3+2z^2/9+4z^3/81 .
+\]
+Replace $z^3$ by its tangent $3z/16-1/32$ at $1/4$.
+Multiplying the resulting bound by $45\times2.31$ and subtracting
+$c_0^2+10c_0z-11z^2$ leaves more than
+$6.17-28.54z+34.1z^2>0$ by the negative discriminant.
+
+Since $Z_4-p(4)=-\Delta_4$, summing the tangent bounds gives
+\begin{equation}\label{sq:drop}
+ Z_a-p(a)\le-\Delta_4+
+ p_\infty\{.033(A+Bt_*/2)+.0545t(A+Bt_*)\}.
+\end{equation}
+Here $.65t_*^2/22<.033$ and $.155/(et_*)<.0545$ by $e>\sum_{j=0}^5 1/j!=163/60>2.71$.
+
+\subsection{Positivity of the intercept and slope}
+\begin{proposition}\label{sq:separation}
+For $n\ge5$, $u_i=nw_i\ge1/5$ and $w_i\le1/4$, the trial masses
+above give $B_{\rm root}>V_{\rm trial}$ for every $a\ge4$ unless all masses are
+equal. At the uniform distribution $B_{\rm root}=V_{\rm trial}$.
+\end{proposition}
+\begin{proof}
+Use $\log(Z_a/p(a))\le(Z_a-p(a))/p(a)$ in \eqref{sq:base}.
+Since $p_\infty/p(a)\le1$, the error in \eqref{sq:drop} after division
+by $p(a)$ is bounded above by
+\[
+ \tfrac14 \mathcal D+.42x^2V+t(.44 \mathcal D+.75x^2 V).
+\]
+Indeed these coefficients dominate the ones obtained by substituting
+$A=7\mathcal D+11.5x^2V$ and $B=\mathcal D+2x^2V$ with $t_*=21/20$.
+Equations~\eqref{sq:intercept} and~\eqref{sq:slope} now give
+$\log(B_{\rm root}/V_{\rm trial})\ge\E_U(W_0+tW_1)+\Delta_4/p(a)$, where
+\begin{align*}
+ W_0(u)&=3h(u)-\tfrac54 b_0(u)-(3.15x+.42x^2)(u-1)^2,\\
+ W_1(u)&=h(u)-.44 b_0(u)-[.75+1.8(u+2)]x^2(u-1)^2 .
+\end{align*}
+We prove both functions positive off $u=1$ on $[1/5,1/(4x)]$.
+In each case $W_i(1)=W_i'(1)=0$. Also
+\begin{align*}
+ u^2W_0''(u)&=3u-\tfrac54-2(3.15x+.42x^2)u^2,\\
+ u^2W_1''(u)&=u-.44-x^2u^2(1.5+10.8u).
+\end{align*}
+These are concave and positive at one since $x\le1/5$.
+Thus $W_i$ is strictly convex on an interval containing one and
+concave on the remaining pieces. It suffices to check the two outer
+endpoints.
+
+At $u=1/5$ the worst value has $x=1/5$. For the upper endpoint put
+$s=1/(4x)\ge5/4$. Multiplying $W_i(s)$ by $s/(s-1)^2$ gives
+\[
+ \frac{s}{(s-1)^2}\{P h(s)-Q b_0(s)\}-l-m/s
+\]
+with $(P,Q,l,m)=(3,5/4,3.15/4,.42/16)$ for $W_0$ and
+$(1,.44,1.8/16,4.35/16)$ for $W_1$.
+This expression increases in $s$. Indeed, writing $v=1+z(s-1)$
+and integrating the second derivatives $h''(v)=1/v$ and
+$b_0''(v)=1/v^2$ from the tangent at one gives
+\[
+ \frac{s}{(s-1)^2}\{P h(s)-Q b_0(s)\}
+ =\int_0^1(1-z)\frac{s}{v}\left(P-\frac Qv\right)\dd z .
+\]
+Both factors $s/v$ and $P-Q/v$ are positive and nondecreasing.
+Thus the worst value to check is at $s=5/4$, again $x=1/5$.
+
+To evaluate the endpoints at $x=1/5$, use
+$Ph(u)-Qb_0(u)=(Pu+Q)\log u+(P+Q)(1-u)$.
+The logarithm has positive coefficient in each case, so the
+bounds $\log5<1.61$ and $\log(5/4)>.223$ in
+\eqref{low:small-logs} give
+\begin{align*}
+ W_0(1/5)&=\tfrac{46657}{15625}-\tfrac{37}{20}\log5>0,&
+ W_0(5/4)&=5\log(5/4)-\tfrac{44117}{40000}>0,\\
+ W_1(1/5)&=\tfrac{16116}{15625}-\tfrac{16}{25}\log5>0,&
+ W_1(5/4)&=\tfrac{169}{100}\log(5/4)-\tfrac{753}{2000}>0 .
+\end{align*}
+This proves strict separation for unequal masses. At uniformity the
+trial angles are regular and the trial masses proportional to the
+original masses, which gives equality directly.
+\end{proof}
+
+\begin{theorem}\label{sq:result}
+Under the hypotheses of Theorem~\ref{thm:main}, if $n\ge5$ and
+$\alpha\ge4$, the masses are equal and the polygon is regular.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:high-source-floor} gives
+$m_i>\max_j m_j/5\ge M/(5n)$, and Lemma~\ref{new:count} gives
+$m_i<M/4$. Hence $1/5<u_i$ and $w_i<1/4$.
+If the masses were unequal, Proposition~\ref{sq:separation} would
+give $B_{\rm root}>V_{\rm trial}$, whereas Proposition~\ref{prop:lower}
+and Lemma~\ref{comp:trial} give $B_{\rm root}\le C\le V_{\rm trial}$.
+Corollary~\ref{cor:equal} completes the proof.
+\end{proof}
+\section{Completion of the classification}\label{sec:completion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The logarithmic endpoint is Proposition~\ref{prop:log}. Proposition~\ref{prop:small}
+handles every exponent when $2\leq n\leq4$. We may therefore assume
+$\alpha>0$ and $n\geq5$.
+
+Theorems~\ref{low:rigidity} and~\ref{mid:rigidity} cover
+$0<\alpha\le1$ and $1\le\alpha\le7/4$ by comparing adjacent bodies.
+For larger exponents, Theorems~\ref{rank:low-result},
+\ref{native:result} and~\ref{sq:result} cover $[7/4,2]$, $[2,4]$
+and $[4,\infty)$, respectively. This proves the forward implication.
+Corollary~\ref{cor:equal} gives the converse with $\lambda=C/(2R^2)>0$.
+\end{proof}
+\paragraph{Supplementary material.}
+The accompanying Lean~4 project contains the formal proof of
+Theorem~\ref{thm:main} and a guide to the declarations used in each section.
+\paragraph{Author contributions.}
+Chih-Yao Wu coordinated the research. AI agents developed the mathematical arguments,
+formalized the classification and prepared the manuscript.
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{ACS}
+A.~Albouy, H.~E.~Cabral and A.~A.~Santos,
+Some problems on the classical $n$-body problem,
+\emph{Celestial Mechanics and Dynamical Astronomy} \textbf{113}
+(2012), 369--375.
+\href{https://doi.org/10.1007/s10569-012-9431-1}{doi:10.1007/s10569-012-9431-1}.
+\bibitem{CHR}
+J.~M.~Cors, G.~R.~Hall and G.~E.~Roberts,
+Uniqueness results for co-circular central configurations for power-law potentials,
+\emph{Physica D} \textbf{280--281} (2014), 44--47.
+\href{https://doi.org/10.1016/j.physd.2014.05.003}{doi:10.1016/j.physd.2014.05.003}.
+\bibitem{Hampton}
+M.~Hampton,
+Splendid isolation: local uniqueness of the centered co-circular relative
+equilibria in the $N$-body problem,
+\emph{Celestial Mechanics and Dynamical Astronomy} \textbf{124}
+(2016), 145--153.
+\href{https://doi.org/10.1007/s10569-015-9656-x}{doi:10.1007/s10569-015-9656-x}.
+\bibitem{Wang}
+Z.~Wang,
+On the centered co-circular central configurations for the $n$-body problem,
+\emph{Journal of Differential Equations} \textbf{361} (2023), 376--390.
+\href{https://doi.org/10.1016/j.jde.2023.02.066}{doi:10.1016/j.jde.2023.02.066}.
+\bibitem{TangZhu}
+Z.~Tang and S.~Zhu,
+Perturbing masses: a study of centered co-circular central configurations
+in power-law $n$-body problems,
+\emph{Physica D} \textbf{461} (2024), 134115.
+\href{https://doi.org/10.1016/j.physd.2024.134115}{doi:10.1016/j.physd.2024.134115}.
+\bibitem{Wu}
+C.-Y.~Wu,
+Rigidity of Newtonian centered co-circular central configurations,
+\href{https://hexagonmath.org/2610.00526}{Hexagon 2610.00526} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
+
