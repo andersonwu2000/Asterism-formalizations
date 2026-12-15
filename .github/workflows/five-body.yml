@@ -1,0 +1,27 @@
+name: five-body
+
+on:
+  push:
+    paths: ["projects/five-body/**", ".github/workflows/five-body.yml"]
+  pull_request:
+    paths: ["projects/five-body/**", ".github/workflows/five-body.yml"]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/five-body/lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: No placeholders, custom axioms or native evaluation
+        run: |
+          if grep -rnE '\bsorry\b|\badmit\b|native_decide|^\s*axiom\b' --include='*.lean' . ../Paper.lean; then
+            exit 1
+          fi
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: projects/five-body/lean
+      - name: Correspondence table and axioms
+        run: lake env lean ../Paper.lean

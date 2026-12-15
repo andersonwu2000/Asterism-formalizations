@@ -114,6 +114,7 @@ These rules apply to main.tex, README.md, REVIEW.md, Paper.lean, and the comment
 - The words `sorry`, `admit`, `native_decide` and a line-initial `axiom` do not appear in .lean files, comments included.
 - Keep the line endings each file already has.
 - No step of a proof depends on a computer calculation that the paper does not show. Rational inequalities that a reader can check by hand may be checked by `norm_num`; coefficient tables, multi-digit certificates, `native_decide`, and external programs are not used.
+- The five-body project keeps the polynomial identity certificates printed in its appendices; they predate this rule.
 
 ## 4. Procedure
 
